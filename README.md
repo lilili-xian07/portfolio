@@ -74,10 +74,26 @@ python -m http.server 8000
 # 然后打开 http://127.0.0.1:8000/
 ```
 
-## 上线 / 部署建议
+## 在线地址
+
+- 主页：https://lilili-xian07.github.io/portfolio/
+- 仓库：https://github.com/lilili-xian07/portfolio
+- 托管：GitHub Pages（`main` 分支根目录），每次 `git push` 后自动重新发布，通常 1 分钟左右生效。
+- 已放置 `robots.txt` 和 `sitemap.xml`；想让搜索引擎收录，还需到百度搜索资源平台 / Bing Webmaster 提交站点和 sitemap。
+
+更新发布：
+
+```powershell
+cd E:\deep\portfolio
+git add -A
+git commit -m "更新说明"
+git push
+```
+
+## 上线 / 部署建议（备用平台）
 
 - **不需要构建**：把 `portfolio` 整个文件夹上传即可。
-- 免费静态托管：Cloudflare Pages、GitHub Pages、Netlify 等；如果以后绑定自己的域名，国内外访问都会更稳定。
+- 其他免费静态托管：Cloudflare Pages、Netlify 等；如果以后绑定自己的域名，国内外访问都会更稳定。
 - 国内访问为主的话，可考虑国内静态托管 / 对象存储 + 已备案域名（大陆服务器需要 ICP 备案）。
 - 所有路径都是相对路径，放在根目录或子目录都能用；不要用 `file://` 绝对路径。
 - 页面没有外部字体、CDN、统计脚本；后续想加访问统计，可自行接入 Cloudflare Web Analytics 或百度统计。
