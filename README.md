@@ -16,26 +16,28 @@
 | 基础会计 · 保命课 | `projects/kuaiji/index.html` | 10 讲 + 模拟卷 + 分录速查 + 进度清单，复制自 `E:\deep\kuaiji` |
 | 颐养苑 · 养老院家属端小程序 | `projects/miniprogram.html` | 项目详情页，源码在 `E:\小程序\养老院家属端小程序-v2`（未复制进站点） |
 
-小程序详情页里的 6 张手机截图来自微信开发者工具里的真实运行画面（本地演示模式），放在 `assets/mp-*.png`。
+小程序详情页里的 6 张手机截图来自微信开发者工具里的真实运行画面（本地演示模式），放在 `assets/mp-*.webp`（WebP 压缩版，原 PNG 已删除）。
 
 ## 目录结构
 
 ```
 portfolio/
 ├─ index.html                个人主页 + 作品集
+├─ 404.html                  404 页面（GitHub Pages 自动使用）
 ├─ style.css
 ├─ main.js
 ├─ README.md
 ├─ assets/
 │  ├─ favicon.svg
-│  ├─ mp-logo.png            小程序 logo
-│  ├─ mp-family-home.png     家属端 · 首页
-│  ├─ mp-family-visits.png   家属端 · 探视预约
-│  ├─ mp-family-daily.png    家属端 · 护理日报
-│  ├─ mp-family-bills.png    家属端 · 费用账单
-│  ├─ mp-admin-home.png      院长端 · 工作台
-│  ├─ mp-admin-bills.png     院长端 · 费用管理
-│  └─ mp-login.png           登录 / 选择身份页
+│  ├─ og-cover.png           分享卡片图 1200×630
+│  ├─ mp-logo.webp           小程序 logo（64×64）
+│  ├─ mp-family-home.webp    家属端 · 首页
+│  ├─ mp-family-visits.webp  家属端 · 探视预约
+│  ├─ mp-family-daily.webp   家属端 · 护理日报
+│  ├─ mp-family-bills.webp   家属端 · 费用账单
+│  ├─ mp-admin-home.webp     院长端 · 工作台
+│  ├─ mp-admin-bills.webp    院长端 · 费用管理
+│  └─ mp-login.webp          登录 / 选择身份页
 └─ projects/
    ├─ gaoshu/                高等数学课件副本
    ├─ kuaiji/                会计课件副本
@@ -43,11 +45,17 @@ portfolio/
    └─ xianxia-survivors.html 修仙幸存者小游戏
 ```
 
+## 分享与 SEO
+
+- 首页、小程序详情页、游戏页都带 `canonical`、`og:*`、`twitter:*` 元信息，分享卡片图是 `assets/og-cover.png`（改图后注意保持 1200×630）。
+- 两个课件页和游戏页有 `description`、favicon 和「← 作品集」返回链接（由作品集副本自带，原目录 `E:\deep\gaoshu`、`E:\deep\kuaiji` 没有）。
+- `sitemap.xml` 收录首页、小程序页、游戏页和两个课件的全部页面。
+
 ## 已填入的个人信息
 
 - **名字**：L1X1an（`index.html` 的标题、导航品牌、Hero、代码卡片、关于区、页脚；`projects/miniprogram.html` 的标题、导航品牌、页脚）
 - **邮箱**：3412180782@qq.com（`index.html` 中 `mailto:` 链接和 `<span id="emailText">` 两处）
-- **头像字母**：`index.html` 的 `.avatar` 里的「衔」；以后可以换成自己的图片（把 `<div class="avatar">衔</div>` 换成 `<img>` 即可）
+- **头像字母**：`index.html` 的 `.avatar` 里的「仙」；以后可以换成自己的图片（把 `<div class="avatar">仙</div>` 换成 `<img>` 即可）
 - **简介 / 技能标签 / 关于我文案**：`index.html` 的 Hero 与 `#about` 区域，按当前作品情况撰写；随时可以继续改
 - 小程序详情页的文案在 `projects/miniprogram.html`，如果小程序后续有新功能或新截图，同步更新即可。
 
@@ -60,10 +68,12 @@ Copy-Item 'E:\deep\gaoshu\*' 'E:\deep\portfolio\projects\gaoshu' -Recurse -Force
 Copy-Item 'E:\deep\kuaiji\*' 'E:\deep\portfolio\projects\kuaiji' -Recurse -Force
 ```
 
+> 注意：作品集里的课件副本额外加了 `description`、favicon 和「← 作品集」链接，直接重新复制会把这些覆盖掉；同步后需要重新补上（或者以作品集副本为准，反向拷回原目录）。
+
 ## 更新小程序详情页
 
 - 源码在 `E:\小程序\养老院家属端小程序-v2`，没有复制进站点。
-- 截图更新：在微信开发者工具中打开项目（或复制一份把 `services/config.js` 的 `CLOUD_ENABLED` 改为 `false` 以使用本地演示数据），在模拟器里截取画面后替换 `assets/mp-*.png`。原截图裁切自模拟器手机画面。
+- 截图更新：在微信开发者工具中打开项目（或复制一份把 `services/config.js` 的 `CLOUD_ENABLED` 改为 `false` 以使用本地演示数据），在模拟器里截取画面后替换 `assets/mp-*.webp`。原截图裁切自模拟器手机画面。
 - 本次用到的真实数据：项目 22 个页面、3 种演示身份、5 个核心功能；`README.md` 记录的数据层 / 云端 / 端到端测试共 158 项（59 + 55 + 44），已实际运行全部通过。
 
 ## 本地预览

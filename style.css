@@ -263,6 +263,12 @@ footer a:hover{color:#cfe0ff}
   .mail, .copy-btn{width:100%; justify-content:center}
 }
 
+/* 键盘焦点 */
+.btn:focus-visible, .copy-btn:focus-visible, .nav-link:focus-visible,
+.back-link:focus-visible, .to-top:focus-visible, .brand:focus-visible, .skip-link:focus-visible{
+  outline:2px solid var(--b); outline-offset:3px; border-radius:8px;
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none !important; transition:none !important}
   html{scroll-behavior:auto}

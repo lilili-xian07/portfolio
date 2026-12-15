@@ -3,6 +3,21 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* 高频事件合并到每帧 */
+  function rafThrottle(fn) {
+    var pending = false;
+    var lastArgs = null;
+    return function () {
+      lastArgs = arguments;
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(function () {
+        pending = false;
+        fn.apply(null, lastArgs);
+      });
+    };
+  }
+
   /* 滚动出现 */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (!('IntersectionObserver' in window) || reduceMotion) {
@@ -22,11 +37,11 @@
   /* 卡片跟随鼠标的光斑 */
   var cards = Array.prototype.slice.call(document.querySelectorAll('.project'));
   cards.forEach(function (card) {
-    card.addEventListener('pointermove', function (ev) {
+    card.addEventListener('pointermove', rafThrottle(function (ev) {
       var rect = card.getBoundingClientRect();
       card.style.setProperty('--mx', (ev.clientX - rect.left) + 'px');
       card.style.setProperty('--my', (ev.clientY - rect.top) + 'px');
-    });
+    }));
   });
 
   /* 导航高亮 */
@@ -48,7 +63,6 @@
       link.classList.toggle('active', i === current);
     });
   }
-  window.addEventListener('scroll', updateNav, { passive: true });
   updateNav();
 
   /* 回到顶部 */
@@ -57,7 +71,10 @@
     if (!toTop) return;
     toTop.classList.toggle('show', window.scrollY > 420);
   }
-  window.addEventListener('scroll', updateTop, { passive: true });
+  window.addEventListener('scroll', rafThrottle(function () {
+    updateNav();
+    updateTop();
+  }), { passive: true });
   updateTop();
 
   /* 复制邮箱 */
