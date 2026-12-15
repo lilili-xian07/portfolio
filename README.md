@@ -7,7 +7,7 @@
 - 交互：`main.js`（滚动出现、导航高亮、作品分类筛选、卡片光斑、复制邮箱、回到顶部；尊重系统“减少动态效果”设置）
 - 小程序项目页：`projects/miniprogram.html`
 
-## 作品集里目前放了六件，按四类整理
+## 作品集里目前放了七件，按五类整理
 
 | 分类 | 作品 | 入口 | 说明 |
 |---|---|---|---|
@@ -17,8 +17,9 @@
 | 学习课件 | 高等数学（上）· 保命课 | `projects/gaoshu/index.html` | 13 讲 + 模拟卷 + 公式速查，复制自 `E:\deep\gaoshu` |
 | 学习课件 | 基础会计 · 保命课 | `projects/kuaiji/index.html` | 10 讲 + 模拟卷 + 分录速查 + 进度清单，复制自 `E:\deep\kuaiji` |
 | 微信小程序 | 颐养苑 · 养老院家属端小程序 | `projects/miniprogram.html` | 项目详情页，源码在 `E:\小程序\养老院家属端小程序-v2`（未复制进站点） |
+| 互动艺术 | 纸上河山 · 会生长的水墨画 | `projects/heshan/index.html` | 一张从空宣纸开始的 Canvas 互动水墨：点山成岭、拖日换天光、起风落雪、题字存图；来源 `E:\1\纸上河山\index.html` |
 
-首页的作品区有分类筛选：全部（6）/ 学习课件（2）/ 小游戏（2）/ 微信小程序（1）/ 生活小工具（1）。筛选按钮在 `index.html` 的 `#projectFilters`，每张作品卡片的 `<article>` 用 `data-category` 标记分类（`course` / `game` / `miniapp` / `tool`），筛选逻辑在 `main.js`；以后增删作品时记得同步按钮上的数字。
+首页的作品区有分类筛选：全部（7）/ 学习课件（2）/ 小游戏（2）/ 微信小程序（1）/ 生活小工具（1）/ 互动艺术（1）。筛选按钮在 `index.html` 的 `#projectFilters`，每张作品卡片的 `<article>` 用 `data-category` 标记分类（`course` / `game` / `miniapp` / `tool` / `art`），筛选逻辑在 `main.js`；以后增删作品时记得同步按钮上的数字。
 
 小程序详情页里的 6 张手机截图来自微信开发者工具里的真实运行画面（本地演示模式），放在 `assets/mp-*.webp`（WebP 压缩版，原 PNG 已删除）。
 
@@ -36,6 +37,7 @@ portfolio/
 │  ├─ og-cover.png           分享卡片图 1200×630
 │  ├─ wheel-cover.webp       「吃什么」转盘作品封面 800×400
 │  ├─ english-quest-cover.webp  「英语任务小镇」作品封面 800×400
+│  ├─ heshan-cover.webp      「纸上河山」作品封面 800×400
 │  ├─ mp-logo.webp           小程序 logo（64×64）
 │  ├─ mp-family-home.webp    家属端 · 首页
 │  ├─ mp-family-visits.webp  家属端 · 探视预约
@@ -48,6 +50,7 @@ portfolio/
    ├─ dinner-wheel/          「吃什么」晚餐转盘（index.html / style.css / app.js / preview.webp）
    ├─ english-quest/         「英语任务小镇」背单词小游戏（index.html）
    ├─ gaoshu/                高等数学课件副本
+   ├─ heshan/                「纸上河山」互动水墨（index.html）
    ├─ kuaiji/                会计课件副本
    ├─ miniprogram.html       小程序项目详情页
    └─ xianxia-survivors.html 修仙幸存者小游戏
@@ -55,9 +58,9 @@ portfolio/
 
 ## 分享与 SEO
 
-- 首页、小程序详情页、游戏页都带 `canonical`、`og:*`、`twitter:*` 元信息，分享卡片图是 `assets/og-cover.png`（改图后注意保持 1200×630）。
-- 两个课件页和游戏页有 `description`、favicon 和「← 作品集」返回链接（由作品集副本自带，原目录 `E:\deep\gaoshu`、`E:\deep\kuaiji` 没有）；晚餐转盘页左上角有「← 作品集」返回入口；英语任务小镇页左下角有「← 作品集」悬浮入口。
-- `sitemap.xml` 收录首页、小程序页、两个游戏页、晚餐转盘和两个课件的全部页面。
+- 首页、小程序详情页、游戏页都带 `canonical`、`og:*`、`twitter:*` 元信息，分享卡片图是 `assets/og-cover.png`（改图后注意保持 1200×630）；纸上河山页也带 `canonical`、`og:*`、`twitter:*`，分享图用自己的 `assets/heshan-cover.webp`（800×400）。
+- 两个课件页和游戏页有 `description`、favicon 和「← 作品集」返回链接（由作品集副本自带，原目录 `E:\deep\gaoshu`、`E:\deep\kuaiji` 没有）；晚餐转盘页左上角有「← 作品集」返回入口；英语任务小镇页左下角有「← 作品集」悬浮入口；纸上河山页顶部有一个纸色「← 作品集」小胶囊（桌面居中，窄屏靠右）。
+- `sitemap.xml` 收录首页、小程序页、两个游戏页、晚餐转盘、纸上河山和两个课件的全部页面。
 
 ## 已填入的个人信息
 
@@ -97,6 +100,16 @@ Copy-Item 'F:\英语游戏\index.html' 'E:\deep\portfolio\projects\english-quest
 ```
 
 > 注意：作品集副本在 `<body>` 开头加了一个左下角固定的「← 作品集」返回链接（内联样式，`href="../../index.html"`）；直接全量覆盖会丢失这个入口，同步后需要重新补上。首页作品卡片用的封面图在 `assets/english-quest-cover.webp`（800×400）。
+
+## 同步「纸上河山」副本
+
+源文件在 `E:\1\纸上河山\index.html`（单文件，零依赖），作品集副本在 `projects/heshan/index.html`。如果改了源文件，重新同步：
+
+```powershell
+Copy-Item 'E:\1\纸上河山\index.html' 'E:\deep\portfolio\projects\heshan\index.html' -Force
+```
+
+> 注意：作品集副本在 `<head>` 里多了 `canonical` / Open Graph / Twitter 元信息和 `.back` 返回胶囊的样式，`<body>` 里多了 `<a class="back">← 作品集</a>`；直接覆盖会丢掉这些入口，同步后需要重新补上。首页作品卡片用的封面图在 `assets/heshan-cover.webp`（800×400）。
 
 ## 更新小程序详情页
 

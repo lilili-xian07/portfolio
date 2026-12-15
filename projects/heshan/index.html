@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>纸上河山 · 会生长的水墨画</title>
+<meta name="description" content="点高处得远山，点低处得近岭。拖动红日换天光，还能起风、落雪、题字、落款，把这一刻存成一张画。一幅会生长的水墨河山。">
+<meta name="theme-color" content="#efe6d2">
+<link rel="canonical" href="https://lilili-xian07.github.io/portfolio/projects/heshan/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="L1X1an">
+<meta property="og:title" content="纸上河山 · 会生长的水墨画">
+<meta property="og:description" content="点高处得远山，点低处得近岭；拖红日换天光，起风、落雪、题字、落款，再存成一张画。">
+<meta property="og:url" content="https://lilili-xian07.github.io/portfolio/projects/heshan/index.html">
+<meta property="og:image" content="https://lilili-xian07.github.io/portfolio/assets/heshan-cover.webp">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="纸上河山 · 会生长的水墨画">
+<meta name="twitter:description" content="点高处得远山，点低处得近岭；拖红日换天光，起风、落雪、题字、落款，再存成一张画。">
+<meta name="twitter:image" content="https://lilili-xian07.github.io/portfolio/assets/heshan-cover.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='%23a93d2e'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23f7efdd' font-family='KaiTi,serif'%3E山%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:#efe6d2;overflow:hidden;color:#3d392f;
+    font-family:"KaiTi","STKaiti","Kaiti SC","Songti SC","PingFang SC","Microsoft YaHei",serif;
+    -webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;
+  }
+  #app{position:fixed;inset:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #ink{touch-action:none;cursor:crosshair;z-index:2}
+
+  .brand{
+    position:absolute;left:clamp(18px,3vw,40px);top:clamp(16px,2.6vh,30px);z-index:10;
+    display:flex;align-items:center;gap:12px;pointer-events:none;
+  }
+  .brand-mark{
+    width:30px;height:30px;border-radius:5px;background:#a93d2e;color:#f7efdd;
+    display:grid;place-items:center;font-size:19px;line-height:1;transform:rotate(-3deg);
+    opacity:.9;box-shadow:inset 0 0 0 1.5px rgba(250,240,220,.25);
+  }
+  .brand h1{margin:0;font-weight:400;font-size:clamp(19px,2vw,25px);letter-spacing:.26em;color:rgba(48,45,38,.86);line-height:1.1}
+  .brand p{margin:5px 0 0;font-size:11px;letter-spacing:.2em;color:rgba(60,55,44,.55)}
+
+  .back{
+    position:absolute;left:50%;top:clamp(14px,2.2vh,24px);transform:translateX(-50%);z-index:30;
+    display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;
+    font-size:13px;letter-spacing:.12em;text-decoration:none;white-space:nowrap;
+    color:rgba(60,52,38,.8);background:rgba(248,241,227,.58);border:1px solid rgba(95,78,50,.14);
+    box-shadow:0 4px 16px rgba(80,60,30,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:background .25s,color .25s;
+  }
+  .back:hover{background:rgba(248,241,227,.95);color:#9c3424}
+  .back:focus-visible{outline:2px solid #a84433;outline-offset:3px}
+
+  .hint{
+    position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:10;margin:0;
+    font-size:clamp(12px,1.1vw,14px);letter-spacing:.08em;color:rgba(48,44,35,.76);
+    white-space:nowrap;pointer-events:none;transition:opacity .8s ease;
+    padding:4px 14px 5px;border-radius:999px;background:rgba(248,241,227,.6);
+    box-shadow:0 2px 12px rgba(80,60,30,.06),inset 0 0 0 1px rgba(110,90,60,.07);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    text-shadow:0 1px 0 rgba(250,244,230,.5);
+  }
+  .hint.gone{opacity:0}
+
+  .dock{
+    position:absolute;left:50%;bottom:clamp(14px,2.4vh,26px);transform:translateX(-50%);z-index:20;
+    display:flex;align-items:center;gap:clamp(1px,.4vw,4px);padding:5px 8px;border-radius:999px;
+    background:rgba(248,241,227,.74);border:1px solid rgba(95,78,50,.14);
+    box-shadow:0 6px 24px rgba(80,60,30,.12),inset 0 1px 0 rgba(255,252,242,.7);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;
+  }
+  .dock button{
+    appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;color:#494234;
+    font-size:clamp(13px,1.25vw,17px);letter-spacing:.12em;padding:7px clamp(7px,1.05vw,14px);
+    border-radius:999px;cursor:pointer;transition:background .25s,color .25s;line-height:1.35;
+  }
+  .dock button:hover{background:rgba(70,60,40,.07)}
+  .dock button[aria-pressed="true"]{color:#9c3424;background:rgba(168,58,40,.09)}
+  .dock .sep{width:1px;height:16px;background:rgba(80,65,40,.16);margin:0 2px}
+
+  .toast{
+    position:absolute;left:50%;bottom:clamp(112px,12vh,132px);transform:translate(-50%,8px);z-index:25;
+    padding:7px 16px;border-radius:999px;background:rgba(46,44,36,.82);color:#f4eddb;
+    font-size:13px;letter-spacing:.08em;opacity:0;pointer-events:none;white-space:nowrap;
+    transition:opacity .3s ease,transform .3s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .modal{
+    position:fixed;inset:0;z-index:40;display:grid;place-items:center;
+    background:rgba(36,32,24,.30);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  }
+  .modal[hidden]{display:none}
+  .card{
+    width:min(420px,calc(100vw - 40px));background:#f6eedb;border:1px solid rgba(100,80,50,.18);
+    border-radius:18px;padding:26px 26px 22px;box-shadow:0 24px 60px rgba(40,30,15,.28);
+  }
+  .card h2{margin:0 0 4px;font-weight:400;font-size:26px;letter-spacing:.25em;color:#3d382f}
+  .card p{margin:0 0 16px;font-size:13px;color:rgba(60,54,44,.6);letter-spacing:.05em}
+  .card input{
+    width:100%;font:inherit;font-size:24px;letter-spacing:.12em;padding:12px 14px;border-radius:10px;
+    border:1px solid rgba(100,80,50,.25);background:rgba(255,252,244,.7);color:#342f26;outline:none;
+    user-select:text;-webkit-user-select:text;
+  }
+  .card input:focus{border-color:#a84433;box-shadow:0 0 0 3px rgba(168,68,51,.13)}
+  .card .row{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+  .card button{font:inherit;font-size:15px;padding:8px 18px;border-radius:999px;border:1px solid transparent;cursor:pointer;letter-spacing:.1em}
+  #textCancel{background:transparent;color:#6d6352;border-color:rgba(100,80,50,.2)}
+  #textOk{background:#a5402f;color:#faf1df}
+  button:focus-visible{outline:2px solid #a84433;outline-offset:3px}
+
+  @media (max-width:560px){
+    .back{left:auto;right:12px;transform:none;font-size:12px;padding:5px 11px;letter-spacing:.06em;top:12px}
+    .dock{gap:0;padding:4px 5px}
+    .dock .sep{display:none}
+    .dock button{padding:7px 7px;letter-spacing:.04em;font-size:14px}
+    .hint{bottom:78px;font-size:11.5px;letter-spacing:.02em}
+    .brand p{display:none}
+    .brand{gap:9px}
+    .brand-mark{width:26px;height:26px;font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hint,.toast{transition:none}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="back" href="../../index.html">← 作品集</a>
+  <canvas id="paper" aria-hidden="true"></canvas>
+  <canvas id="ink" aria-label="纸上河山：点击画面长出山峦，拖动红日可换天光"></canvas>
+
+  <header class="brand">
+    <div class="brand-mark" aria-hidden="true">山</div>
+    <div>
+      <h1>纸上河山</h1>
+      <p>点山成岭 · 一笔一峰</p>
+    </div>
+  </header>
+
+  <p id="hint" class="hint">点高处得远山，点低处得近岭　·　拖动红日换天光</p>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <nav class="dock" aria-label="画作工具">
+    <button type="button" data-act="new" title="换一幅新景（N）">换一幅</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" data-act="wind" title="起风（W）">起风</button>
+    <button type="button" data-act="snow" title="落雪（S）" aria-pressed="false">落雪</button>
+    <button type="button" data-act="text" title="题字落款（T）">题字</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" data-act="save" title="把当前画作存为 PNG">存图</button>
+    <button type="button" data-act="sound" title="声音开关" aria-pressed="true">声</button>
+  </nav>
+
+  <div id="modal" class="modal" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">题字</h2>
+      <p>写一句此刻想留在画上的话，最多十六字。</p>
+      <input id="textInput" type="text" maxlength="16" placeholder="山在虚无缥缈间" autocomplete="off" spellcheck="false">
+      <div class="row">
+        <button type="button" id="textCancel">再想想</button>
+        <button type="button" id="textOk">落款</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ *
+   *  纸上河山 — a small ink-wash landscape that grows where you click.  *
+   * ------------------------------------------------------------------ */
+
+  const TAU = Math.PI * 2;
+  const BRUSH = '"KaiTi","STKaiti","Kaiti SC","Songti SC","Noto Serif CJK SC",serif';
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const rgba = (c, a) => 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a.toFixed(3) + ')';
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ---------- DOM ---------- */
+  const paperCanvas = document.getElementById('paper');
+  const inkCanvas = document.getElementById('ink');
+  const sctx = paperCanvas.getContext('2d');
+  const actx = inkCanvas.getContext('2d');
+  const hintEl = document.getElementById('hint');
+  const toastEl = document.getElementById('toast');
+  const modal = document.getElementById('modal');
+  const textInput = document.getElementById('textInput');
+
+  /* ---------- global state ---------- */
+  let W = 1280, H = 800, DPR = 1;
+  let paperC = null, puffC = null;
+  let dirty = true;
+  let gust = 0;
+  let soundOn = true;
+  let orderSeq = 0;
+  let snowParts = [];
+  let birds = [];
+  let nextBirdAt = 0;
+  let boatAt = 0;
+  let lastT = 0;
+  let hintGone = false;
+
+  const state = {
+    mountains: [],
+    sun: { nx: 0.76, ny: 0.19, r: 40 },
+    inscription: '',
+    snow: false,
+    boat: { x: 0.3, y: 0.85 }
+  };
+
+  const mist = [];
+
+  /* ================================================================== *
+   *  PAPER
+   * ================================================================== */
+  function buildPaper() {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(W * DPR));
+    c.height = Math.max(1, Math.round(H * DPR));
+    const g = c.getContext('2d');
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const grad = g.createRadialGradient(W * 0.42, H * 0.38, Math.min(W, H) * 0.12, W * 0.5, H * 0.5, Math.max(W, H) * 0.82);
+    grad.addColorStop(0, '#f9f2e3');
+    grad.addColorStop(0.55, '#f2e9d5');
+    grad.addColorStop(1, '#e9dcc4');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, W, H);
+
+    // fine grain tile, multiplied over the base
+    const T = 192;
+    const tc = document.createElement('canvas');
+    tc.width = T; tc.height = T;
+    const tg = tc.getContext('2d');
+    const img = tg.createImageData(T, T);
+    const dd = img.data;
+    for (let i = 0; i < T * T; i++) {
+      const v = 234 + Math.floor(Math.random() * 21);
+      dd[i * 4] = v; dd[i * 4 + 1] = v - 3; dd[i * 4 + 2] = v - 8; dd[i * 4 + 3] = 255;
+    }
+    tg.putImageData(img, 0, 0);
+    g.save();
+    g.globalCompositeOperation = 'multiply';
+    g.globalAlpha = 0.55;
+    g.fillStyle = g.createPattern(tc, 'repeat');
+    g.fillRect(0, 0, W, H);
+    g.restore();
+
+    // fibres and specks
+    const count = Math.round((W * H) / 1100);
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * W, y = Math.random() * H;
+      if (Math.random() < 0.7) {
+        const len = 3 + Math.random() * 16;
+        const ang = Math.random() * Math.PI;
+        g.strokeStyle = 'rgba(112,88,55,' + (0.012 + Math.random() * 0.03).toFixed(3) + ')';
+        g.lineWidth = 0.4 + Math.random() * 0.7;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+        g.stroke();
+      } else {
+        g.fillStyle = 'rgba(96,76,50,' + (0.015 + Math.random() * 0.04).toFixed(3) + ')';
+        g.beginPath();
+        g.arc(x, y, 0.3 + Math.random() * 0.9, 0, TAU);
+        g.fill();
+      }
+    }
+
+    // soft vignette
+    const vg = g.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.35, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+    vg.addColorStop(0, 'rgba(96,72,40,0)');
+    vg.addColorStop(1, 'rgba(96,72,40,.16)');
+    g.fillStyle = vg;
+    g.fillRect(0, 0, W, H);
+
+    paperC = c;
+  }
+
+  function buildPuff() {
+    const size = 256;
+    puffC = document.createElement('canvas');
+    puffC.width = size; puffC.height = size;
+    const g = puffC.getContext('2d');
+    const gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    gr.addColorStop(0, 'rgba(250,246,235,0.62)');
+    gr.addColorStop(0.35, 'rgba(250,246,235,0.42)');
+    gr.addColorStop(0.7, 'rgba(250,246,235,0.14)');
+    gr.addColorStop(1, 'rgba(250,246,235,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, size, size);
+  }
+
+  function initMist() {
+    mist.length = 0;
+    for (let i = 0; i < 9; i++) {
+      mist.push({
+        x: Math.random(),
+        y: rand(0.55, 0.93),
+        rx: rand(0.17, 0.36),
+        ry: rand(0.03, 0.065),
+        spd: rand(0.0016, 0.0062),
+        a: rand(0.28, 0.56),
+        wob: Math.random() * TAU
+      });
+    }
+  }
+
+  /* ================================================================== *
+   *  MOUNTAINS
+   * ================================================================== */
+  // the ridges are designed for a landscape sheet; on tall screens keep their
+  // proportions but pull them in so the composition still breathes
+  function widthFactor() {
+    return clamp(W / (H * 1.45), 0.5, 1);
+  }
+
+  function syncMount(m) {
+    m.x = m.nx * W;
+    m.baseY = m.nby * H;
+    m.height = m.nh * H;
+    m.span = m.ns * H * widthFactor();
+  }
+
+  function depthT(nby) {
+    return clamp((nby - 0.16) / 0.84, 0, 1);
+  }
+  function depthAlpha(nby) {
+    const t = depthT(nby);
+    return 0.14 + 0.76 * Math.pow(t, 1.15);
+  }
+
+  function makeNoise(rng, n) {
+    const arr = new Float32Array(n);
+    for (let i = 0; i < n; i++) arr[i] = rng();
+    return function (x) {
+      const i = Math.floor(x), f = x - i;
+      const u = f * f * (3 - 2 * f);
+      const a = arr[((i % n) + n) % n];
+      const b = arr[(((i + 1) % n) + n) % n];
+      return a + (b - a) * u;
+    };
+  }
+  function fbm(noise, x, oct) {
+    let sum = 0, amp = 1, norm = 0;
+    for (let o = 0; o < oct; o++) {
+      sum += amp * noise(x);
+      norm += amp;
+      x = x * 2.03 + 17.3;
+      amp *= 0.5;
+    }
+    return sum / norm;
+  }
+
+  function drawPine(g, x, y, h, ink, alpha, rng) {
+    g.save();
+    g.translate(x, y);
+    g.rotate((rng() - 0.5) * 0.12);
+    g.strokeStyle = rgba(ink, clamp(alpha, 0, 0.96));
+    g.lineCap = 'round';
+    g.lineWidth = Math.max(0.8, h * 0.055);
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.quadraticCurveTo(-h * 0.05, -h * 0.5, h * 0.02, -h);
+    g.stroke();
+    const layers = 4;
+    for (let k = 0; k < layers; k++) {
+      const ly = -h * (0.32 + (0.68 * k) / layers);
+      const len = h * (0.34 - 0.045 * k) * (0.8 + rng() * 0.35);
+      g.lineWidth = Math.max(0.8, h * 0.062);
+      g.beginPath();
+      g.moveTo(h * 0.01, ly + h * 0.02);
+      g.quadraticCurveTo(-len * 0.35, ly + h * 0.06, -len, ly + h * 0.2);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(h * 0.01, ly + h * 0.02);
+      g.quadraticCurveTo(len * 0.35, ly + h * 0.06, len * 0.82, ly + h * 0.17);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  function buildSprite(m) {
+    const cw = Math.max(48, Math.ceil(m.span));
+    const height = Math.max(22, m.height);
+    const pad = clamp(height * 0.15, 22, 58);
+    const ch = Math.ceil(height + pad);
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(cw * DPR));
+    c.height = Math.max(1, Math.round(ch * DPR));
+    const g = c.getContext('2d');
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const seed = (m.seed >>> 0) || 1;
+    const rng = mulberry32(seed);
+    const noise = makeNoise(rng, 128);
+    const t = depthT(m.nby);
+    const alpha = depthAlpha(m.nby);
+
+    // ink is cooler for distant ridges and warmer/blacker up close
+    const topC = [lerp(78, 35, t), lerp(99, 43, t), lerp(108, 49, t)];
+    const lowC = [lerp(96, 54, t), lerp(105, 57, t), lerp(101, 52, t)];
+
+    // ---- silhouette
+    const mainC = 0.5 + (rng() - 0.5) * 0.12;
+    const dir = rng() < 0.5 ? -1 : 1;
+    const peaks = [{
+      c: mainC,
+      wl: 0.34 + rng() * 0.16,
+      wr: 0.34 + rng() * 0.16,
+      a: 1
+    }];
+    peaks.push({
+      c: mainC + dir * (0.23 + rng() * 0.1),
+      wl: 0.17 + rng() * 0.08,
+      wr: 0.2 + rng() * 0.08,
+      a: 0.52 + rng() * 0.24
+    });
+    if (rng() < 0.8) {
+      peaks.push({
+        c: mainC - dir * (0.24 + rng() * 0.12),
+        wl: 0.16 + rng() * 0.09,
+        wr: 0.19 + rng() * 0.09,
+        a: 0.38 + rng() * 0.28
+      });
+    }
+
+    const N = 220;
+    const shape = new Float32Array(N + 1);
+    let mx = 0.0001;
+    for (let i = 0; i <= N; i++) {
+      const tt = i / N;
+      let env = 0;
+      for (const p of peaks) {
+        const v = tt < p.c ? 1 - (p.c - tt) / p.wl : 1 - (tt - p.c) / p.wr;
+        if (v > 0) {
+          const q = Math.pow(v, 1.32) * p.a;
+          if (q > env) env = q;
+        }
+      }
+      const n1 = fbm(noise, tt * 3.3 + 1.7, 4);
+      const n2 = noise(tt * 29.0 + 5.1) - 0.5;
+      let s = env * (0.74 + 0.38 * (n1 - 0.5)) + env * 0.075 * n2;
+      const edge = Math.max(0, Math.min(1, tt / 0.055, (1 - tt) / 0.055));
+      s *= edge;
+      shape[i] = Math.max(0, s);
+      if (shape[i] > mx) mx = shape[i];
+    }
+    const ys = new Float32Array(N + 1);
+    for (let i = 0; i <= N; i++) {
+      shape[i] /= mx;
+      ys[i] = pad + (1 - shape[i]) * height;
+    }
+
+    // ---- body path
+    const path = new Path2D();
+    path.moveTo(0, pad + height);
+    for (let i = 0; i <= N; i++) path.lineTo((i / N) * cw, ys[i]);
+    path.lineTo(cw, pad + height);
+    path.closePath();
+
+    const grad = g.createLinearGradient(0, pad, 0, pad + height);
+    grad.addColorStop(0, rgba(topC, alpha));
+    grad.addColorStop(0.3, rgba(topC, alpha * 0.9));
+    grad.addColorStop(0.62, rgba(lowC, alpha * 0.52));
+    grad.addColorStop(0.86, rgba(lowC, alpha * 0.18));
+    grad.addColorStop(1, rgba(lowC, 0));
+    g.fillStyle = grad;
+    g.fill(path);
+
+    // extra pooled ink just under the ridge (gives a wet brush edge)
+    g.save();
+    g.clip(path);
+    const pooled = g.createLinearGradient(0, pad, 0, pad + height * 0.42);
+    pooled.addColorStop(0, rgba(topC, alpha * 0.26));
+    pooled.addColorStop(1, rgba(topC, 0));
+    g.fillStyle = pooled;
+    g.fill(path);
+
+    // ---- cun strokes (皴) clipped inside the mountain
+    const strokes = Math.round(22 + 70 * t);
+    for (let k = 0; k < strokes; k++) {
+      const tt = 0.05 + rng() * 0.9;
+      const id = Math.round(tt * N);
+      const sy = ys[id];
+      if (sy > pad + height * 0.78) continue;
+      const dirX = tt < mainC ? -1 : 1;
+      const len = (6 + rng() * 22) * (0.55 + 0.65 * t) * (height / 320);
+      const x0 = tt * cw;
+      const y0 = sy + 1 + rng() * 2;
+      g.beginPath();
+      g.moveTo(x0, y0);
+      g.quadraticCurveTo(x0 + dirX * len * 0.28, y0 + len * 0.5, x0 + dirX * len * 0.5, y0 + len);
+      g.strokeStyle = rgba(topC, alpha * (0.1 + rng() * 0.22));
+      g.lineWidth = 0.6 + rng() * 0.9;
+      g.stroke();
+    }
+
+    // ---- moss dots
+    const dots = Math.round(9 + 20 * t);
+    for (let k = 0; k < dots; k++) {
+      const tt = 0.12 + rng() * 0.76;
+      const id = Math.round(tt * N);
+      if (shape[id] < 0.22) continue;
+      const x = tt * cw;
+      const y = ys[id] + rng() * 3;
+      g.beginPath();
+      g.ellipse(x, y, 0.8 + rng() * 1.5, 0.5 + rng() * 0.9, rng() * 0.5, 0, TAU);
+      g.fillStyle = rgba(topC, alpha * (0.28 + rng() * 0.3));
+      g.fill();
+    }
+    g.restore();
+
+    // ---- ridge line, drawn as a slightly uneven brush stroke
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    for (let i = 0; i < N; i++) {
+      const sh = Math.min(shape[i], shape[i + 1]);
+      if (sh < 0.008) continue;
+      const fadeOut = Math.min(1, sh / 0.06);
+      g.beginPath();
+      g.moveTo((i / N) * cw, ys[i]);
+      g.lineTo(((i + 1) / N) * cw, ys[i + 1]);
+      g.strokeStyle = rgba(topC, clamp(alpha * (0.8 + noise(i * 0.21) * 0.52) * fadeOut, 0, 0.96));
+      g.lineWidth = Math.max(0.45, 0.8 + 0.9 * t + (noise(i * 0.35) - 0.5) * 0.9);
+      g.stroke();
+    }
+
+    // ---- pines on nearer ridges
+    if (t > 0.42) {
+      const trees = Math.round(1 + rng() * 3 + Math.max(0, t - 0.42) * 5);
+      const spots = [];
+      let tries = 0;
+      while (spots.length < trees && tries < 70) {
+        tries++;
+        const tt = 0.12 + rng() * 0.76;
+        if (Math.abs(tt - mainC) < 0.05) continue;
+        const id = Math.round(tt * N);
+        if (shape[id] < 0.25 || shape[id] > 0.82) continue;
+        if (spots.some((s) => Math.abs(s - tt) < 0.045)) continue;
+        spots.push(tt);
+        const tx = tt * cw, ty = ys[id];
+        const th = clamp(height * (0.035 + rng() * 0.03), 9, 26);
+        drawPine(g, tx, ty + 1, th, topC, alpha * 0.82, rng);
+      }
+    }
+
+    return { canvas: c, w: cw, h: ch };
+  }
+
+  function drawMountain(g, m, e) {
+    if (!m._sprite) m._sprite = buildSprite(m);
+    const s = m._sprite;
+    g.save();
+    g.translate(m.x, m.baseY);
+    g.scale(0.74 + 0.26 * e, e);
+    g.globalAlpha = Math.min(1, e * 1.35);
+    g.drawImage(s.canvas, -s.w / 2, -s.h, s.w, s.h);
+    g.restore();
+  }
+
+  /* ================================================================== *
+   *  SUN
+   * ================================================================== */
+  function drawSun(g) {
+    const x = state.sun.nx * W, y = state.sun.ny * H, r = state.sun.r;
+    const low = clamp((state.sun.ny - 0.16) / 0.3, 0, 1);
+
+    // warm wash when the sun hangs low
+    if (low > 0.01) {
+      const wash = g.createLinearGradient(0, H * 0.35, 0, H);
+      wash.addColorStop(0, 'rgba(224,146,98,0)');
+      wash.addColorStop(1, 'rgba(224,146,98,' + (0.11 * low).toFixed(3) + ')');
+      g.fillStyle = wash;
+      g.fillRect(0, 0, W, H);
+    }
+
+    const haloR = r * (4.4 + low * 2);
+    const halo = g.createRadialGradient(x, y, r * 0.6, x, y, haloR);
+    halo.addColorStop(0, 'rgba(206,112,80,' + (0.2 + low * 0.1).toFixed(3) + ')');
+    halo.addColorStop(0.3, 'rgba(206,112,80,' + (0.08 + low * 0.05).toFixed(3) + ')');
+    halo.addColorStop(1, 'rgba(206,112,80,0)');
+    g.fillStyle = halo;
+    g.beginPath();
+    g.arc(x, y, haloR, 0, TAU);
+    g.fill();
+
+    g.save();
+    g.globalCompositeOperation = 'multiply';
+    const core = g.createRadialGradient(x - r * 0.2, y - r * 0.24, r * 0.1, x, y, r);
+    core.addColorStop(0, 'rgba(214,108,76,.97)');
+    core.addColorStop(0.7, 'rgba(192,80,56,.92)');
+    core.addColorStop(1, 'rgba(176,60,46,.84)');
+    g.fillStyle = core;
+    g.beginPath();
+    g.arc(x, y, r, 0, TAU);
+    g.fill();
+    g.restore();
+
+  }
+
+  function hitSun(x, y) {
+    const sx = state.sun.nx * W, sy = state.sun.ny * H;
+    return Math.hypot(x - sx, y - sy) < Math.max(state.sun.r * 2.2, 46);
+  }
+
+  /* ================================================================== *
+   *  SCENE (static layer)
+   * ================================================================== */
+  function drawScene(now) {
+    const g = sctx;
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    g.clearRect(0, 0, W, H);
+    g.drawImage(paperC, 0, 0, W, H);
+    drawSun(g);
+
+    const list = state.mountains.slice().sort((a, b) => (a.nby - b.nby) || (a.order - b.order));
+    for (const m of list) {
+      const k = (now - m.appearAt) / m.dur;
+      if (k <= 0) continue;
+      const e = k >= 1 ? 1 : 1 - Math.pow(1 - k, 3);
+      drawMountain(g, m, e);
+    }
+
+    if (list.length) {
+      // ground haze that lets the nearest ridges dissolve into the paper
+      const fade = g.createLinearGradient(0, H * 0.8, 0, H);
+      fade.addColorStop(0, 'rgba(242,233,213,0)');
+      fade.addColorStop(1, 'rgba(242,233,213,.55)');
+      g.fillStyle = fade;
+      g.fillRect(0, H * 0.8, W, H * 0.2);
+    }
+  }
+
+  /* ================================================================== *
+   *  INSCRIPTION + SEAL
+   * ================================================================== */
+  function drawInscription(g) {
+    const chars = Array.from(state.inscription.replace(/\s+/g, ''));
+    if (!chars.length) return;
+    const fs = clamp(Math.min(W, H) * 0.032, 17, 27);
+    const lineH = fs * 1.44;
+    const cx = W - clamp(W * 0.055, 44, 78);
+    const top = clamp(H * 0.07, 42, 72);
+    const size = Math.round(fs * 1.9);
+    // how many characters fit in one column above the tools strip
+    const bottomLimit = H - clamp(H * 0.14, 70, 126);
+    const cap = Math.max(3, Math.floor((bottomLimit - top - fs * 0.5 - fs * 0.72 - size) / lineH) + 1);
+    const cols = Math.ceil(chars.length / cap);
+    const colW = fs * 1.62;
+
+    g.save();
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = fs + 'px ' + BRUSH;
+    g.fillStyle = 'rgba(42,39,33,.81)';
+    g.shadowColor = 'rgba(247,240,224,.85)';
+    g.shadowBlur = fs * 0.4;
+    for (let i = 0; i < chars.length; i++) {
+      const col = Math.floor(i / cap);
+      const row = i % cap;
+      g.fillText(chars[i], cx - col * colW, top + fs * 0.5 + row * lineH);
+    }
+    g.restore();
+
+    // red seal beneath the last column
+    const lastCol = cols - 1;
+    const lastCount = chars.length - lastCol * cap;
+    const sealX = cx - lastCol * colW;
+    const cy = top + fs * 0.5 + (lastCount - 1) * lineH + fs * 0.72 + size / 2;
+    g.save();
+    g.translate(sealX, cy);
+    g.rotate(-0.035);
+    g.fillStyle = 'rgba(168,52,38,.88)';
+    const r = size * 0.12;
+    g.beginPath();
+    g.moveTo(-size / 2 + r, -size / 2);
+    g.arcTo(size / 2, -size / 2, size / 2, size / 2, r);
+    g.arcTo(size / 2, size / 2, -size / 2, size / 2, r);
+    g.arcTo(-size / 2, size / 2, -size / 2, -size / 2, r);
+    g.arcTo(-size / 2, -size / 2, size / 2, -size / 2, r);
+    g.closePath();
+    g.fill();
+
+    // a few worn specks, like a stamp lifted off rough paper
+    const wr = mulberry32(20261216);
+    for (let i = 0; i < 12; i++) {
+      g.fillStyle = 'rgba(243,235,217,' + (0.18 + wr() * 0.3).toFixed(2) + ')';
+      g.beginPath();
+      g.ellipse((wr() - 0.5) * size * 0.92, (wr() - 0.5) * size * 0.92, wr() * 1.4 + 0.4, wr() * 0.8 + 0.3, wr() * 3, 0, TAU);
+      g.fill();
+    }
+
+    g.fillStyle = 'rgba(250,243,229,.95)';
+    g.font = Math.round(size * 0.36) + 'px ' + BRUSH;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const chs = ['纸', '上', '河', '山'];
+    const d = size * 0.225;
+    const pos = [[-d, -d], [d, -d], [-d, d], [d, d]];
+    for (let i = 0; i < 4; i++) g.fillText(chs[i], pos[i][0], pos[i][1] + size * 0.02);
+    g.restore();
+  }
+
+  /* ================================================================== *
+   *  ANIMATED LAYER — mist, boat, snow, birds
+   * ================================================================== */
+  function drawBoat(g, now) {
+    const x = state.boat.x * W;
+    const y = state.boat.y * H + Math.sin(now * 0.0013) * 1.6;
+    const s = clamp(Math.min(W, H) / 760, 0.75, 1.5);
+    const ink = 'rgba(42,46,46,.62)';
+    g.save();
+    g.translate(x, y);
+    g.rotate(Math.sin(now * 0.0009) * 0.012);
+    g.scale(s, s);
+    g.strokeStyle = ink;
+    g.fillStyle = ink;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+
+    // water lines
+    g.strokeStyle = 'rgba(60,66,62,.18)';
+    g.lineWidth = 0.9;
+    for (let i = 0; i < 3; i++) {
+      g.beginPath();
+      g.moveTo(-34 + i * 8, 13 + i * 4);
+      g.quadraticCurveTo(0, 17 + i * 4, 38 - i * 6, 12 + i * 4);
+      g.stroke();
+    }
+
+    g.strokeStyle = ink;
+    // hull
+    g.lineWidth = 1.9;
+    g.beginPath();
+    g.moveTo(-30, 0);
+    g.quadraticCurveTo(0, 9, 30, -1);
+    g.stroke();
+    g.lineWidth = 1.1;
+    g.beginPath();
+    g.moveTo(-24, 4);
+    g.quadraticCurveTo(0, 12, 24, 3);
+    g.stroke();
+
+    // canopy
+    g.beginPath();
+    g.moveTo(-12, -1);
+    g.quadraticCurveTo(-6, -17, 10, -10);
+    g.lineTo(14, -1);
+    g.closePath();
+    g.fill();
+
+    // fisher with a straw hat and a pole
+    g.beginPath();
+    g.arc(19, -7, 2.7, 0, TAU);
+    g.fill();
+    g.beginPath();
+    g.moveTo(12, -9);
+    g.lineTo(20, -16);
+    g.lineTo(27, -9);
+    g.closePath();
+    g.fill();
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(19, -4);
+    g.lineTo(20, 2);
+    g.stroke();
+    g.lineWidth = 0.8;
+    g.beginPath();
+    g.moveTo(20, -6);
+    g.lineTo(43, -25);
+    g.stroke();
+
+    g.restore();
+  }
+
+  function spawnBirds(n, fast) {
+    const baseY = fast ? rand(0.16, 0.4) : rand(0.12, 0.34);
+    for (let i = 0; i < n; i++) {
+      birds.push({
+        x: fast ? rand(-0.22, -0.02) : rand(-0.12, 0.0),
+        y: baseY + rand(-0.07, 0.07),
+        vx: fast ? rand(0.085, 0.15) : rand(0.014, 0.026),
+        w: rand(5, 10),
+        flap: fast ? rand(11, 16) : rand(5, 8),
+        ph: Math.random() * TAU,
+        osc: rand(0.0005, 0.003),
+        a: rand(0.35, 0.55),
+        fast: !!fast
+      });
+    }
+  }
+
+  function drawBirds(g, now, dt) {
+    for (let i = birds.length - 1; i >= 0; i--) {
+      const b = birds[i];
+      b.x += b.vx * dt * (1 + gust * (b.fast ? 2.5 : 5));
+      b.y += Math.sin(now * b.flap * 0.0007 + b.ph) * b.osc * dt;
+      if (b.x > 1.15) { birds.splice(i, 1); continue; }
+      const x = b.x * W, y = b.y * H;
+      const w = b.w * clamp(Math.min(W, H) / 820, 0.75, 1.5);
+      const f = Math.sin(now * 0.001 * b.flap + b.ph);
+      const lift = -f * w * 0.42;
+      g.strokeStyle = 'rgba(48,53,55,' + b.a + ')';
+      g.lineWidth = Math.max(1, w * 0.16);
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(x - w, y + lift);
+      g.quadraticCurveTo(x - w * 0.4, y - w * 0.28 + lift * 0.35, x, y);
+      g.quadraticCurveTo(x + w * 0.4, y - w * 0.28 + lift * 0.35, x + w, y + lift);
+      g.stroke();
+    }
+  }
+
+  function makeSnow() {
+    snowParts = [];
+    const n = Math.round(clamp((W * H) / 9000, 60, 220));
+    for (let i = 0; i < n; i++) {
+      snowParts.push({
+        x: Math.random(), y: Math.random(),
+        r: rand(0.7, 2.4) * clamp(Math.min(W, H) / 700, 0.8, 1.3),
+        vy: rand(0.025, 0.06),
+        vx: rand(-0.008, 0.008),
+        ph: Math.random() * TAU,
+        a: rand(0.45, 0.95),
+        sw: rand(0.004, 0.012)
+      });
+    }
+  }
+
+  function drawSnow(g, now, dt) {
+    for (const p of snowParts) {
+      p.y += p.vy * dt;
+      p.x += (p.vx + Math.sin(now * 0.001 + p.ph) * p.sw + gust * 0.02) * dt;
+      if (p.y > 1.02) { p.y = -0.02; p.x = Math.random(); }
+      if (p.x > 1.02) p.x -= 1.04; else if (p.x < -0.02) p.x += 1.04;
+      g.globalAlpha = p.a;
+      g.fillStyle = 'rgb(255,252,244)';
+      g.beginPath();
+      g.arc(p.x * W, p.y * H, p.r, 0, TAU);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+
+  function drawAnim(now, dt) {
+    const g = actx;
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    g.clearRect(0, 0, W, H);
+
+    // a blank sheet keeps only the sun; mist, boat and birds arrive with the hills
+    if (state.mountains.length) {
+      for (const p of mist) {
+        p.x += p.spd * dt * (1 + gust * 7);
+        if (p.x - p.rx > 1) p.x = -p.rx;
+        const x = p.x * W;
+        const y = (p.y + Math.sin(now * 0.00022 + p.wob) * 0.006) * H;
+        g.globalAlpha = p.a;
+        g.drawImage(puffC, x - p.rx * W, y - p.ry * H, p.rx * 2 * W, p.ry * 2 * H);
+      }
+      g.globalAlpha = 1;
+      const boatFade = clamp((now - boatAt) / 1200, 0, 1);
+      if (boatFade > 0) {
+        g.globalAlpha = boatFade;
+        drawBoat(g, now);
+        g.globalAlpha = 1;
+      }
+    }
+    drawInscription(g);
+    if (state.snow) drawSnow(g, now, dt);
+    drawBirds(g, now, dt);
+    g.globalAlpha = 1;
+  }
+
+  /* ================================================================== *
+   *  SCENES
+   * ================================================================== */
+  const TEMPLATES = [
+    [ // 群峰环抱，近山压左下
+      [0.30, 0.46, 0.235, 1.0], [0.53, 0.43, 0.19, 1.0], [0.75, 0.47, 0.23, 1.0],
+      [0.36, 0.67, 0.30, 1.0], [0.67, 0.69, 0.25, 1.0],
+      [0.22, 0.985, 0.385, 1.0], [0.86, 0.99, 0.22, 1.0]
+    ],
+    [ // 左实右虚，留一片空
+      [0.22, 0.50, 0.22, 0.95], [0.40, 0.44, 0.18, 0.9], [0.80, 0.52, 0.17, 0.95],
+      [0.30, 0.68, 0.30, 1.0], [0.58, 0.63, 0.20, 0.9],
+      [0.20, 1.00, 0.42, 1.05], [0.82, 0.95, 0.20, 1.0]
+    ],
+    [ // 中间主峰，两翼呼应
+      [0.18, 0.50, 0.20, 1.0], [0.50, 0.43, 0.245, 1.0], [0.80, 0.49, 0.22, 1.0],
+      [0.30, 0.70, 0.27, 1.0], [0.66, 0.69, 0.33, 1.0],
+      [0.55, 1.00, 0.40, 1.05], [0.10, 0.985, 0.28, 1.0]
+    ]
+  ];
+
+  const POEMS = [
+    '山在虚无缥缈间', '行到水穷处 坐看云起时', '我见青山多妩媚', '云深不知处',
+    '一蓑烟雨任平生', '青山依旧在', '此中有真意', '只在此山中',
+    '白云回望合', '江流天地外', '山高月小 水落石出', '相看两不厌'
+  ];
+  let lastPoem = -1;
+
+  function pickPoem() {
+    let i = lastPoem;
+    while (i === lastPoem) i = Math.floor(Math.random() * POEMS.length);
+    lastPoem = i;
+    return POEMS[i];
+  }
+
+  function blankScene() {
+    state.mountains.length = 0;
+    state.sun.nx = rand(0.6, 0.84);
+    state.sun.ny = rand(0.11, 0.26);
+    state.sun.r = clamp(Math.min(W, H) * 0.048, 20, 52);
+    state.inscription = '';
+    state.boat = { x: rand(0.2, 0.46), y: rand(0.82, 0.88) };
+    state.snow = false;
+    document.querySelector('[data-act="snow"]').setAttribute('aria-pressed', 'false');
+    snowParts = [];
+    birds = [];
+    nextBirdAt = Infinity;
+    boatAt = 0;
+    gust = 0;
+    dirty = true;
+  }
+
+  function newScene() {
+    const now = performance.now();
+    state.mountains.length = 0;
+
+    const T = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
+    const flip = Math.random() < 0.5;
+    T.forEach(([nx, nby, nh, sk], i) => {
+      let x = nx + (Math.random() - 0.5) * 0.06;
+      if (flip) x = 1 - x;
+      x = clamp(x, 0.04, 0.96);
+      const yb = clamp(nby + rand(-0.012, 0.012), 0.3, 1.015);
+      const hh = nh * rand(0.94, 1.06);
+      const ratio = 1.72 + Math.random() * 0.5;
+      state.mountains.push({
+        seed: (Math.random() * 0x7fffffff) | 0,
+        nx: x, nby: yb, nh: hh, ns: hh * ratio * sk,
+        appearAt: now, dur: 880, order: orderSeq++,
+        _sprite: null
+      });
+    });
+
+    // far to near, each rising in turn
+    state.mountains.sort((a, b) => a.nby - b.nby);
+    state.mountains.forEach((m, i) => {
+      m.appearAt = now + 160 + i * 115;
+      syncMount(m);
+    });
+
+    state.sun.nx = rand(0.6, 0.84);
+    state.sun.ny = rand(0.11, 0.26);
+    state.sun.r = clamp(Math.min(W, H) * 0.048, 20, 52);
+
+    state.inscription = pickPoem();
+    state.boat = { x: rand(0.2, 0.46), y: rand(0.82, 0.88) };
+    state.snow = false;
+    document.querySelector('[data-act="snow"]').setAttribute('aria-pressed', 'false');
+    snowParts = [];
+
+    birds = [];
+    spawnBirds(3 + Math.floor(Math.random() * 3), false);
+    nextBirdAt = now + rand(9000, 18000);
+    boatAt = now;
+    gust = 0;
+    dirty = true;
+  }
+
+  function addMountainAt(cx, cy) {
+    const now = performance.now();
+    const wasEmpty = state.mountains.length === 0;
+    const d = clamp(cy / H, 0, 1);
+    let height = H * (0.155 + 0.27 * d) * rand(0.88, 1.12);
+    let baseY = cy + height;
+    if (baseY > H * 1.025) {
+      baseY = H * 1.025;
+      height = Math.max(H * 0.13, baseY - cy);
+    }
+    const nh = height / H;
+    const ratio = rand(1.72, 2.32);
+    const ns = nh * ratio;
+    const m = {
+      seed: (Math.random() * 0x7fffffff) | 0,
+      nx: clamp(cx / W, 0, 1),
+      nby: baseY / H,
+      nh: nh,
+      ns: ns,
+      appearAt: now,
+      dur: 760,
+      order: orderSeq++,
+      _sprite: null
+    };
+    syncMount(m);
+    state.mountains.push(m);
+    if (state.mountains.length > 26) state.mountains.shift();
+    if (wasEmpty) {
+      boatAt = now;
+      nextBirdAt = now + rand(8000, 16000);
+    }
+    dirty = true;
+
+    // a pentatonic pluck: near ridges sound lower, far ones higher and softer
+    const notes = [196, 220, 246.94, 293.66, 329.63, 392, 440, 493.88, 587.33, 659.25];
+    const idx = Math.round(lerp(8.5, 0.5, clamp(d * 1.08, 0, 1)));
+    pluck(notes[clamp(idx, 0, notes.length - 1)], 0.35 + d * 0.25);
+    if (Math.random() < 0.3) pluck(notes[clamp(idx - 2, 0, notes.length - 1)], 0.2, 0.12);
+
+    hideHint();
+  }
+
+  /* ================================================================== *
+   *  SOUND (tiny pentatonic plucks + a breath of wind)
+   * ================================================================== */
+  let AC = null, masterGain = null, reverbIn = null, noiseBuf = null;
+
+  function makeImpulse(seconds, decay) {
+    const rate = AC.sampleRate;
+    const len = Math.floor(rate * seconds);
+    const buf = AC.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    return buf;
+  }
+
+  function ensureAudio() {
+    try {
+      if (!AC) {
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return null;
+        AC = new Ctor();
+        masterGain = AC.createGain();
+        masterGain.gain.value = soundOn ? 0.85 : 0;
+        masterGain.connect(AC.destination);
+        const conv = AC.createConvolver();
+        conv.buffer = makeImpulse(2.6, 2.8);
+        const wet = AC.createGain();
+        wet.gain.value = 0.3;
+        conv.connect(wet);
+        wet.connect(masterGain);
+        reverbIn = AC.createGain();
+        reverbIn.gain.value = 1;
+        reverbIn.connect(conv);
+      }
+      if (AC.state === 'suspended') AC.resume();
+      return AC;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function pluck(freq, vel, delay) {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const t = ac.currentTime + (delay || 0);
+    try {
+      const o1 = ac.createOscillator();
+      o1.type = 'triangle';
+      o1.frequency.setValueAtTime(freq * 1.012, t);
+      o1.frequency.exponentialRampToValueAtTime(freq, t + 0.07);
+      const o2 = ac.createOscillator();
+      o2.type = 'sine';
+      o2.frequency.setValueAtTime(freq * 2.006, t);
+      const o2g = ac.createGain();
+      o2g.gain.value = 0.16;
+
+      const env = ac.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.exponentialRampToValueAtTime(0.38 * vel, t + 0.01);
+      env.gain.exponentialRampToValueAtTime(0.16 * vel, t + 0.16);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+
+      const lp = ac.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.Q.value = 0.6;
+      lp.frequency.setValueAtTime(Math.min(6000, freq * 9), t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(300, freq * 2), t + 1.2);
+
+      o1.connect(env);
+      o2.connect(o2g);
+      o2g.connect(env);
+      env.connect(lp);
+      lp.connect(masterGain);
+      lp.connect(reverbIn);
+      o1.start(t); o2.start(t);
+      o1.stop(t + 2.5); o2.stop(t + 2.5);
+    } catch (e) { /* sound is a bonus, never a blocker */ }
+  }
+
+  function playWhoosh() {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    try {
+      if (!noiseBuf) {
+        const len = Math.floor(ac.sampleRate * 2);
+        noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
+        const d = noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      }
+      const t = ac.currentTime;
+      const src = ac.createBufferSource();
+      src.buffer = noiseBuf;
+      const bp = ac.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = 0.7;
+      bp.frequency.setValueAtTime(320, t);
+      bp.frequency.exponentialRampToValueAtTime(1150, t + 0.45);
+      bp.frequency.exponentialRampToValueAtTime(280, t + 1.5);
+      const env = ac.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.exponentialRampToValueAtTime(0.16, t + 0.3);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 1.75);
+      src.connect(bp); bp.connect(env); env.connect(masterGain);
+      src.start(t); src.stop(t + 1.8);
+    } catch (e) {}
+  }
+
+  function playRun() {
+    const seq = [392, 440, 587.33, 659.25];
+    seq.forEach((f, i) => pluck(f, 0.28, i * 0.085));
+  }
+
+  /* ================================================================== *
+   *  UI
+   * ================================================================== */
+  let toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1900);
+  }
+
+  function hideHint() {
+    if (hintGone) return;
+    hintGone = true;
+    hintEl.classList.add('gone');
+  }
+
+  function openText() {
+    textInput.value = state.inscription;
+    modal.hidden = false;
+    requestAnimationFrame(() => { textInput.focus(); textInput.select(); });
+  }
+  function closeText() { modal.hidden = true; }
+  function confirmText() {
+    state.inscription = Array.from(textInput.value.trim()).slice(0, 16).join('');
+    closeText();
+    pluck(440, 0.3);
+    pluck(659.25, 0.22, 0.12);
+    toast(state.inscription ? '已落款' : '这一幅，只留白');
+  }
+
+  function savePNG() {
+    const out = document.createElement('canvas');
+    out.width = paperCanvas.width;
+    out.height = paperCanvas.height;
+    const g = out.getContext('2d');
+    g.drawImage(paperCanvas, 0, 0);
+    g.drawImage(inkCanvas, 0, 0);
+    out.toBlob((blob) => {
+      if (!blob) { toast('这一幅没能存下来'); return; }
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      const name = '纸上河山-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.png';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 6000);
+      toast('已存下这幅河山');
+    }, 'image/png');
+  }
+
+  document.querySelectorAll('.dock button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const act = btn.getAttribute('data-act');
+      ensureAudio();
+      hideHint();
+      if (act === 'new') {
+        newScene();
+        playRun();
+        toast('换了一幅新河山');
+      } else if (act === 'wind') {
+        gust = 1;
+        spawnBirds(6 + Math.floor(Math.random() * 4), true);
+        playWhoosh();
+      } else if (act === 'snow') {
+        state.snow = !state.snow;
+        btn.setAttribute('aria-pressed', String(state.snow));
+        if (state.snow) {
+          makeSnow();
+          pluck(880, 0.16);
+          pluck(1174.66, 0.11, 0.09);
+        } else {
+          snowParts = [];
+        }
+        toast(state.snow ? '下雪了' : '雪停了');
+      } else if (act === 'text') {
+        openText();
+      } else if (act === 'save') {
+        savePNG();
+      } else if (act === 'sound') {
+        soundOn = !soundOn;
+        btn.setAttribute('aria-pressed', String(soundOn));
+        if (masterGain && AC) masterGain.gain.setTargetAtTime(soundOn ? 0.85 : 0, AC.currentTime, 0.04);
+        if (soundOn) pluck(392, 0.32);
+        toast(soundOn ? '声音开了' : '安静了');
+      }
+    });
+  });
+
+  document.getElementById('textCancel').addEventListener('click', closeText);
+  document.getElementById('textOk').addEventListener('click', confirmText);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeText(); });
+  textInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); confirmText(); }
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) { closeText(); return; }
+    if (!modal.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const acts = { n: 'new', w: 'wind', s: 'snow', t: 'text' };
+    const act = acts[e.key.toLowerCase()];
+    if (act) {
+      e.preventDefault();
+      const b = document.querySelector('.dock button[data-act="' + act + '"]');
+      if (b) b.click();
+    }
+  });
+
+  /* ---------- pointer: add mountains, drag the sun ---------- */
+  let dragSun = false;
+
+  function localPoint(e) {
+    const r = inkCanvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / r.width) * W,
+      y: ((e.clientY - r.top) / r.height) * H
+    };
+  }
+
+  inkCanvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    ensureAudio();
+    const p = localPoint(e);
+    if (hitSun(p.x, p.y)) {
+      dragSun = true;
+      try { inkCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      inkCanvas.style.cursor = 'grabbing';
+    } else {
+      addMountainAt(p.x, p.y);
+    }
+  });
+
+  inkCanvas.addEventListener('pointermove', (e) => {
+    const p = localPoint(e);
+    if (dragSun) {
+      state.sun.nx = clamp(p.x / W, 0.06, 0.94);
+      state.sun.ny = clamp(p.y / H, 0.05, 0.52);
+      dirty = true;
+    } else {
+      inkCanvas.style.cursor = hitSun(p.x, p.y) ? 'grab' : 'crosshair';
+    }
+  });
+
+  function endDrag(e) {
+    if (!dragSun) return;
+    dragSun = false;
+    inkCanvas.style.cursor = 'crosshair';
+    try { if (e.pointerId != null && inkCanvas.hasPointerCapture(e.pointerId)) inkCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+  }
+  inkCanvas.addEventListener('pointerup', endDrag);
+  inkCanvas.addEventListener('pointercancel', endDrag);
+
+  /* ================================================================== *
+   *  LAYOUT + LOOP
+   * ================================================================== */
+  function onResize() {
+    W = Math.max(320, window.innerWidth);
+    H = Math.max(360, window.innerHeight);
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    for (const cv of [paperCanvas, inkCanvas]) {
+      cv.width = Math.round(W * DPR);
+      cv.height = Math.round(H * DPR);
+    }
+    state.sun.r = clamp(Math.min(W, H) * 0.048, 20, 52);
+    buildPaper();
+    buildPuff();
+    for (const m of state.mountains) { syncMount(m); m._sprite = null; }
+    dirty = true;
+  }
+
+  let resizeRaf = 0;
+  window.addEventListener('resize', () => {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; onResize(); });
+  });
+
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000));
+    lastT = now;
+    gust *= Math.exp(-dt / 0.9);
+    if (gust < 0.001) gust = 0;
+
+    let rising = false;
+    for (const m of state.mountains) {
+      if (now < m.appearAt + m.dur) { rising = true; break; }
+    }
+    if (dirty || rising) {
+      drawScene(now);
+      dirty = false;
+    }
+
+    if (state.mountains.length && now > nextBirdAt) {
+      if (birds.length < 6) spawnBirds(2 + Math.floor(Math.random() * 3), false);
+      nextBirdAt = now + rand(11000, 24000);
+    }
+
+    drawAnim(now, dt);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- go ---------- */
+  initMist();
+  onResize();
+  blankScene();
+  requestAnimationFrame(frame);
+
+  // a tiny handle for debugging / automated checks
+  window.__paperMountains = {
+    state: state,
+    addMountainAt: addMountainAt,
+    newScene: newScene,
+    blankScene: blankScene,
+    savePNG: savePNG
+  };
+})();
+</script>
+</body>
+</html>
