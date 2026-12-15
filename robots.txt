@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lilili-xian07.github.io/portfolio/sitemap.xml
