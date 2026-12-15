@@ -1,4 +1,4 @@
-# 李衔 · 个人主页 + 作品集（v0）
+# L1X1an · 个人主页 + 作品集（v0）
 
 一个纯静态的个人主页 / 作品集：无框架、无数据库、无外部请求，双击 `index.html` 就能看。
 
@@ -45,7 +45,7 @@ portfolio/
 
 ## 已填入的个人信息
 
-- **名字**：李衔（`index.html` 的标题、导航品牌、Hero、代码卡片、关于区、页脚；`projects/miniprogram.html` 的标题、导航品牌、页脚）
+- **名字**：L1X1an（`index.html` 的标题、导航品牌、Hero、代码卡片、关于区、页脚；`projects/miniprogram.html` 的标题、导航品牌、页脚）
 - **邮箱**：3412180782@qq.com（`index.html` 中 `mailto:` 链接和 `<span id="emailText">` 两处）
 - **头像字母**：`index.html` 的 `.avatar` 里的「衔」；以后可以换成自己的图片（把 `<div class="avatar">衔</div>` 换成 `<img>` 即可）
 - **简介 / 技能标签 / 关于我文案**：`index.html` 的 Hero 与 `#about` 区域，按当前作品情况撰写；随时可以继续改
