@@ -98,6 +98,17 @@ h1{font-size:clamp(40px,6vw,72px); line-height:1.12; letter-spacing:-2px; margin
 h2{font-size:clamp(28px,4vw,40px); margin:8px 0 10px; letter-spacing:-.8px; line-height:1.25}
 .section-head p{color:var(--dim); margin:0; max-width:640px; font-size:15px}
 
+/* ---------- 作品分类筛选 ---------- */
+.project-filters{display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin:-6px 0 26px}
+.filter-btn{display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--dim); font:inherit; font-size:13.5px; font-weight:600; letter-spacing:.2px; cursor:pointer; white-space:nowrap; transition:color .2s, background .2s, border-color .2s, transform .2s, box-shadow .2s}
+.filter-btn .filter-count{font-family:Consolas,"Courier New",monospace; font-size:11px; font-weight:400; color:var(--muted); transition:color .2s}
+.filter-btn:hover{color:#fff; border-color:rgba(121,167,255,.42); background:rgba(255,255,255,.06); transform:translateY(-1px)}
+.filter-btn.is-active,
+.filter-btn.is-active:hover{color:#06101f; border-color:transparent; background:linear-gradient(135deg,var(--a),var(--b)); box-shadow:0 8px 24px rgba(95,180,255,.28); transform:none}
+.filter-btn.is-active .filter-count{color:rgba(6,16,31,.68)}
+.filter-status{margin-left:4px; color:var(--muted); font-size:12.5px}
+.projects-grid > article[hidden]{display:none}
+
 /* ---------- 作品卡片 ---------- */
 .projects-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px}
 .project-wrap{display:flex}
@@ -117,6 +128,9 @@ h2{font-size:clamp(28px,4vw,40px); margin:8px 0 10px; letter-spacing:-.8px; line
 .thumb-game{background:radial-gradient(circle at 80% 16%, rgba(255,214,150,.26), transparent 55%), radial-gradient(circle at 15% 82%, rgba(95,230,255,.16), transparent 50%), linear-gradient(135deg,#241a4d,#0d1730)}
 .thumb-game .game-art{position:absolute; inset:0; width:100%; height:100%; opacity:.95}
 .thumb-account{background:radial-gradient(circle at 20% 15%, rgba(255,209,102,.26), transparent 55%), linear-gradient(135deg,#33270f,#181626)}
+.thumb-wheel{background:#f3e7d6}
+.thumb-wheel img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .5s var(--ease)}
+.project:hover .thumb-wheel img{transform:scale(1.035)}
 .ledger{position:relative; z-index:1; display:flex; border:1px solid rgba(255,255,255,.18); border-radius:12px; overflow:hidden; font-family:Consolas,"Courier New",monospace; transform:rotate(-2deg); box-shadow:0 14px 40px rgba(0,0,0,.3)}
 .ledger-col{padding:14px 24px; display:flex; flex-direction:column; align-items:center; gap:3px; background:rgba(5,9,18,.35)}
 .ledger-col + .ledger-col{border-left:1px solid rgba(255,255,255,.18)}
@@ -185,6 +199,7 @@ footer a:hover{color:#cfe0ff}
 .projects-grid > .reveal:nth-child(2){transition-delay:.08s}
 .projects-grid > .reveal:nth-child(3){transition-delay:.16s}
 .projects-grid > .reveal:nth-child(4){transition-delay:.24s}
+.projects-grid > .reveal:nth-child(5){transition-delay:.32s}
 
 /* ---------- 项目详情页 ---------- */
 .article-page{max-width:860px; margin:0 auto; padding:52px 22px 30px}
@@ -233,6 +248,7 @@ footer a:hover{color:#cfe0ff}
   .section{padding:56px 18px}
   .hero-inner{padding-left:18px; padding-right:18px}
   .projects-grid{grid-template-columns:1fr}
+  .thumb.thumb-wheel{height:auto; aspect-ratio:2/1}
   .nav-inner{padding:12px 16px}
   .nav-link{padding:7px 10px; font-size:13px}
   .brand{font-size:15px}
@@ -255,6 +271,7 @@ footer a:hover{color:#cfe0ff}
 @media (max-width:420px){
   .float-chip{display:none}
   .thumb{height:176px}
+  .thumb.thumb-wheel{height:176px; aspect-ratio:auto}
   .thumb-mp{padding:0 14px}
   .mp-cover-copy strong{font-size:17px}
   .mp-phone{width:56px}
@@ -264,7 +281,7 @@ footer a:hover{color:#cfe0ff}
 }
 
 /* 键盘焦点 */
-.btn:focus-visible, .copy-btn:focus-visible, .nav-link:focus-visible,
+.btn:focus-visible, .copy-btn:focus-visible, .nav-link:focus-visible, .filter-btn:focus-visible,
 .back-link:focus-visible, .to-top:focus-visible, .brand:focus-visible, .skip-link:focus-visible{
   outline:2px solid var(--b); outline-offset:3px; border-radius:8px;
 }

@@ -44,6 +44,43 @@
     }));
   });
 
+  /* 作品分类筛选 */
+  var filterWrap = document.getElementById('projectFilters');
+  if (filterWrap) {
+    var filterButtons = Array.prototype.slice.call(filterWrap.querySelectorAll('.filter-btn'));
+    var projectCards = Array.prototype.slice.call(document.querySelectorAll('.projects-grid > article[data-category]'));
+    var filterStatus = document.getElementById('filterStatus');
+    var applyFilter = function (filter, animate) {
+      var shown = 0;
+      var label = '';
+      projectCards.forEach(function (card) {
+        var match = filter === 'all' || card.getAttribute('data-category') === filter;
+        if (match) {
+          card.hidden = false;
+          if (animate) card.classList.add('in');
+          shown++;
+        } else {
+          card.hidden = true;
+        }
+      });
+      filterButtons.forEach(function (btn) {
+        var active = btn.getAttribute('data-filter') === filter;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) label = btn.textContent.replace(/\d+/g, '').trim();
+      });
+      if (filterStatus) {
+        filterStatus.textContent = filter === 'all' ? '共 ' + shown + ' 件作品' : '已筛选：' + label + ' · ' + shown + ' 件';
+      }
+    };
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyFilter(btn.getAttribute('data-filter'), true);
+      });
+    });
+    applyFilter('all', false);
+  }
+
   /* 导航高亮 */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[href^="#"]'));
   var sections = navLinks.map(function (link) {
