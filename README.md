@@ -7,10 +7,11 @@
 - 交互：`main.js`（滚动出现、导航高亮、卡片光斑、复制邮箱、回到顶部；尊重系统“减少动态效果”设置）
 - 小程序项目页：`projects/miniprogram.html`
 
-## 作品集里目前放了三件
+## 作品集里目前放了四件
 
 | 作品 | 入口 | 说明 |
 |---|---|---|
+| 仙途幸存者 · 万妖劫 | `projects/xianxia-survivors.html` | 修仙题材幸存者小游戏，复制自 `E:\deep\xianxia-survivors.html` |
 | 高等数学（上）· 保命课 | `projects/gaoshu/index.html` | 13 讲 + 模拟卷 + 公式速查，复制自 `E:\deep\gaoshu` |
 | 基础会计 · 保命课 | `projects/kuaiji/index.html` | 10 讲 + 模拟卷 + 分录速查 + 进度清单，复制自 `E:\deep\kuaiji` |
 | 颐养苑 · 养老院家属端小程序 | `projects/miniprogram.html` | 项目详情页，源码在 `E:\小程序\养老院家属端小程序-v2`（未复制进站点） |
@@ -38,7 +39,8 @@ portfolio/
 └─ projects/
    ├─ gaoshu/                高等数学课件副本
    ├─ kuaiji/                会计课件副本
-   └─ miniprogram.html       小程序项目详情页
+   ├─ miniprogram.html       小程序项目详情页
+   └─ xianxia-survivors.html 修仙幸存者小游戏
 ```
 
 ## 已填入的个人信息

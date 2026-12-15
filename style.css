@@ -114,6 +114,8 @@ h2{font-size:clamp(28px,4vw,40px); margin:8px 0 10px; letter-spacing:-.8px; line
 .project:hover .thumb-glyph{transform:translateY(-4px) scale(1.06)}
 .thumb-math{background:radial-gradient(circle at 78% 18%, rgba(95,230,255,.32), transparent 55%), linear-gradient(135deg,#18264d,#0d1730)}
 .thumb-math .math-art{position:absolute; inset:0; width:100%; height:100%; opacity:.9}
+.thumb-game{background:radial-gradient(circle at 80% 16%, rgba(255,214,150,.26), transparent 55%), radial-gradient(circle at 15% 82%, rgba(95,230,255,.16), transparent 50%), linear-gradient(135deg,#241a4d,#0d1730)}
+.thumb-game .game-art{position:absolute; inset:0; width:100%; height:100%; opacity:.95}
 .thumb-account{background:radial-gradient(circle at 20% 15%, rgba(255,209,102,.26), transparent 55%), linear-gradient(135deg,#33270f,#181626)}
 .ledger{position:relative; z-index:1; display:flex; border:1px solid rgba(255,255,255,.18); border-radius:12px; overflow:hidden; font-family:Consolas,"Courier New",monospace; transform:rotate(-2deg); box-shadow:0 14px 40px rgba(0,0,0,.3)}
 .ledger-col{padding:14px 24px; display:flex; flex-direction:column; align-items:center; gap:3px; background:rgba(5,9,18,.35)}
