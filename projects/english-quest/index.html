@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>英语任务小镇 · 场景闯关背单词</title>
+<meta name="description" content="英语任务小镇：跟着人教版 PEP 词表，听懂英语指令、找到正确的物品。单文件、零依赖、打开就能玩。" />
+<meta name="theme-color" content="#FBF4E6" />
+<style>
+  /* ===== 基础变量 ===== */
+  :root{
+    --paper:#FBF4E6;
+    --card:#FFFDF7;
+    --ink:#2A2622;
+    --soft:#7C7164;
+    --line:#E7DBC5;
+    --green:#3E9B63;
+    --red:#D4504B;
+    --gold:#E8A33D;
+    --radius:20px;
+    --shadow:0 2px 0 rgba(42,38,34,.06), 0 14px 26px -18px rgba(42,38,34,.5);
+    --ease:cubic-bezier(.2,.8,.3,1);
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+  body{
+    overflow-x:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(42,38,34,.05) 1px, transparent 1px);
+    background-size:22px 22px;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{ font:inherit; color:inherit; border:0; background:none; cursor:pointer; }
+  button:focus-visible{ outline:3px solid rgba(200,150,60,.45); outline-offset:2px; }
+  .wrap{ width:100%; max-width:840px; margin:0 auto; padding:0 18px; }
+
+  /* ===== 过渡与动效 ===== */
+  .screen{ animation:fadeUp .32s var(--ease); }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:none;} }
+  @keyframes pop{ 0%{transform:scale(1)} 45%{transform:scale(1.07)} 100%{transform:scale(1)} }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  @keyframes floaty{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+  @keyframes cf-fall{
+    0%{ transform:translateY(-20px) translateX(0) rotate(0); opacity:1; }
+    100%{ transform:translateY(110vh) translateX(var(--dx)) rotate(var(--rot)); opacity:.15; }
+  }
+
+  /* ===== 通用组件 ===== */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:15px 26px; border-radius:999px;
+    background:var(--ink); color:#FFF8EC;
+    font-size:17px; font-weight:600; letter-spacing:.02em;
+    box-shadow:0 4px 0 rgba(42,38,34,.22);
+    transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .btn:hover{ filter:brightness(1.05); }
+  .btn:active{ transform:translateY(3px); box-shadow:0 1px 0 rgba(42,38,34,.22); }
+  .btn.ghost{ background:var(--card); color:var(--ink); border:2px solid var(--line); box-shadow:0 3px 0 rgba(42,38,34,.08); }
+  .btn.gold{ background:var(--gold); color:#3B2708; box-shadow:0 4px 0 #B97C1D; }
+  .btn.sm{ padding:10px 16px; font-size:14px; }
+
+  .card{
+    background:var(--card); border:2px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+  }
+
+  /* ===== 首页 ===== */
+  .home{ padding:44px 0 72px; }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 14px; border-radius:999px;
+    background:#FFF6DF; border:1.5px solid #F0DCAC;
+    font-size:13px; font-weight:600; color:#8A6412;
+  }
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--gold); display:block; }
+  .home h1{
+    font-size:clamp(46px,11vw,74px); line-height:1.02; margin:22px 0 0;
+    letter-spacing:-.02em; font-weight:800;
+  }
+  .home h1 em{ font-style:normal; color:#C6512B; }
+  .home .lead{
+    font-size:clamp(17px,4.2vw,20px); line-height:1.75; color:#5D5449;
+    margin:20px 0 0;
+  }
+  .home .lead strong{ color:var(--ink); }
+
+  .herosky{
+    position:relative; height:132px; border-radius:22px; overflow:hidden;
+    margin-top:26px; border:2px solid var(--line);
+    background:linear-gradient(#CDEAF7 0%, #DFF1F2 58%, #EAF6EE 100%);
+  }
+  .herosky .sun{ position:absolute; top:15px; right:22px; width:32px; height:32px; border-radius:50%; background:#FFD985; box-shadow:0 0 0 6px rgba(255,217,133,.28); }
+  .herosky .cloud{ position:absolute; background:#fff; border-radius:999px; opacity:.92; }
+  .herosky .c1{ width:78px; height:16px; top:26px; left:13%; }
+  .herosky .c2{ width:50px; height:13px; top:46px; left:42%; }
+  .herosky .c3{ width:60px; height:13px; top:18px; left:56%; }
+  .herosky .hill{ position:absolute; bottom:-20px; width:52%; height:52px; border-radius:50%; background:#DCEFCB; }
+  .herosky .h1{ left:-10%; }
+  .herosky .h2{ right:-10%; background:#D2E8C4; }
+  .herosky .skyline{
+    position:absolute; left:0; right:0; bottom:0; height:74px;
+    display:flex; justify-content:space-around; align-items:flex-end;
+    padding:0 8px; font-size:44px; line-height:1;
+    filter:drop-shadow(0 4px 6px rgba(42,38,34,.14));
+  }
+  .herosky .skyline i{ animation:floaty 3.4s ease-in-out infinite; }
+  .herosky .skyline i:nth-child(2){ animation-delay:.4s; }
+  .herosky .skyline i:nth-child(3){ animation-delay:.8s; }
+  .herosky .skyline i:nth-child(4){ animation-delay:1.2s; }
+  .herosky .skyline i:nth-child(5){ animation-delay:1.6s; }
+
+  .startrow{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; align-items:center; }
+  .startnote{ font-size:13px; color:var(--soft); }
+
+  .howgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:40px; }
+  .howcard{ padding:18px 16px; }
+  .howcard .n{ font-size:12px; font-weight:700; color:#B9AB96; letter-spacing:.12em; }
+  .howcard .t{ display:block; font-size:16px; font-weight:700; margin-top:8px; }
+  .howcard .d{ display:block; font-size:13px; line-height:1.65; color:var(--soft); margin-top:6px; }
+
+  .progressbar{ margin-top:36px; padding:20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .progressbar .num{ font-size:34px; font-weight:800; line-height:1; }
+  .progressbar .num small{ font-size:15px; font-weight:600; color:var(--soft); }
+  .progressbar .lg{ font-size:13px; color:var(--soft); line-height:1.6; }
+  .foot{ margin-top:32px; font-size:12.5px; line-height:1.9; color:#9A8E7E; }
+
+  /* ===== 顶部栏 ===== */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:rgba(251,244,230,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .inner{ display:flex; align-items:center; gap:12px; height:60px; }
+  .backbtn{
+    width:38px; height:38px; flex:0 0 auto; border-radius:50%;
+    border:2px solid var(--line); background:var(--card);
+    display:flex; align-items:center; justify-content:center; font-size:17px;
+    transition:transform .12s ease;
+  }
+  .backbtn:active{ transform:scale(.94); }
+  .topbar .ttl{ font-size:15px; font-weight:700; }
+  .topbar .sub{ font-size:12px; color:var(--soft); margin-left:auto; }
+
+  /* ===== 地图 / 年级分组 ===== */
+  .maphead{ padding:28px 0 4px; }
+  .maphead h2{ font-size:clamp(26px,6.4vw,34px); margin:0; letter-spacing:-.01em; }
+  .maphead p{ margin:10px 0 0; font-size:14.5px; line-height:1.7; color:var(--soft); }
+
+  .grades{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .grade-tab{
+    padding:11px 18px; border-radius:999px; font-size:15px; font-weight:700;
+    border:2px solid var(--line); background:var(--card); color:var(--soft);
+    transition:transform .12s ease, background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .grade-tab .gsub{ display:block; font-size:11px; font-weight:600; color:var(--soft); margin-top:2px; }
+  .grade-tab.on{ background:var(--ink); color:#FFF8EC; border-color:var(--ink); }
+  .grade-tab.on .gsub{ color:#D8CDB6; }
+  .grade-tab:active{ transform:translateY(2px); }
+
+  .mapgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:20px; }
+  .lvcard{
+    position:relative; text-align:left; padding:18px 18px 16px;
+    display:flex; flex-direction:column; min-height:172px;
+    background:var(--card); border:2px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+    transition:transform .14s ease, box-shadow .14s ease;
+  }
+  .lvcard:hover{ transform:translateY(-3px); box-shadow:0 18px 30px -18px rgba(42,38,34,.5); }
+  .lvcard:active{ transform:translateY(1px); }
+  .lvcard .emo{ font-size:40px; line-height:1; }
+  .lvcard .nm{ display:block; font-size:18px; font-weight:800; margin-top:12px; }
+  .lvcard .tag{ display:block; font-size:11.5px; color:var(--soft); margin-top:5px; letter-spacing:.02em; }
+  .lvcard .lvfoot{ margin-top:auto; padding-top:14px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .lvcard .done{ font-size:12.5px; font-weight:700; color:var(--green); background:#EAF6EE; border:1.5px solid #BFE3C9; padding:4px 10px; border-radius:999px; }
+  .lvcard .best{ font-size:12px; color:var(--soft); }
+  .lvcard .todo{ font-size:12.5px; font-weight:700; color:#8A6412; background:#FFF6DF; border:1.5px solid #F0DCAC; padding:4px 10px; border-radius:999px; }
+  .lvcard .accent{
+    position:absolute; top:0; left:18px; right:18px; height:4px;
+    border-radius:0 0 4px 4px; background:var(--accent,#D9C9AE);
+  }
+
+  /* ===== 游戏页 ===== */
+  .playwrap{ padding:16px 0 120px; }
+  .dots{ display:flex; gap:6px; margin-left:auto; }
+  .dots i{ width:8px; height:8px; border-radius:50%; background:#E0D3BB; display:block; }
+  .dots i.on{ background:var(--ink); }
+  .dots i.now{ background:var(--accent,#C6512B); transform:scale(1.35); }
+
+  .saycard{
+    margin-top:16px; padding:20px 20px 18px;
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .speakbtn{
+    flex:0 0 auto; width:56px; height:56px; border-radius:18px;
+    background:var(--accent,#C6512B); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:23px; box-shadow:0 4px 0 rgba(0,0,0,.18);
+    transition:transform .1s ease;
+  }
+  .speakbtn:active{ transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.18); }
+  .saytext{ flex:1 1 auto; min-width:0; }
+  .saytext .en{
+    display:block; font-size:clamp(20px,5vw,26px); line-height:1.45; font-weight:700;
+    letter-spacing:.01em; word-break:break-word;
+  }
+  .saytext .zh{
+    display:block; margin-top:9px; font-size:14px; line-height:1.7; color:var(--soft);
+  }
+  .saytext .zh.muted{ color:#AEA292; font-size:12.5px; letter-spacing:.02em; }
+  .hintrow{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .chip{
+    padding:8px 14px; border-radius:999px; font-size:12.5px; font-weight:600;
+    border:1.5px solid var(--line); background:#FCF7EC; color:var(--soft);
+    transition:transform .1s ease, background .1s ease;
+  }
+  .chip:active{ background:#F3EAD8; transform:translateY(1px); }
+
+  .optgrid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px;
+  }
+  .optgrid.two{ grid-template-columns:repeat(2,1fr); }
+  .opt{
+    background:var(--card); border:2px solid var(--line);
+    border-radius:18px; padding:16px 8px 13px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+    box-shadow:0 3px 0 rgba(42,38,34,.07);
+    transition:transform .12s ease, border-color .12s ease, background .12s ease;
+    min-height:112px;
+  }
+  .opt:hover{ border-color:#CFBF9F; transform:translateY(-2px); }
+  .opt:active{ transform:translateY(2px); }
+  .opt .face{ font-size:clamp(34px,9vw,46px); line-height:1; }
+  .opt .word{
+    font-size:12.5px; font-weight:600; color:var(--soft); letter-spacing:.01em;
+    text-align:center; line-height:1.3;
+  }
+  .opt.count .face{
+    display:flex; flex-wrap:nowrap; gap:1px; justify-content:center;
+    font-size:17px; max-width:100%; letter-spacing:-.02em;
+  }
+  .opt.correct{
+    border-color:var(--green); background:#EFF8F0;
+    animation:pop .42s cubic-bezier(.2,1.6,.4,1);
+  }
+  .opt.wrong{
+    border-color:#E7C9C7; background:#FAEFEE; opacity:.5;
+    animation:shake .34s ease;
+  }
+  .opt.dim{ opacity:.38; }
+  .opt.nolabel .word{ visibility:hidden; }
+
+  /* ===== 场景关卡 ===== */
+  .room{
+    position:relative; margin-top:16px; border-radius:22px; overflow:hidden;
+    border:2px solid var(--line); background:#F6FBF7;
+    box-shadow:var(--shadow);
+    height:clamp(320px,66vw,400px);
+  }
+  .room .wall{ position:absolute; left:0; right:0; top:0; bottom:34%; background:linear-gradient(#E7F2F8, #F6F2E6); }
+  .room .floor{
+    position:absolute; left:0; right:0; top:66%; bottom:0;
+    background:linear-gradient(#F7EEDB, #EFE1C4);
+    border-top:2px solid #EADDC4;
+  }
+  .room .sh{ position:absolute; display:block; }
+  .room .rug{ position:absolute; left:28%; top:76%; width:38%; height:13%; border-radius:50%; background:#F0E3C8; border:2px solid #E4D3AE; }
+  .win{ left:6%; top:8%; width:20%; height:20%; background:#DBF0F7; border:2px solid #B9D8E5; border-radius:7px; overflow:hidden; }
+  .win::before,.win::after{ content:""; position:absolute; background:#B9D8E5; }
+  .win::before{ left:50%; top:0; bottom:0; width:2px; margin-left:-1px; }
+  .win::after{ top:50%; left:0; right:0; height:2px; margin-top:-1px; }
+  .win .winsun{ position:absolute; top:12%; right:16%; width:12px; height:12px; border-radius:50%; background:#FFD985; }
+  .shelf{ left:76%; top:32%; width:17%; height:6%; background:#EBD9B7; border:2px solid #CBAE83; border-radius:5px; }
+  .deskTop{ left:6%; top:48%; width:34%; height:7%; background:#EBD9B7; border:2px solid #CBAE83; border-radius:6px; }
+  .deskLegA{ left:11%; top:55%; width:3%; height:16%; background:#E3CFA8; border:2px solid #CBAE83; border-top:0; border-radius:0 0 3px 3px; }
+  .deskLegB{ left:32%; top:55%; width:3%; height:16%; background:#E3CFA8; border:2px solid #CBAE83; border-top:0; border-radius:0 0 3px 3px; }
+  .boxLip{ left:74%; top:53%; width:21%; height:6%; background:#D9CFEF; border:2px solid #C3B6DE; border-radius:7px; }
+  .boxBody{ left:76%; top:59%; width:17%; height:15%; background:#E7E1F5; border:2px solid #C3B6DE; border-radius:4px 4px 9px 9px; }
+  .chairBack{ left:57%; top:38%; width:5%; height:16%; background:#DEEAD7; border:2px solid #B7CBAE; border-radius:5px; }
+  .chairSeat{ left:50%; top:54%; width:19%; height:6%; background:#DEEAD7; border:2px solid #B7CBAE; border-radius:5px; }
+  .chairLegA{ left:53%; top:60%; width:2.5%; height:10%; background:#DEEAD7; border:2px solid #B7CBAE; border-top:0; }
+  .chairLegB{ left:64%; top:60%; width:2.5%; height:10%; background:#DEEAD7; border:2px solid #B7CBAE; border-top:0; }
+
+  .opt.sceneopt{
+    position:absolute; transform:translate(-50%,-50%);
+    width:auto; min-width:0; min-height:0;
+    background:transparent; border:0; box-shadow:none;
+    padding:5px 6px; border-radius:12px; gap:1px;
+  }
+  .opt.sceneopt:hover{ transform:translate(-50%,-50%) scale(1.06); }
+  .opt.sceneopt .face{ font-size:clamp(24px,6.4vw,30px); line-height:1.1; }
+  .opt.sceneopt .word{
+    font-size:9.5px; line-height:1.2; padding:1px 4px; border-radius:4px;
+    background:rgba(255,253,247,.94);
+  }
+  .opt.sceneopt.correct{ background:#EFF8F0; border:2px solid var(--green); }
+  .opt.sceneopt.wrong{ background:#FAEFEE; border:2px solid #E7C9C7; }
+
+  /* ===== 结算 ===== */
+  .result{ padding:44px 0 70px; text-align:center; }
+  .result .medal{ font-size:64px; line-height:1; animation:pop .5s cubic-bezier(.2,1.6,.4,1); }
+  .result h2{ font-size:clamp(26px,6.6vw,34px); margin:14px 0 0; }
+  .result p{ font-size:15px; line-height:1.8; color:var(--soft); margin:12px 0 0; }
+  .timecard{
+    display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:20px;
+  }
+  .timecell{
+    background:var(--card); border:2px solid var(--line); border-radius:16px;
+    padding:14px 22px; min-width:130px;
+  }
+  .timecell .k{ display:block; font-size:12px; color:var(--soft); letter-spacing:.06em; }
+  .timecell .v{ display:block; font-size:24px; font-weight:800; margin-top:4px; }
+  .timecell.best .v{ color:var(--gold); }
+  .review{ margin-top:24px; text-align:left; }
+  .review .rt{ font-size:12px; font-weight:700; color:#B9AB96; letter-spacing:.1em; }
+  .review .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .wordchip{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 13px; border-radius:999px; font-size:13px; font-weight:600;
+    background:var(--card); border:1.5px solid var(--line); color:var(--ink);
+    transition:transform .1s ease, background .1s ease;
+  }
+  .wordchip:active{ background:#F3EAD8; transform:translateY(1px); }
+  .wordchip .we{ font-size:16px; }
+  .result .acts{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:28px; }
+
+  .toast{
+    position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px);
+    background:rgba(42,38,34,.93); color:#FFF6E7; padding:11px 20px; border-radius:999px;
+    font-size:13.5px; opacity:0; pointer-events:none; transition:.28s ease; z-index:60;
+  }
+  .toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  #confetti{ position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:70; overflow:hidden; }
+  .cf{ position:fixed; top:-20px; width:10px; height:16px; border-radius:2px; animation:cf-fall linear forwards; }
+
+  @media (max-width:520px){
+    .howgrid{ grid-template-columns:1fr; }
+    .mapgrid{ gap:11px; }
+    .optgrid{ gap:9px; }
+    .saycard{ padding:16px; }
+    .timecell{ min-width:120px; padding:12px 16px; }
+    .herosky .skyline{ font-size:34px; height:60px; }
+  }
+</style>
+</head>
+<body>
+<a class="site-back" href="../../index.html" style="position:fixed; left:16px; bottom:16px; z-index:50; display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:999px; background:rgba(42,38,34,.92); color:#FFF8EC; font-size:13px; font-weight:600; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.25);">← 作品集</a>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     词表与关卡（人教版 PEP，三年级起点）
+     ========================================================= */
+  var LEVELS = [
+    {
+      id:"stationery", name:"文具店", en:"Stationery Shop", icon:"✏️", grade:"g3a",
+      accent:"#D9633A", tag:"PEP 三上 · Unit 1 Hello!",
+      pool:{
+        pencil:{e:"✏️", w:"pencil"},
+        ruler:{e:"📏", w:"ruler"},
+        eraser:{e:"🧽", w:"eraser"},
+        crayon:{e:"🖍️", w:"crayon"},
+        bag:{e:"🎒", w:"bag"},
+        book:{e:"📕", w:"book"},
+        pen:{e:"🖊️", w:"pen"},
+        pbox:{e:"🗃️", w:"pencil box"}
+      },
+      quests:[
+        {say:"Show me your pencil.", zh:"给我看看你的铅笔。", ans:"pencil", opts:["pencil","ruler","crayon","book","bag","eraser"]},
+        {say:"Open your book, please.", zh:"请打开你的书。", ans:"book", opts:["book","bag","ruler","pen","eraser","pbox"]},
+        {say:"I have a ruler.", zh:"我有一把尺子。", ans:"ruler", opts:["ruler","pen","crayon","book","bag","pencil"]},
+        {say:"Give me the eraser.", zh:"把橡皮递给我。", ans:"eraser", opts:["eraser","crayon","pbox","pen","book","bag"]},
+        {say:"This is my pencil box.", zh:"这是我的铅笔盒。", ans:"pbox", opts:["pbox","bag","book","ruler","pen","crayon"]},
+        {say:"Show me your bag.", zh:"给我看看你的书包。", ans:"bag", opts:["bag","pbox","eraser","pen","crayon","ruler"]}
+      ]
+    },
+    {
+      id:"zoo", name:"动物园", en:"At the Zoo", icon:"🐼", grade:"g3a",
+      accent:"#3E9B63", tag:"PEP 三上 · Unit 4 We love animals",
+      pool:{
+        panda:{e:"🐼", w:"panda"},
+        monkey:{e:"🐵", w:"monkey"},
+        duck:{e:"🦆", w:"duck"},
+        pig:{e:"🐷", w:"pig"},
+        bear:{e:"🐻", w:"bear"},
+        elephant:{e:"🐘", w:"elephant"},
+        bird:{e:"🐦", w:"bird"},
+        tiger:{e:"🐯", w:"tiger"},
+        dog:{e:"🐶", w:"dog"},
+        cat:{e:"🐱", w:"cat"}
+      },
+      quests:[
+        {say:"Look at the panda!", zh:"看那只熊猫！", ans:"panda", opts:["panda","bear","tiger","dog","cat","pig"]},
+        {say:"What's this? It's a duck.", zh:"这是什么？是一只鸭子。", ans:"duck", opts:["duck","bird","cat","dog","pig","tiger"]},
+        {say:"Look at the elephant. It's so big!", zh:"看那头大象，好大啊！", ans:"elephant", opts:["elephant","bear","monkey","pig","panda","dog"]},
+        {say:"Act like a monkey.", zh:"学猴子做动作。", ans:"monkey", opts:["monkey","tiger","cat","bear","panda","dog"]},
+        {say:"It's a brown bear.", zh:"是一只棕熊。", ans:"bear", opts:["bear","panda","tiger","dog","monkey","pig"]},
+        {say:"Look! A bird is in the tree.", zh:"看，树上有一只鸟。", ans:"bird", opts:["bird","duck","cat","pig","tiger","monkey"]}
+      ]
+    },
+    {
+      id:"breakfast", name:"早餐屋", en:"Breakfast House", icon:"🥛", grade:"g3a",
+      accent:"#C98A1F", tag:"PEP 三上 · Unit 5 Let's eat!",
+      pool:{
+        bread:{e:"🍞", w:"bread"},
+        egg:{e:"🥚", w:"egg"},
+        milk:{e:"🥛", w:"milk"},
+        water:{e:"💧", w:"water"},
+        cake:{e:"🍰", w:"cake"},
+        fish:{e:"🐟", w:"fish"},
+        rice:{e:"🍚", w:"rice"},
+        juice:{e:"🧃", w:"juice"}
+      },
+      quests:[
+        {say:"I'd like some milk.", zh:"我想要一些牛奶。", ans:"milk", opts:["milk","water","juice","bread","rice","egg"]},
+        {say:"Have some bread.", zh:"吃点面包吧。", ans:"bread", opts:["bread","cake","rice","fish","egg","juice"]},
+        {say:"Can I have some water?", zh:"能给我一些水吗？", ans:"water", opts:["water","milk","juice","cake","rice","bread"]},
+        {say:"Give me two eggs.", zh:"给我两个鸡蛋。", ans:"egg2", opts:[
+          {k:"egg2", e:"🥚", n:2, w:"two eggs"},
+          {k:"egg3", e:"🥚", n:3, w:"three eggs"},
+          {k:"egg4", e:"🥚", n:4, w:"four eggs"},
+          {k:"egg1", e:"🥚", n:1, w:"one egg"}
+        ]},
+        {say:"I'd like some rice.", zh:"我想要一些米饭。", ans:"rice", opts:["rice","bread","cake","fish","egg","juice"]},
+        {say:"Have some fish.", zh:"吃点鱼吧。", ans:"fish", opts:["fish","egg","cake","bread","rice","juice"]}
+      ]
+    },
+    {
+      id:"birthday", name:"生日会", en:"Birthday Party", icon:"🎂", grade:"g3a",
+      accent:"#7E56AE", tag:"PEP 三上 · Unit 6 Happy birthday!",
+      quests:[
+        {say:"Show me six balloons.", zh:"给我看六个气球。", ans:"b6", opts:[
+          {k:"b6", e:"🎈", n:6, w:"six balloons"},
+          {k:"b4", e:"🎈", n:4, w:"four balloons"},
+          {k:"b9", e:"🎈", n:9, w:"nine balloons"},
+          {k:"b8", e:"🎈", n:8, w:"eight balloons"}
+        ]},
+        {say:"Give me three gifts.", zh:"给我三份礼物。", ans:"g3", opts:[
+          {k:"g3", e:"🎁", n:3, w:"three gifts"},
+          {k:"g5", e:"🎁", n:5, w:"five gifts"},
+          {k:"g2", e:"🎁", n:2, w:"two gifts"},
+          {k:"g7", e:"🎁", n:7, w:"seven gifts"}
+        ]},
+        {say:"I'd like five cakes.", zh:"我想要五个蛋糕。", ans:"c5", opts:[
+          {k:"c5", e:"🍰", n:5, w:"five cakes"},
+          {k:"c4", e:"🍰", n:4, w:"four cakes"},
+          {k:"c6", e:"🍰", n:6, w:"six cakes"},
+          {k:"c9", e:"🍰", n:9, w:"nine cakes"}
+        ]},
+        {say:"Show me nine candles.", zh:"给我看九根蜡烛。", ans:"n9", opts:[
+          {k:"n9", e:"🕯️", n:9, w:"nine candles"},
+          {k:"n6", e:"🕯️", n:6, w:"six candles"},
+          {k:"n7", e:"🕯️", n:7, w:"seven candles"},
+          {k:"n10", e:"🕯️", n:10, w:"ten candles"}
+        ]},
+        {say:"Have eight sweets.", zh:"吃八颗糖。", ans:"s8", opts:[
+          {k:"s8", e:"🍬", n:8, w:"eight sweets"},
+          {k:"s5", e:"🍬", n:5, w:"five sweets"},
+          {k:"s6", e:"🍬", n:6, w:"six sweets"},
+          {k:"s9", e:"🍬", n:9, w:"nine sweets"}
+        ]}
+      ]
+    },
+    {
+      id:"fruit", name:"水果摊", en:"Fruit Stand", icon:"🍉", grade:"g3b",
+      accent:"#CF4B47", tag:"PEP 三下 · Unit 5 Do you like pears?",
+      pool:{
+        pear:{e:"🍐", w:"pear"},
+        apple:{e:"🍎", w:"apple"},
+        orange:{e:"🍊", w:"orange"},
+        banana:{e:"🍌", w:"banana"},
+        watermelon:{e:"🍉", w:"watermelon"},
+        strawberry:{e:"🍓", w:"strawberry"},
+        grape:{e:"🍇", w:"grape"}
+      },
+      quests:[
+        {say:"Do you like pears?", zh:"你喜欢梨吗？", ans:"pear", opts:["pear","apple","banana","grape","orange","strawberry"]},
+        {say:"I like watermelons.", zh:"我喜欢西瓜。", ans:"watermelon", opts:["watermelon","orange","grape","pear","apple","banana"]},
+        {say:"Give me three bananas.", zh:"给我三根香蕉。", ans:"banana3", opts:[
+          {k:"banana3", e:"🍌", n:3, w:"three bananas"},
+          {k:"banana5", e:"🍌", n:5, w:"five bananas"},
+          {k:"banana2", e:"🍌", n:2, w:"two bananas"},
+          {k:"banana4", e:"🍌", n:4, w:"four bananas"}
+        ]},
+        {say:"The apple is red.", zh:"这个苹果是红色的。", ans:"apple", opts:["apple","pear","grape","orange","banana","watermelon"]},
+        {say:"I'd like some grapes.", zh:"我想要一些葡萄。", ans:"grape", opts:["grape","strawberry","pear","apple","orange","banana"]},
+        {say:"Have some strawberries.", zh:"吃点草莓吧。", ans:"strawberry", opts:["strawberry","grape","watermelon","pear","apple","orange"]}
+      ]
+    },
+    {
+      id:"room", name:"找东西", en:"Where Is It?", icon:"🚗", grade:"g3b",
+      accent:"#3877AF", tag:"PEP 三下 · Unit 4 Where is my car?",
+      layout:"scene",
+      objects:[
+        {k:"car", e:"🚗", w:"car"},
+        {k:"map", e:"🗺️", w:"map"},
+        {k:"ball", e:"⚽", w:"ball"},
+        {k:"cap", e:"🧢", w:"cap"},
+        {k:"boat", e:"⛵", w:"boat"},
+        {k:"book", e:"📕", w:"book"}
+      ],
+      quests:[
+        {say:"The car is on the desk.", zh:"小汽车在桌子上。", ans:"car", slot:"desk"},
+        {say:"Where is the cap? It's in the box.", zh:"帽子在哪儿？在盒子里。", ans:"cap", slot:"box"},
+        {say:"What is under the desk?", zh:"桌子下面有什么？", ans:"ball", slot:"underdesk"},
+        {say:"The boat is on the chair.", zh:"小船在椅子上。", ans:"boat", slot:"chair"},
+        {say:"What can you see under the chair?", zh:"椅子下面你能看到什么？", ans:"book", slot:"underchair"}
+      ]
+    }
+  ];
+
+  var GRADES = [
+    { id:"g3a", name:"三年级上", sub:"PEP 三年级上册", emoji:"🎒" },
+    { id:"g3b", name:"三年级下", sub:"PEP 三年级下册", emoji:"🌸" }
+  ];
+
+  /* =========================================================
+     场景关卡：语义位置
+     ========================================================= */
+  var SLOTS = {
+    desk:      { x:22, y:45, label:"on the desk" },
+    box:       { x:84, y:61, label:"in the box" },
+    chair:     { x:59, y:52, label:"on the chair" },
+    underdesk: { x:20, y:68, label:"under the desk" },
+    underchair:{ x:58, y:68, label:"under the chair" },
+    floor:     { x:43, y:77, label:"on the floor" }
+  };
+
+  /* =========================================================
+     状态
+     ========================================================= */
+  var KEY = "english-quest-town-v2";
+  var state = {
+    completed:{},
+    best:{},
+    settings:{ text:true },
+    view:"home",
+    gradeId:"g3a",
+    levelId:null,
+    qi:0,
+    qWrong:0,
+    showZh:false,
+    locked:false,
+    lastLevelId:null,
+    qList:null,
+    startedAt:0,
+    resultMs:0
+  };
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      if(o && o.completed) state.completed = o.completed;
+      if(o && o.best) state.best = o.best;
+      if(o && o.lastLevelId) state.lastLevelId = o.lastLevelId;
+      if(o && o.settings){
+        if(typeof o.settings.text === "boolean") state.settings.text = o.settings.text;
+      }
+    }catch(e){}
+  }
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        completed:state.completed,
+        best:state.best,
+        lastLevelId:state.lastLevelId,
+        settings:state.settings
+      }));
+    }catch(e){}
+  }
+  function levelById(id){
+    for(var i=0;i<LEVELS.length;i++){ if(LEVELS[i].id === id) return LEVELS[i]; }
+    return null;
+  }
+  function totalCompleted(){
+    var c=0; for(var k in state.completed){ if(state.completed[k]) c++; } return c;
+  }
+
+  /* =========================================================
+     声音：发音用浏览器语音合成，音效用 WebAudio，全部零素材
+     ========================================================= */
+  var speakOK = ("speechSynthesis" in window) && (typeof window.SpeechSynthesisUtterance === "function");
+  var voice = null;
+  function pickVoice(){
+    if(!speakOK) return;
+    var vs = window.speechSynthesis.getVoices() || [];
+    var best = null;
+    for(var i=0;i<vs.length;i++){
+      if((vs[i].lang||"").toLowerCase().indexOf("en-us") === 0){ best = vs[i]; break; }
+    }
+    if(!best){
+      for(var j=0;j<vs.length;j++){
+        if((vs[j].lang||"").toLowerCase().indexOf("en") === 0){ best = vs[j]; break; }
+      }
+    }
+    voice = best;
+  }
+  if(speakOK){
+    pickVoice();
+    window.speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function speak(text, rate){
+    if(!speakOK) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate || 0.82;
+      u.pitch = 1.05;
+      if(voice) u.voice = voice;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function stopSpeech(){
+    try{ if(speakOK) window.speechSynthesis.cancel(); }catch(e){}
+  }
+
+  var actx = null;
+  function tone(freq, dur, type, delay, vol){
+    try{
+      if(!actx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return;
+        actx = new AC();
+      }
+      var t0 = actx.currentTime + (delay||0);
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine";
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol||0.12, t0+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t0); o.stop(t0+dur+0.02);
+    }catch(e){}
+  }
+  function sfxGood(){ tone(784,.1,"sine",0,.1); tone(1046,.16,"sine",.09,.09); }
+  function sfxBad(){ tone(220,.18,"triangle",0,.09); }
+  function sfxWin(){ tone(659,.14,"sine",0,.1); tone(880,.14,"sine",.13,.1); tone(1174,.26,"sine",.26,.09); }
+
+  /* =========================================================
+     工具
+     ========================================================= */
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function shuffle(a){
+    var r = a.slice();
+    for(var i=r.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+  function fmtClock(ms){
+    var s = Math.max(0, Math.round(ms/1000));
+    var m = Math.floor(s/60), r = s%60;
+    return m + ":" + (r<10 ? "0"+r : r);
+  }
+  function fmtTime(ms){
+    var s = Math.max(0, Math.round(ms/1000));
+    var m = Math.floor(s/60), r = s%60;
+    return m>0 ? (m+" 分 "+r+" 秒") : (r+" 秒");
+  }
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove("on"); }, 1900);
+  }
+
+  /* =========================================================
+     视图：首页
+      ========================================================= */
+  function viewHome(){
+    var cleared = totalCompleted(), total = LEVELS.length;
+    var html = ''
+    + '<div class="wrap home screen">'
+    +   '<div class="badge"><span class="dot"></span><span>人教版 PEP 词表 · '+total+' 个场景 · 34 个任务</span></div>'
+    +   '<h1>英语<br><em>任务</em>小镇</h1>'
+    +   '<p class="lead">这里不背单词表。你要<strong>听懂一句英语指令</strong>，然后在场景里找到对的那件东西——'
+    +     '答错了不会扣分，再听一遍就好。</p>'
+    +   '<div class="herosky">'
+    +     '<i class="sun"></i>'
+    +     '<i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>'
+    +     '<i class="hill h1"></i><i class="hill h2"></i>'
+    +     '<span class="skyline"><i>🏠</i><i>🏪</i><i>🐼</i><i>🍞</i><i>🎂</i><i>🏡</i></span>'
+    +   '</div>'
+    +   '<div class="startrow">'
+    +     '<button class="btn" data-go="map">进小镇看看 →</button>'
+    +     (state.lastLevelId && cleared<total ? '<button class="btn ghost" data-go="continue">继续闯关</button>' : '')
+    +     '<span class="startnote">'+(speakOK?'建议戴耳机':'当前浏览器不支持朗读')+'</span>'
+    +   '</div>'
+    +   '<div class="howgrid">'
+    +     '<div class="card howcard"><span class="n">01</span><span class="t">先听</span>'
+    +       '<span class="d">每关开头有一句英文，点喇叭可以重听，也可以放慢。</span></div>'
+    +     '<div class="card howcard"><span class="n">02</span><span class="t">再找</span>'
+    +       '<span class="d">选项每次都会打乱，没有固定位置可以背。</span></div>'
+    +     '<div class="card howcard"><span class="n">03</span><span class="t">计时</span>'
+    +       '<span class="d">不催你，只记录本次用时和你的最佳成绩。</span></div>'
+    +   '</div>'
+    +   '<div class="card progressbar">'
+    +     '<div><span class="num">'+cleared+'<small> / '+total+' 场景</small></span></div>'
+    +     '<div class="lg"><span>已通关 '+cleared+' 个场景，随时可以再来刷最佳成绩。</span><br>'
+    +       '<span>进度只存在这台设备的浏览器里，不登录也不上传。</span></div>'
+    +   '</div>'
+    +   '<div class="foot">'
+    +     '<span>词表来自人教版 PEP 小学英语（三年级起点）教材单元。</span><br>'
+    +     '<span>发音由浏览器自带的语音合成朗读，音色随系统不同。整个游戏是一个 html 文件，零依赖、离线可玩。</span>'
+    +   '</div>'
+    + '</div>';
+    return html;
+  }
+
+  /* =========================================================
+     视图：地图（按年级分组，自由选择）
+     ========================================================= */
+  function viewMap(){
+    var tabs = GRADES.map(function(g){
+      return '<button class="grade-tab'+(state.gradeId===g.id?' on':'')+'" data-grade="'+g.id+'">'
+        + g.emoji+' '+esc(g.name)
+        + '<span class="gsub">'+esc(g.sub)+'</span>'
+        + '</button>';
+    }).join("");
+
+    var list = LEVELS.filter(function(lv){ return lv.grade === state.gradeId; });
+    var cards = list.map(function(lv){
+      var done = !!state.completed[lv.id];
+      var best = state.best[lv.id];
+      return ''
+      + '<button class="lvcard" data-lv="'+lv.id+'">'
+      +   '<span class="accent" style="--accent:'+lv.accent+'"></span>'
+      +   '<span class="emo">'+lv.icon+'</span>'
+      +   '<span class="nm">'+esc(lv.name)+'</span>'
+      +   '<span class="tag">'+esc(lv.tag)+'</span>'
+      +   '<span class="lvfoot">'
+      +     (done
+          ? '<span class="done">✓ 已通关</span>' + (best ? '<span class="best">最佳 '+fmtClock(best)+'</span>' : '')
+          : '<span class="todo">去挑战</span>')
+      +   '</span>'
+      + '</button>';
+    }).join("");
+
+    return ''
+    + '<div class="topbar"><div class="wrap inner">'
+    +   '<button class="backbtn" data-go="home">←</button>'
+    +   '<span class="ttl">任务小镇</span>'
+    +   '<span class="sub">'+totalCompleted()+' / '+LEVELS.length+' 场景</span>'
+    + '</div></div>'
+    + '<div class="wrap screen">'
+    +   '<div class="maphead">'
+    +     '<h2>今天去哪？</h2>'
+    +     '<p>选一个年级，再挑一个场景。所有关卡都开放，随时可以进去玩，通关后再来刷最佳成绩。</p>'
+    +   '</div>'
+    +   '<div class="grades">'+tabs+'</div>'
+    +   '<div class="mapgrid">'+cards+'</div>'
+    +   '<div class="foot"><span>场景可以反复玩；每玩通一次，都会记下用时，帮你看看有没有进步。</span></div>'
+    + '</div>';
+  }
+
+  /* =========================================================
+     视图：游戏
+     ========================================================= */
+  function currentLevel(){ return levelById(state.levelId); }
+  function currentQ(){
+    var lv = currentLevel();
+    if(!lv || !state.qList) return null;
+    return state.qList[state.qi] || null;
+  }
+
+  function buildScene(lv, q){
+    var objects = lv.objects.slice();
+    var correct = q.ans;
+    var slots = Object.keys(SLOTS);
+    var correctSlot = q.slot;
+    var otherSlots = shuffle(slots.filter(function(s){ return s !== correctSlot; }));
+    var others = shuffle(objects.filter(function(o){ return o.k !== correct; }));
+    var correctObj = null;
+    for(var i=0;i<objects.length;i++){ if(objects[i].k === correct){ correctObj = objects[i]; break; } }
+
+    var placed = {};
+    placed[correctSlot] = correctObj;
+    for(var j=0;j<others.length;j++){ placed[otherSlots[j]] = others[j]; }
+
+    var out = [];
+    for(var s=0;s<slots.length;s++){
+      var o = placed[slots[s]];
+      if(!o) continue;
+      out.push({ k:o.k, e:o.e, w:o.w, x:SLOTS[slots[s]].x, y:SLOTS[slots[s]].y });
+    }
+    return out;
+  }
+
+  function viewPlay(){
+    var lv = currentLevel();
+    if(!lv) return viewMap();
+    var q = currentQ();
+    if(!q) return viewResult();
+
+    var accent = lv.accent;
+    var total = state.qList.length;
+
+    var dots = "";
+    for(var i=0;i<total;i++){
+      var cls = i < state.qi ? "on" : (i === state.qi ? "on now" : "");
+      dots += '<i class="'+cls+'"></i>';
+    }
+
+    var optsHTML = "";
+    if(lv.layout === "scene"){
+      var items = buildScene(lv, q).map(function(o){
+        return '<button class="opt sceneopt'+(state.settings.text?'':' nolabel')+'" data-k="'+o.k+'" style="left:'+o.x+'%;top:'+o.y+'%">'
+          + '<span class="face">'+o.e+'</span>'
+          + '<span class="word">'+esc(o.w)+'</span>'
+          + '</button>';
+      }).join("");
+      optsHTML = '<div class="room">'
+        + '<div class="wall"></div>'
+        + '<div class="floor"></div>'
+        + '<i class="rug"></i>'
+        + '<i class="sh win"><i class="winsun"></i></i>'
+        + '<i class="sh shelf"></i>'
+        + '<i class="sh deskTop"></i><i class="sh deskLegA"></i><i class="sh deskLegB"></i>'
+        + '<i class="sh boxLip"></i><i class="sh boxBody"></i>'
+        + '<i class="sh chairBack"></i><i class="sh chairSeat"></i><i class="sh chairLegA"></i><i class="sh chairLegB"></i>'
+        + items + '</div>';
+    }else{
+      var list = q.opts.map(function(item){
+        if(typeof item === "string"){ return { k:item, e:lv.pool[item].e, w:lv.pool[item].w, n:0 }; }
+        return item;
+      });
+      optsHTML = '<div class="optgrid'+(list.length === 4 ? ' two' : '')+'">' + shuffle(list).map(function(o){
+        var face;
+        if(o.n){
+          var one = "";
+          for(var j=0;j<o.n;j++){ one += '<span>'+o.e+'</span>'; }
+          var fs = o.n >= 9 ? 14 : (o.n >= 7 ? 15 : (o.n >= 5 ? 17 : 20));
+          face = '<span class="face" style="font-size:'+fs+'px">'+one+'</span>';
+        }else{
+          face = '<span class="face">'+o.e+'</span>';
+        }
+        return '<button class="opt '+(o.n?'count':'')+(state.settings.text?'':' nolabel')+'" data-k="'+o.k+'">'
+          + face + '<span class="word">'+esc(o.w)+'</span></button>';
+      }).join("") + '</div>';
+    }
+
+    var zhHidden = !(state.showZh || state.qWrong >= 2);
+
+    return ''
+    + '<div class="topbar"><div class="wrap inner">'
+    +   '<button class="backbtn" data-go="map">←</button>'
+    +   '<span class="ttl">'+lv.icon+' '+esc(lv.name)+'</span>'
+    +   '<span class="dots">'+dots+'</span>'
+    + '</div></div>'
+    + '<div class="wrap playwrap screen">'
+    +   '<div class="card saycard" style="--accent:'+accent+'">'
+    +     '<button class="speakbtn" data-act="speak" aria-label="再听一遍">'+ICON_SPEAK+'</button>'
+    +     '<div class="saytext">'
+    +       '<span class="en">'+esc(q.say)+'</span>'
+    +       (zhHidden
+            ? '<span class="zh muted">中文提示已隐藏 · 点「看提示」显示</span>'
+            : '<span class="zh">'+esc(q.zh)+'</span>')
+    +       '<div class="hintrow">'
+    +         '<button class="chip" data-act="slow">🐢 慢速再听</button>'
+    +         '<button class="chip" data-act="zh">💡 '+(zhHidden?'看提示':'收起提示')+'</button>'
+    +         '<button class="chip" data-act="text">🔤 '+(state.settings.text?'隐藏单词':'显示单词')+'</button>'
+    +       '</div>'
+    +     '</div>'
+    +   '</div>'
+    +   optsHTML
+    +   '<div class="foot"><span>第 '+(state.qi+1)+' / '+total+' 题　·　答错了也不会扣分</span></div>'
+    + '</div>';
+  }
+
+  /* =========================================================
+     视图：结算
+     ========================================================= */
+  function collectWords(lv){
+    if(lv.pool){
+      var arr=[]; for(var k in lv.pool){ arr.push({ e:lv.pool[k].e, w:lv.pool[k].w }); }
+      return arr;
+    }
+    if(lv.objects) return lv.objects.map(function(o){ return { e:o.e, w:o.w }; });
+    var seen={}, out=[];
+    (lv.quests||[]).forEach(function(q){
+      (q.opts||[]).forEach(function(item){
+        var w = typeof item==="string" ? item : item.w;
+        var e = typeof item==="string" ? "" : item.e;
+        if(w && !seen[w]){ seen[w]=1; out.push({ e:e||"⭐", w:w }); }
+      });
+    });
+    return out;
+  }
+
+  function viewResult(){
+    var lv = currentLevel();
+    var ms = state.resultMs;
+    var best = state.best[lv.id];
+    var isBest = (ms === best);
+
+    var title = "通关啦！";
+    var tip = isBest ? "刷新了最佳成绩，真棒！" : "本关完成，下次可以再来刷最佳成绩。";
+
+    var words = collectWords(lv);
+    var chips = words.map(function(w){
+      return '<button class="wordchip" data-say="'+esc(w.w)+'"><span class="we">'+w.e+'</span>'+esc(w.w)+'</button>';
+    }).join("");
+
+    var idx = -1;
+    for(var i=0;i<LEVELS.length;i++){ if(LEVELS[i].id === lv.id){ idx=i; break; } }
+    var next = LEVELS[idx+1];
+
+    var acts = '<button class="btn ghost" data-act="replay">再玩一次</button>';
+    if(next){ acts += '<button class="btn" data-act="next">去'+esc(next.name)+' →</button>'; }
+    else { acts += '<button class="btn gold" data-act="map">六个场景都走过 →</button>'; }
+
+    return ''
+    + '<div class="wrap result screen" style="--accent:'+lv.accent+'">'
+    +   '<div class="medal">🏅</div>'
+    +   '<h2>'+esc(title)+'</h2>'
+    +   '<p>'+esc(tip)+'</p>'
+    +   '<div class="timecard">'
+    +     '<div class="timecell"><span class="k">本次用时</span><span class="v">'+fmtTime(ms)+'</span></div>'
+    +     '<div class="timecell best"><span class="k">最佳成绩</span><span class="v">'+(isBest?'新的最佳':fmtTime(best))+'</span></div>'
+    +   '</div>'
+    +   (chips ? '<div class="review"><div class="rt">本关词汇 · 点一下可以再听</div><div class="chips">'+chips+'</div></div>' : '')
+    +   '<div class="acts">'+acts+'</div>'
+    + '</div>';
+  }
+
+  /* =========================================================
+     渲染与交互
+     ========================================================= */
+  var app = document.getElementById("app");
+
+  var ICON_SPEAK = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">'
+    + '<path d="M4 9.2h3.2L12 5.1v13.8L7.2 14.8H4z" fill="currentColor"/>'
+    + '<path d="M15.6 8.7a4.6 4.6 0 0 1 0 6.6M18.4 5.9a8.6 8.6 0 0 1 0 12.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+    + '</svg>';
+
+  var pendingTimer = null;
+  function clearPending(){
+    if(pendingTimer){ clearTimeout(pendingTimer); pendingTimer = null; }
+  }
+  function nav(view){
+    clearPending();
+    stopSpeech();
+    state.view = view;
+    render();
+  }
+
+  function render(){
+    if(state.view === "home"){ app.innerHTML = viewHome(); }
+    else if(state.view === "map"){ app.innerHTML = viewMap(); }
+    else if(state.view === "play"){ app.innerHTML = viewPlay(); }
+    else if(state.view === "result"){ app.innerHTML = viewResult(); }
+    window.scrollTo(0,0);
+  }
+
+  function startLevel(id){
+    var lv = levelById(id);
+    if(!lv) return;
+    state.levelId = id;
+    state.qList = shuffle(lv.quests);
+    state.qi = 0;
+    state.qWrong = 0;
+    state.showZh = false;
+    state.locked = false;
+    state.startedAt = Date.now();
+    state.lastLevelId = id;
+    save();
+    state.view = "play";
+    render();
+    setTimeout(function(){ speak(state.qList[0].say); }, 320);
+  }
+
+  function finishLevel(){
+    var lv = currentLevel();
+    var elapsed = Date.now() - state.startedAt;
+    state.completed[lv.id] = true;
+    if(!state.best[lv.id] || elapsed < state.best[lv.id]) state.best[lv.id] = elapsed;
+    state.resultMs = elapsed;
+    state.lastLevelId = lv.id;
+    save();
+    state.view = "result";
+    render();
+    sfxWin();
+    spawnConfetti();
+  }
+
+  function onPick(btn){
+    if(state.locked) return;
+    var lv = currentLevel();
+    var q = currentQ();
+    var key = btn.getAttribute("data-k");
+    if(!key) return;
+    if(btn.classList.contains("dim") || btn.classList.contains("wrong")) return;
+
+    if(key === q.ans){
+      state.locked = true;
+      btn.classList.add("correct");
+      sfxGood();
+      clearPending();
+      pendingTimer = setTimeout(function(){
+        pendingTimer = null;
+        if(state.view !== "play") return;
+        state.locked = false;
+        state.qi++;
+        state.showZh = false;
+        state.qWrong = 0;
+        if(state.qi >= state.qList.length){
+          finishLevel();
+        }else{
+          render();
+          pendingTimer = setTimeout(function(){ var nq = currentQ(); if(nq) speak(nq.say); }, 260);
+        }
+      }, 620);
+    }else{
+      state.qWrong++;
+      btn.classList.add("wrong");
+      sfxBad();
+      if(state.qWrong === 1){
+        toast("再听一遍试试");
+        setTimeout(function(){ speak(q.say, 0.62); }, 250);
+      }else{
+        state.showZh = true;
+        toast("中文提示开了");
+      }
+      var zh = document.querySelector(".saytext .zh");
+      if(zh && state.showZh){
+        zh.classList.remove("muted");
+        zh.textContent = q.zh;
+      }
+      var hintBtn = document.querySelector('[data-act="zh"]');
+      if(hintBtn) hintBtn.textContent = state.showZh ? "💡 收起提示" : "💡 看提示";
+    }
+  }
+
+  function spawnConfetti(){
+    var host = document.getElementById("confetti");
+    if(!host) return;
+    var colors = ["#E8A33D","#3E9B63","#D4504B","#3877AF","#7E56AE","#CF4B47"];
+    for(var i=0;i<48;i++){
+      var d = document.createElement("i");
+      d.className = "cf";
+      d.style.left = (Math.random()*100)+"%";
+      d.style.background = colors[i%colors.length];
+      d.style.width = (6+Math.random()*6)+"px";
+      d.style.height = (10+Math.random()*8)+"px";
+      d.style.animationDuration = (2+Math.random()*1.6)+"s";
+      d.style.animationDelay = (Math.random()*0.4)+"s";
+      d.style.setProperty("--dx", (Math.random()*160-80)+"px");
+      d.style.setProperty("--rot", (Math.random()*720-360)+"deg");
+      host.appendChild(d);
+      (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 4300); })(d);
+    }
+  }
+
+  app.addEventListener("click", function(ev){
+    var t = ev.target;
+    var el = t.closest ? t.closest("button") : null;
+    if(!el) return;
+
+    if(el.classList.contains("opt")){ onPick(el); return; }
+
+    var go = el.getAttribute("data-go");
+    if(go === "home"){ nav("home"); return; }
+    if(go === "map"){ nav("map"); return; }
+    if(go === "continue"){
+      if(state.lastLevelId){ startLevel(state.lastLevelId); }
+      else { nav("map"); }
+      return;
+    }
+
+    var grade = el.getAttribute("data-grade");
+    if(grade){ state.gradeId = grade; render(); return; }
+
+    var lvid = el.getAttribute("data-lv");
+    if(lvid){ startLevel(lvid); return; }
+
+    var act = el.getAttribute("data-act");
+    if(act === "speak"){
+      var q1 = currentQ();
+      if(q1) speak(q1.say);
+      if(!speakOK) toast("当前浏览器不支持朗读");
+      return;
+    }
+    if(act === "slow"){
+      var q2 = currentQ();
+      if(q2) speak(q2.say, 0.55);
+      if(!speakOK) toast("当前浏览器不支持朗读");
+      return;
+    }
+    if(act === "zh"){
+      state.showZh = !state.showZh;
+      var qz = currentQ();
+      var zhEl = document.querySelector(".saytext .zh");
+      if(zhEl && qz){
+        zhEl.classList.toggle("muted", !state.showZh);
+        zhEl.textContent = state.showZh ? qz.zh : "中文提示已隐藏 · 点「看提示」显示";
+      }
+      el.textContent = state.showZh ? "💡 收起提示" : "💡 看提示";
+      return;
+    }
+    if(act === "text"){
+      state.settings.text = !state.settings.text;
+      save();
+      render();
+      return;
+    }
+    if(act === "replay"){ startLevel(state.levelId); return; }
+    if(act === "next"){
+      var idx = -1;
+      for(var i=0;i<LEVELS.length;i++){ if(LEVELS[i].id === state.levelId){ idx=i; break; } }
+      if(LEVELS[idx+1]) startLevel(LEVELS[idx+1].id);
+      return;
+    }
+    if(act === "map"){ nav("map"); return; }
+  });
+
+  // 点击发音的词条（结算页词汇回顾）
+  app.addEventListener("click", function(ev){
+    var t = ev.target;
+    var el = t.closest ? t.closest("[data-say]") : null;
+    if(!el) return;
+    speak(el.getAttribute("data-say"));
+  });
+
+  // 首次点击解锁音频上下文（移动端策略）
+  document.addEventListener("pointerdown", function once(){
+    try{
+      if(!actx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(AC){ actx = new AC(); }
+      }
+      if(actx && actx.state === "suspended" && actx.resume) actx.resume();
+    }catch(e){}
+    document.removeEventListener("pointerdown", once);
+  }, {passive:true});
+
+  /* =========================================================
+     启动
+     ========================================================= */
+  load();
+  var startHash = (location.hash || "").replace(/^#\/?/, "");
+  if(startHash === "map"){
+    state.view = "map";
+    render();
+  }else if(startHash.indexOf("play/") === 0){
+    var pid = startHash.slice(5);
+    if(levelById(pid)){ startLevel(pid); }
+    else { render(); }
+  }else{
+    render();
+  }
+})();
+</script>
+</body>
+</html>
