@@ -1,0 +1,115 @@
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 滚动出现 */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* 卡片跟随鼠标的光斑 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.project'));
+  cards.forEach(function (card) {
+    card.addEventListener('pointermove', function (ev) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (ev.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (ev.clientY - rect.top) + 'px');
+    });
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[href^="#"]'));
+  var sections = navLinks.map(function (link) {
+    return document.querySelector(link.getAttribute('href'));
+  });
+  function scrollTopOf(el) {
+    return el.getBoundingClientRect().top + window.scrollY;
+  }
+  function updateNav() {
+    if (!navLinks.length) return;
+    var y = window.scrollY + window.innerHeight * 0.35;
+    var current = -1;
+    sections.forEach(function (sec, i) {
+      if (sec && scrollTopOf(sec) <= y) current = i;
+    });
+    navLinks.forEach(function (link, i) {
+      link.classList.toggle('active', i === current);
+    });
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function updateTop() {
+    if (!toTop) return;
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }
+  window.addEventListener('scroll', updateTop, { passive: true });
+  updateTop();
+
+  /* 复制邮箱 */
+  var copyBtn = document.getElementById('copyEmail');
+  if (copyBtn) {
+    var label = copyBtn.querySelector('.copy-label');
+    var resetTimer = null;
+    var showDone = function (text) {
+      copyBtn.classList.add('done');
+      if (label) label.textContent = text;
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () {
+        copyBtn.classList.remove('done');
+        if (label) label.textContent = '复制邮箱';
+      }, 1600);
+    };
+    copyBtn.addEventListener('click', function () {
+      var emailEl = document.getElementById('emailText');
+      var text = emailEl ? emailEl.textContent.trim() : '';
+      if (!text) return;
+
+      /* 先同步复制：在点击手势内完成，file:// 下也能用 */
+      var legacyOk = false;
+      var ta = null;
+      try {
+        ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        legacyOk = document.execCommand('copy');
+      } catch (err) {
+        legacyOk = false;
+      }
+      if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+      if (legacyOk) {
+        showDone('已复制');
+        return;
+      }
+
+      /* 同步复制不可用时，再走异步 Clipboard API */
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          showDone('已复制');
+        }, function () {
+          showDone('复制失败');
+        });
+      } else {
+        showDone('复制失败');
+      }
+    });
+  }
+})();

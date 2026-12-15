@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 7 讲 · 财产清查与错账更正</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson6.html">← 上一讲：试算平衡</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 7 讲 · 财产清查与错账更正</h1>
+<p class="muted">这一讲讲"对不上账怎么办"。两个套路：东西少了多了怎么处理，账写错了怎么改。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>会用"待处理财产损溢"处理盘盈盘亏；会编银行存款余额调节表；认得出三种错账更正方法。</div>
+</div>
+
+<h2>一、财产清查是什么</h2>
+<p>账上记的"有 100 件货"，实际去仓库数一数，可能只有 <b>97 件</b>。差的那 3 件去哪了？要查清楚，还要把账调成和实际一样。这就叫财产清查。</p>
+
+<div class="box key">
+  <h4>一个"中转站"科目：待处理财产损溢</h4>
+  <p>发现盘盈（多了）或盘亏（少了），先不要直接进费用或收入，先放进这个"中转站"，等查清原因、领导批准后，再转出去。</p>
+  <div class="dc">
+    <div class="d"><b>盘亏（少了）</b><br>先记借方：<br>借：待处理财产损溢<br>贷：原材料 / 库存现金</div>
+    <div class="c"><b>盘盈（多了）</b><br>先记贷方：<br>借：原材料 / 库存现金<br>贷：待处理财产损溢</div>
+  </div>
+</div>
+
+<h2>二、现金盘亏：钱少了</h2>
+<p>场景：盘点库存现金，账面 5,000，实际只有 4,800，少了 200。原因还没查清。</p>
+
+<h3>第 1 步 · 批准前（先挂账）</h3>
+<div class="entry">
+  <div class="head">现金盘亏，原因待查</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：待处理财产损溢</td><td class="debit">200</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：库存现金</td><td class="dash">—</td><td class="credit">200</td></tr>
+  </table>
+</div>
+
+<h3>第 2 步 · 批准后（看原因）</h3>
+<p>查清原因了，按不同的原因写不同的分录：</p>
+<div class="box key">
+  <table>
+    <tr><th class="l">原因</th><th class="l">借方科目</th><th class="l">说明</th></tr>
+    <tr><td class="l">应由某人赔偿</td><td class="l">其他应收款</td><td class="l">有人要还这笔钱</td></tr>
+    <tr><td class="l">管理不善、一般损失</td><td class="l">管理费用</td><td class="l">算公司的管理损失</td></tr>
+    <tr><td class="l">非常损失（天灾等）</td><td class="l">营业外支出</td><td class="l">算意外损失</td></tr>
+  </table>
+</div>
+
+<div class="box example">
+  <p><b>情况 A：查明是出纳小王的责任，应由他赔偿。</b></p>
+  <div class="entry">
+    <div class="head">批准后 · 由责任人赔偿</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：其他应收款—小王</td><td class="debit">200</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：待处理财产损溢</td><td class="dash">—</td><td class="credit">200</td></tr>
+    </table>
+  </div>
+
+  <p><b>情况 B：查不清原因，作为管理费用。</b></p>
+  <div class="entry">
+    <div class="head">批准后 · 计入管理费用</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：管理费用</td><td class="debit">200</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：待处理财产损溢</td><td class="dash">—</td><td class="credit">200</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>三、现金盘盈：钱多了</h2>
+<p>反过来，账面 5,000，实际 5,150，多了 150。</p>
+<div class="entry">
+  <div class="head">现金盘盈，原因待查</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：库存现金</td><td class="debit">150</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：待处理财产损溢</td><td class="dash">—</td><td class="credit">150</td></tr>
+  </table>
+</div>
+<p>批准后：</p>
+<div class="box key">
+  <table>
+    <tr><th class="l">原因</th><th class="l">贷方科目</th></tr>
+    <tr><td class="l">应支付给某人 / 某单位</td><td class="l">其他应付款</td></tr>
+    <tr><td class="l">查不清原因</td><td class="l">营业外收入</td></tr>
+  </table>
+</div>
+
+<h2>四、存货盘亏和盘盈</h2>
+<div class="box warn">
+  <p><b>存货盘亏时有一个"新面孔"：</b>如果是因为管理不善造成的损失，借方要用"<b>管理费用</b>"；如果是自然灾害等非常损失，借方用"<b>营业外支出</b>"。<b>考试里如果题目说"自然灾害造成"，一定选营业外支出。</b></p>
+</div>
+
+<div class="box example">
+  <p><b>业务：</b>盘点发现原材料少了 1,000 元，原因待查。</p>
+  <div class="entry">
+    <div class="head">存货盘亏，原因待查</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：待处理财产损溢</td><td class="debit">1,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：原材料</td><td class="dash">—</td><td class="credit">1,000</td></tr>
+    </table>
+  </div>
+  <p><b>批准后，查明是管理不善：</b></p>
+  <div class="entry">
+    <div class="head">批准后 · 管理费用</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：管理费用</td><td class="debit">1,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：待处理财产损溢</td><td class="dash">—</td><td class="credit">1,000</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>五、银行存款余额调节表</h2>
+<p>公司账上的银行存款，和银行寄来的对账单，经常对不上。原因通常不是谁记错了，而是<b>"时间差"</b>：有的业务公司记了银行还没记，有的银行记了公司还没记。</p>
+
+<div class="box key">
+  <h4>调节公式（背这一条）</h4>
+  <div class="eq">企业账面余额 + 银行已收企业未收 − 银行已付企业未付 = 银行对账单余额 + 企业已收银行未收 − 企业已付银行未付</div>
+  <p><b>通俗记法：</b></p>
+  <ul>
+    <li>企业这边：<b>银行替它记了的，补上</b>（已收的加，已付的减）；</li>
+    <li>银行那边：<b>企业已经记了的，补上</b>（已收的加，已付的减）。</li>
+  </ul>
+  <p>两边调完，应该相等。这个相等的数，才是真正可用的存款数。</p>
+</div>
+
+<div class="box example">
+  <p><b>例子：</b>企业银行存款日记账余额 80,000 元，银行对账单余额 85,000 元。查明：</p>
+  <ul>
+    <li>银行已收、企业未收：货款 6,000 元；</li>
+    <li>银行已付、企业未付：水电费 1,000 元；</li>
+    <li>企业已收、银行未收：收到支票 4,000 元（还没送银行）；</li>
+    <li>企业已付、银行未付：开出支票 4,000 元（对方还没取）。</li>
+  </ul>
+  <p><b>调企业这边：</b>80,000 + 6,000 − 1,000 = <b>85,000</b></p>
+  <p><b>调银行这边：</b>85,000 + 4,000 − 4,000 = <b>85,000</b></p>
+  <p>两边相等，都是 85,000，调节成功。</p>
+</div>
+
+<h2>六、错账更正：三种方法</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">方法</th><th class="l">用在什么情况</th><th class="l">怎么做</th></tr>
+    <tr><td class="l"><b>划线更正法</b></td><td class="l">记账凭证没错，只是<b>账簿上抄错了字/数</b></td><td class="l">在错字上划一条红线（要能看清原字），旁边写上正确的，盖章</td></tr>
+    <tr><td class="l"><b>红字更正法</b></td><td class="l">记账凭证里<b>科目错</b>，或<b>金额多记</b></td><td class="l">先用红字写一张一模一样的凭证冲销（红字表示负数），再写一张正确的</td></tr>
+    <tr><td class="l"><b>补充登记法</b></td><td class="l">记账凭证里<b>金额少记</b></td><td class="l">再补一张凭证，只补差额</td></tr>
+  </table>
+</div>
+
+<div class="box warn">
+  <p><b>记法：</b></p>
+  <ul>
+    <li><b>账簿抄错</b> → 划线更正（只动账本，不动凭证）。</li>
+    <li><b>凭证错</b> → 看金额：<b>多记用红字冲，少记用补充</b>。</li>
+  </ul>
+</div>
+
+<div class="box example">
+  <p><b>例 1：</b>记账凭证正确，但登账时把"管理费用 500"抄成了"管理费用 5,000"。</p>
+  <p>→ 用<b>划线更正法</b>：在账簿上把 5,000 划掉，写 500。</p>
+  <p><b>例 2：</b>购入办公用品 200 元，本应借记"管理费用"，误记成"销售费用"。</p>
+  <p>→ 用<b>红字更正法</b>：先用红字冲销错的那张凭证，再写正确的。</p>
+  <p><b>例 3：</b>收到货款 5,000 元，本应记 5,000，凭证上只写了 500。</p>
+  <p>→ 用<b>补充登记法</b>：再补一张 4,500 的凭证。</p>
+</div>
+
+<h2>七、练习（5 题）</h2>
+<ol class="practice">
+  <li>现金盘亏 300 元，原因待查，写批准前的分录。</li>
+  <li>接上题，查明应由出纳赔偿 300 元，写批准后的分录。</li>
+  <li>原材料盘盈 500 元，查不清原因，写批准后的分录。</li>
+  <li>企业银行存款日记账余额 60,000 元，银行已收企业未收 3,000 元，企业已付银行未付 2,000 元，银行对账单余额 65,000 元。调节后余额是多少？</li>
+  <li>记账凭证上金额应为 800 元，误写成 8,000 元，已登记入账。应该用哪种更正方法？</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：待处理财产损溢</td><td class="debit">300</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：库存现金</td><td class="dash">—</td><td class="credit">300</td></tr>
+</table></div>
+
+<p><b>第 2 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：其他应收款</td><td class="debit">300</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：待处理财产损溢</td><td class="dash">—</td><td class="credit">300</td></tr>
+</table></div>
+
+<p><b>第 3 题：</b>查不清原因的存货盘盈，冲减管理费用。</p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：待处理财产损溢</td><td class="debit">500</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：管理费用</td><td class="dash">—</td><td class="credit">500</td></tr>
+</table></div>
+
+<p><b>第 4 题：</b>调企业这边：<br>
+企业的账面余额 60,000，加上"银行已收、企业未收"的 3,000，再减去"企业已付、银行未付"的 2,000：<br>
+60,000 + 3,000 − 2,000 = <b>61,000 元</b>。<br>
+<b>答案：61,000 元。</b><span class="small">（考试时如果题目给全了未达账项，调银行那边算出来也应该是同一个数；这里只要按公式把企业这边调对就行。）</span></p>
+
+<p><b>第 5 题：</b>凭证金额<b>多记</b>了 → 用<b>红字更正法</b>（先用红字冲销 8,000，再写正确的 800）。</p>
+</details>
+
+<h2>八、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>盘亏借"待处理财产损溢"、盘盈贷它；批准后按原因转出去（赔偿→其他应收款，管理不善→管理费用，天灾→营业外支出，查不清的盘盈→营业外收入）。错账：账簿抄错划线改，凭证多记红字冲，凭证少记补充登记。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson6.html">← 上一讲：试算平衡</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <a href="lesson8.html">下一讲：财务报表 →</a>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

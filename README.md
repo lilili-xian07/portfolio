@@ -1,0 +1,89 @@
+# 李衔 · 个人主页 + 作品集（v0）
+
+一个纯静态的个人主页 / 作品集：无框架、无数据库、无外部请求，双击 `index.html` 就能看。
+
+- 首页：`index.html`
+- 样式：`style.css`
+- 交互：`main.js`（滚动出现、导航高亮、卡片光斑、复制邮箱、回到顶部；尊重系统“减少动态效果”设置）
+- 小程序项目页：`projects/miniprogram.html`
+
+## 作品集里目前放了三件
+
+| 作品 | 入口 | 说明 |
+|---|---|---|
+| 高等数学（上）· 保命课 | `projects/gaoshu/index.html` | 13 讲 + 模拟卷 + 公式速查，复制自 `E:\deep\gaoshu` |
+| 基础会计 · 保命课 | `projects/kuaiji/index.html` | 10 讲 + 模拟卷 + 分录速查 + 进度清单，复制自 `E:\deep\kuaiji` |
+| 颐养苑 · 养老院家属端小程序 | `projects/miniprogram.html` | 项目详情页，源码在 `E:\小程序\养老院家属端小程序-v2`（未复制进站点） |
+
+小程序详情页里的 6 张手机截图来自微信开发者工具里的真实运行画面（本地演示模式），放在 `assets/mp-*.png`。
+
+## 目录结构
+
+```
+portfolio/
+├─ index.html                个人主页 + 作品集
+├─ style.css
+├─ main.js
+├─ README.md
+├─ assets/
+│  ├─ favicon.svg
+│  ├─ mp-logo.png            小程序 logo
+│  ├─ mp-family-home.png     家属端 · 首页
+│  ├─ mp-family-visits.png   家属端 · 探视预约
+│  ├─ mp-family-daily.png    家属端 · 护理日报
+│  ├─ mp-family-bills.png    家属端 · 费用账单
+│  ├─ mp-admin-home.png      院长端 · 工作台
+│  ├─ mp-admin-bills.png     院长端 · 费用管理
+│  └─ mp-login.png           登录 / 选择身份页
+└─ projects/
+   ├─ gaoshu/                高等数学课件副本
+   ├─ kuaiji/                会计课件副本
+   └─ miniprogram.html       小程序项目详情页
+```
+
+## 已填入的个人信息
+
+- **名字**：李衔（`index.html` 的标题、导航品牌、Hero、代码卡片、关于区、页脚；`projects/miniprogram.html` 的标题、导航品牌、页脚）
+- **邮箱**：3412180782@qq.com（`index.html` 中 `mailto:` 链接和 `<span id="emailText">` 两处）
+- **头像字母**：`index.html` 的 `.avatar` 里的「衔」；以后可以换成自己的图片（把 `<div class="avatar">衔</div>` 换成 `<img>` 即可）
+- **简介 / 技能标签 / 关于我文案**：`index.html` 的 Hero 与 `#about` 区域，按当前作品情况撰写；随时可以继续改
+- 小程序详情页的文案在 `projects/miniprogram.html`，如果小程序后续有新功能或新截图，同步更新即可。
+
+## 同步课件副本
+
+`projects/gaoshu` 和 `projects/kuaiji` 是复制品。如果改了原目录 `E:\deep\gaoshu`、`E:\deep\kuaiji`，重新同步：
+
+```powershell
+Copy-Item 'E:\deep\gaoshu\*' 'E:\deep\portfolio\projects\gaoshu' -Recurse -Force
+Copy-Item 'E:\deep\kuaiji\*' 'E:\deep\portfolio\projects\kuaiji' -Recurse -Force
+```
+
+## 更新小程序详情页
+
+- 源码在 `E:\小程序\养老院家属端小程序-v2`，没有复制进站点。
+- 截图更新：在微信开发者工具中打开项目（或复制一份把 `services/config.js` 的 `CLOUD_ENABLED` 改为 `false` 以使用本地演示数据），在模拟器里截取画面后替换 `assets/mp-*.png`。原截图裁切自模拟器手机画面。
+- 本次用到的真实数据：项目 22 个页面、3 种演示身份、5 个核心功能；`README.md` 记录的数据层 / 云端 / 端到端测试共 158 项（59 + 55 + 44），已实际运行全部通过。
+
+## 本地预览
+
+直接双击 `index.html` 即可。也可以起一个本地静态服务器（可选）：
+
+```powershell
+cd E:\deep\portfolio
+python -m http.server 8000
+# 然后打开 http://127.0.0.1:8000/
+```
+
+## 上线 / 部署建议
+
+- **不需要构建**：把 `portfolio` 整个文件夹上传即可。
+- 免费静态托管：Cloudflare Pages、GitHub Pages、Netlify 等；如果以后绑定自己的域名，国内外访问都会更稳定。
+- 国内访问为主的话，可考虑国内静态托管 / 对象存储 + 已备案域名（大陆服务器需要 ICP 备案）。
+- 所有路径都是相对路径，放在根目录或子目录都能用；不要用 `file://` 绝对路径。
+- 页面没有外部字体、CDN、统计脚本；后续想加访问统计，可自行接入 Cloudflare Web Analytics 或百度统计。
+
+## 维护备注
+
+- 修改样式主要改 `style.css` 顶部的颜色变量（`--a` / `--b` / `--c` / `--d`）和 `--bg`。
+- `main.js` 不依赖任何库，所有功能都有降级：没有 IntersectionObserver 时内容直接显示；`file://` 下复制邮箱自动走 `execCommand` 兜底。
+- 想要博客 / 长文笔记时，再考虑迁移到 Astro 等静态站点框架；当前阶段保持纯静态最省心。

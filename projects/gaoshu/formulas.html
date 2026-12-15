@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公式速查单 · 考前最后看一眼</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>公式速查单</h1>
+<p class="muted">考前最后一眼就看这页。不用全背下来，把"你老忘的那几条"圈出来就行。</p>
+
+<h2>一、定义域三条规矩</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">碰到</th><th class="l">要求</th></tr>
+    <tr><td class="l">分母里有 x</td><td class="l">分母 ≠ 0</td></tr>
+    <tr><td class="l">偶次根号 √ 里有 x</td><td class="l">根号里 ≥ 0</td></tr>
+    <tr><td class="l">对数 ln 里有 x</td><td class="l">真数 &gt; 0</td></tr>
+  </table>
+</div>
+
+<h2>二、奇偶性</h2>
+<div class="box key">
+  <p>把 x 换成 −x 算一下：</p>
+  <ul>
+    <li><span class="m">f(−x) = f(x)</span> → 偶函数（关于 y 轴对称）</li>
+    <li><span class="m">f(−x) = −f(x)</span> → 奇函数（关于原点对称）</li>
+  </ul>
+</div>
+
+<h2>三、极限</h2>
+<div class="box key">
+  <h4>四招</h4>
+  <ol>
+    <li><b>直接代入</b>：不出毛病就结束。</li>
+    <li><b>因式分解约公因子</b>：0/0 且是多项式。</li>
+    <li><b>有理化（乘共轭）</b>：0/0 且带根号。<span class="small">√a − √b 的共轭是 √a + √b，(√a−√b)(√a+√b) = a − b</span></li>
+    <li><b>除以最高次</b>：∞/∞。结果看最高次数：分子高 → ∞；一样高 → 系数比；分母高 → 0。</li>
+  </ol>
+  <h4>两个必须记住的</h4>
+  <div class="eq"><span class="mu">lim</span><sub>x→0</sub> <span class="frac"><span class="top">sin x</span><span class="bot">x</span></span> = 1 &nbsp;&nbsp;&nbsp;&nbsp; <span class="mu">lim</span><sub>x→0</sub> (1 + x)<sup>1/x</sup> = e</div>
+</div>
+
+<h2>四、等价无穷小（x→0 时）</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">原式</th><th class="l">等价于</th><th class="l">原式</th><th class="l">等价于</th></tr>
+    <tr><td class="l">sin x</td><td class="l">x</td><td class="l">ln(1 + x)</td><td class="l">x</td></tr>
+    <tr><td class="l">tan x</td><td class="l">x</td><td class="l">e<sup>x</sup> − 1</td><td class="l">x</td></tr>
+    <tr><td class="l">arcsin x</td><td class="l">x</td><td class="l">1 − cos x</td><td class="l">x²/2</td></tr>
+    <tr><td class="l">arctan x</td><td class="l">x</td><td class="l">&nbsp;</td><td class="l">&nbsp;</td></tr>
+  </table>
+  <p><b>铁律：乘除能用，加减要先变形。</b></p>
+</div>
+
+<h2>五、连续</h2>
+<div class="box key">
+  <p>在 <span class="m">x₀</span> 连续：<span class="m">左极限 = 右极限 = f(x₀)</span>。</p>
+  <p>分段函数求参数：分别算左右极限，令它们相等，解方程。</p>
+</div>
+
+<h2>六、求导公式表</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">原函数</th><th class="l">导数</th><th class="l">原函数</th><th class="l">导数</th></tr>
+    <tr><td class="l">C</td><td class="l">0</td><td class="l">e<sup>x</sup></td><td class="l">e<sup>x</sup></td></tr>
+    <tr><td class="l">x</td><td class="l">1</td><td class="l">ln x</td><td class="l">1/x</td></tr>
+    <tr><td class="l">xⁿ</td><td class="l">n x<sup>n−1</sup></td><td class="l">sin x</td><td class="l">cos x</td></tr>
+    <tr><td class="l">√x</td><td class="l">1/(2√x)</td><td class="l">cos x</td><td class="l">−sin x</td></tr>
+    <tr><td class="l">1/x</td><td class="l">−1/x²</td><td class="l">tan x</td><td class="l">1/cos²x</td></tr>
+  </table>
+</div>
+
+<h2>七、求导法则</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">名称</th><th class="l">公式</th></tr>
+    <tr><td class="l">常数倍</td><td class="l">(Cu)′ = Cu′</td></tr>
+    <tr><td class="l">加减</td><td class="l">(u ± v)′ = u′ ± v′</td></tr>
+    <tr><td class="l">乘法</td><td class="l">(uv)′ = u′v + uv′（前导后不导 + 前不导后导）</td></tr>
+    <tr><td class="l">除法</td><td class="l">(u/v)′ = (u′v − uv′)/v²（上导下不导 − 上不导下导，除以下方平方）</td></tr>
+    <tr><td class="l">复合（链式）</td><td class="l">外导 × 内导</td></tr>
+    <tr><td class="l">隐函数</td><td class="l">两边求导，遇到 y 就乘 y′，再解出来</td></tr>
+    <tr><td class="l">参数方程</td><td class="l">dy/dx = (dy/dt) ÷ (dx/dt)</td></tr>
+  </table>
+</div>
+
+<h2>八、导数的应用</h2>
+<div class="box key">
+  <ul>
+    <li><b>切线</b>：k = f′(x₀)，方程 <span class="m">y − y₀ = k(x − x₀)</span>。</li>
+    <li><b>单调</b>：f′ &gt; 0 递增；f′ &lt; 0 递减。</li>
+    <li><b>极值</b>：f′ = 0 的点左右，正变负是极大，负变正是极小。</li>
+    <li><b>闭区间最值</b>：驻点 + 两个端点的函数值，比大小。</li>
+    <li><b>凹凸</b>：f″ &gt; 0 碗口朝上；f″ &lt; 0 碗口朝下。</li>
+    <li><b>拐点</b>：f″ = 0 <b>且两边变号</b>。</li>
+    <li><b>渐近线</b>：垂直看分母为 0；水平看 x→∞ 极限；斜的把式子拆成 kx + b + 尾巴。</li>
+  </ul>
+</div>
+
+<h2>九、积分表</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">积分</th><th class="l">结果</th></tr>
+    <tr><td class="l">∫ k dx</td><td class="l">kx + C</td></tr>
+    <tr><td class="l">∫ xⁿ dx</td><td class="l">x<sup>n+1</sup>/(n+1) + C（n ≠ −1）</td></tr>
+    <tr><td class="l">∫ (1/x) dx</td><td class="l">ln|x| + C</td></tr>
+    <tr><td class="l">∫ e<sup>x</sup> dx</td><td class="l">e<sup>x</sup> + C</td></tr>
+    <tr><td class="l">∫ sin x dx</td><td class="l">−cos x + C</td></tr>
+    <tr><td class="l">∫ cos x dx</td><td class="l">sin x + C</td></tr>
+  </table>
+  <p><b>不定积分永远要写 +C。</b></p>
+</div>
+
+<h2>十、积分方法</h2>
+<div class="box key">
+  <ul>
+    <li><b>换元（凑微分）</b>：看到"某个东西的导数在旁边"，就整体换掉。</li>
+    <li><b>不定积分的换元</b>：算完要换回原变量。</li>
+    <li><b>定积分的换元</b>：换元就换上下限。</li>
+    <li><b>分部积分</b>：<span class="m">∫u dv = uv − ∫v du</span>；"反对幂指三"，对数/反三角当 u。</li>
+    <li><b>∫ ln x dx = x ln x − x + C</b>（建议记住）。</li>
+  </ul>
+</div>
+
+<h2>十一、定积分</h2>
+<div class="box key">
+  <div class="eq">∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</div>
+  <ul>
+    <li><b>对称区间</b>：奇函数积分为 0；偶函数 = 2 × 半边。</li>
+    <li><b>面积</b>：曲线下方面积 <span class="m">= ∫|f|</span>；两曲线之间 <span class="m">= ∫(上 − 下)</span>。</li>
+    <li><b>求面积四步</b>：找交点 → 判上下 → 上减下列式 → 牛顿–莱布尼茨算。</li>
+  </ul>
+</div>
+
+<h2>十二、常见错误清单（考前自查）</h2>
+<div class="box warn">
+  <ol>
+    <li>不定积分<b>忘了 +C</b>。</li>
+    <li><span class="m">(cos x)′ = −sin x</span>，<b>负号丢了</b>。</li>
+    <li><span class="m">∫ sin x dx = −cos x</span>，<b>负号丢了</b>。</li>
+    <li>复合函数求导<b>忘了乘内导</b>。</li>
+    <li>洛必达<b>把商法则当成了洛必达</b>（其实是上下各自求导）。</li>
+    <li>拐点<b>只算了 f″ = 0，没验变号</b>。</li>
+    <li>定积分换元<b>忘了换上下限</b>。</li>
+    <li>面积题<b>没判断谁在上、没分段</b>。</li>
+    <li>求最值时<b>忘了检查端点</b>。</li>
+    <li>隐函数求导<b>对 y 项忘了乘 y′</b>。</li>
+  </ol>
+</div>
+
+<h2>十三、考试当天怎么安排时间</h2>
+<div class="box tip">
+  <ol>
+    <li><b>前 5 分钟</b>：先翻一遍卷子，看看哪些题眼熟。</li>
+    <li><b>先做选择、填空</b>：这些题小，先拿稳。</li>
+    <li><b>再做大题</b>：每题先写"解："和公式，再做。</li>
+    <li><b>最后 10 分钟</b>：检查 +C、负号、正负号、上下限。</li>
+    <li><b>绝对不要空题。</b>写公式、写思路都有分，空着一定是 0 分。</li>
+  </ol>
+</div>
+
+<div class="footer">
+  <a href="index.html">← 总目录</a> &nbsp;|&nbsp; 祝你考试顺利，你已经比自己以为的会得多。
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

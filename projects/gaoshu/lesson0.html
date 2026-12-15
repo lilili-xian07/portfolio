@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 0 讲 · 函数基础（从零开始）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="plan.html">学习计划</a>
+  <a href="lesson1.html">下一讲：极限 →</a>
+</div>
+
+<h1>第 0 讲 · 函数基础</h1>
+<p class="muted">这一讲不讲深刻的东西。只做三件事：认识函数、会求定义域、记住几个图像。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>学完这一讲，你能动手做出下面这三种题：<br>① 求一个函数的定义域；② 判断奇偶性；③ 认出常见函数的图像。</div>
+</div>
+
+<h2>一、函数到底是什么（用大白话）</h2>
+<p>先忘掉课本上那个"非空数集到非空数集的映射"。函数其实就是一台<b>机器</b>：</p>
+
+<div class="box example">
+  <p>你往机器里放一个数 <span class="m">x</span>（原料），机器按固定规矩处理一下，吐出另一个数 <span class="m">y</span>（产品）。</p>
+  <p>比如 <b>自动售货机</b>：你按"3 号键"，它固定吐出一瓶可乐。按 3 永远是可乐，不会今天是可乐明天是雪碧——<b>这就是函数</b>：输入一样，输出就一定一样。</p>
+</div>
+
+<p>写成数学式子就是 <span class="m">y = f(x)</span>。读作"y 等于 f 括号 x"。其中：</p>
+<ul>
+  <li><span class="m">x</span> 叫 <b>自变量</b>（放进去的那个数）；</li>
+  <li><span class="m">y</span> 叫 <b>因变量</b>（吐出来的那个数）；</li>
+  <li><span class="m">f</span> 就是"机器的规矩"。</li>
+</ul>
+
+<div class="box tip">
+  <p><b>为什么要花时间说这个？</b>因为整本高数都在研究"输入稍稍变一点，输出会怎么变"。导数研究"变得快不快"，积分研究"把它累计起来是多少"。所以先把"机器"这件事想清楚，后面两章你都不会觉得是天上掉下来的。</p>
+</div>
+
+<p>举个具体的机器：<span class="m">f(x) = 2x + 1</span>。规矩是"把输入乘以 2，再加 1"。</p>
+<div class="eq">f(3) = 2×3 + 1 = 7 &nbsp;&nbsp;&nbsp; f(0) = 1 &nbsp;&nbsp;&nbsp; f(−5) = 2×(−5) + 1 = −9</div>
+<p>注意最后那个：<b>输入可以是负数</b>。只有"机器不允许的输入"才不能放，这就引出下面的定义域。</p>
+
+<h2>二、定义域：这台机器收什么原料</h2>
+<p>定义域就是"<b>能放进去的 x 的集合</b>"。考试里几乎每次都会考一个小题，而且它<b>只有三条规矩</b>，背下来就能做。</p>
+
+<div class="box key">
+  <h4>求定义域的三条规矩（只有这三条）</h4>
+  <table>
+    <tr><th class="l">你看见什么</th><th class="l">就写什么条件</th><th class="l">大白话</th></tr>
+    <tr><td class="l">分母里有 x（比如 <span class="mu">1/x</span>）</td><td class="l">分母 ≠ 0</td><td class="l">不能除以 0</td></tr>
+    <tr><td class="l">偶次根号里有 x（比如 <span class="mu">√x</span>）</td><td class="l">根号里面 ≥ 0</td><td class="l">负数开平方没有实数答案</td></tr>
+    <tr><td class="l">对数里有 x（比如 <span class="mu">ln x</span>）</td><td class="l">真数 &gt; 0</td><td class="l">对数的"料"必须正数</td></tr>
+  </table>
+  <p class="small">除此之外的地方，x 可以随便取（全体实数）。如果式子里有好几条规矩，就<b>全部满足</b>才放行（取交集）。</p>
+</div>
+
+<h3>例题 1（只有一条规矩）</h3>
+<p>求 <span class="m">f(x) = √(x − 3)</span> 的定义域。</p>
+<div class="box example">
+  <p><b>第 1 步 · 找规矩。</b>根号里是 <span class="m">x − 3</span>，是偶次根号，所以要求根号里面 ≥ 0。</p>
+  <p><b>第 2 步 · 写条件。</b></p>
+  <div class="eq">x − 3 ≥ 0</div>
+  <p><b>第 3 步 · 解出来。</b>两边同时加 3：</p>
+  <div class="eq">x ≥ 3</div>
+  <p><b>第 4 步 · 写成答案。</b>定义域是 <span class="m">[3, +∞)</span>。</p>
+  <p class="small">方括号 <code>[</code> 表示"包含 3"，圆括号 <code>(</code> 表示"不包含"。因为 x = 3 时根号里是 0，可以开，所以用方括号。</p>
+</div>
+
+<h3>例题 2（分母 + 根号，两条规矩）</h3>
+<p>求 <span class="m">f(x) = √(4 − x) / (x + 1)</span> 的定义域。</p>
+<div class="box example">
+  <p><b>第 1 步 · 找规矩，一条一条列。</b></p>
+  <ul>
+    <li>有根号 <span class="mu">√(4 − x)</span>：要求 <span class="m">4 − x ≥ 0</span>；</li>
+    <li>有分母 <span class="m">x + 1</span>：要求 <span class="m">x + 1 ≠ 0</span>。</li>
+  </ul>
+  <p><b>第 2 步 · 分别解。</b></p>
+  <div class="eq">4 − x ≥ 0 &nbsp;⟹&nbsp; x ≤ 4 &nbsp;&nbsp;&nbsp;&nbsp; x + 1 ≠ 0 &nbsp;⟹&nbsp; x ≠ −1</div>
+  <p><b>第 3 步 · 一起满足（取交集）。</b>既要 ≤ 4，又要不等于 −1：</p>
+  <div class="eq">x ≤ 4 且 x ≠ −1</div>
+  <p><b>第 4 步 · 写成答案。</b>定义域是 <span class="m">(−∞, −1) ∪ (−1, 4]</span>。</p>
+  <p class="small">符号 <span class="mu">∪</span> 读作"并"，意思是"这两段合起来"。−1 那个点是空的（挖掉），所以用小括号。</p>
+</div>
+
+<div class="box warn">
+  <h4>初学者最常犯的三个错（我当年也犯）</h4>
+  <ul>
+    <li><b>把 <span class="m">x − 3 ≥ 0</span> 解成 <span class="m">x ≥ −3</span>。</b>移项要变号！<span class="m">x − 3 ≥ 0</span> 两边加 3，得 <span class="m">x ≥ 3</span>。</li>
+    <li><b>忘了分母不能为 0。</b>看到分数就顺手检查一下分母。</li>
+    <li><b>只写了条件，没写"解出来"。</b>答案要写成区间，不要停在 <span class="m">x ≥ 3</span> 这一步——虽然有时也给分，但写成区间更完整。</li>
+  </ul>
+</div>
+
+<h2>三、奇偶性：图像对称的两种样子</h2>
+<p>这个知识点很轻，但每年选择、填空都可能出现，而且判断方法只有一步。<b>方法：把 x 换成 −x，算一算。</b></p>
+
+<div class="box key">
+  <table>
+    <tr><th class="l">算出来是什么</th><th class="l">叫什么</th><th class="l">图像长什么样</th></tr>
+    <tr><td class="l"><span class="m">f(−x) = f(x)</span></td><td class="l"><b>偶函数</b></td><td class="l">关于 <span class="m">y 轴</span>左右对称（像蝴蝶）</td></tr>
+    <tr><td class="l"><span class="m">f(−x) = −f(x)</span></td><td class="l"><b>奇函数</b></td><td class="l">关于原点中心对称（转 180° 不变）</td></tr>
+    <tr><td class="l">都不是</td><td class="l">非奇非偶</td><td class="l">没有这种对称</td></tr>
+  </table>
+</div>
+
+<h3>例题 3</h3>
+<p>判断 <span class="m">f(x) = x² + 1</span> 的奇偶性。</p>
+<div class="box example">
+  <p><b>第 1 步 · 把 x 换成 −x。</b></p>
+  <div class="eq">f(−x) = (−x)² + 1 = x² + 1 = f(x)</div>
+  <p><b>第 2 步 · 对照表格。</b>算出来正好等于原来的 <span class="m">f(x)</span>，所以是<b>偶函数</b>。</p>
+  <p class="small">直观检验：<span class="m">f(2) = 5</span>，<span class="m">f(−2) = 5</span>，一左一右一样高，确实是左右对称。</p>
+</div>
+
+<h3>例题 4</h3>
+<p>判断 <span class="m">f(x) = x³ + x</span> 的奇偶性。</p>
+<div class="box example">
+  <p><b>第 1 步 · 把 x 换成 −x。</b></p>
+  <div class="eq">f(−x) = (−x)³ + (−x) = −x³ − x = −(x³ + x) = −f(x)</div>
+  <p><b>第 2 步 · 对照。</b>等于原来的<b>相反数</b>，所以是<b>奇函数</b>。</p>
+  <p class="small">关键：<span class="m">(−x)³ = −x³</span>。负数的奇数次方还是负的，这一点要记牢。</p>
+</div>
+
+<div class="box tip">
+  <h4>一个能省事的规律（知道就行，别死背）</h4>
+  <p>只有 <span class="m">x</span> 的<b>偶数次方</b>（x²、x⁴、常数）组成的，一般是偶函数；只有<b>奇数次方</b>（x、x³）组成的，一般是奇函数。<b>混在一起</b>（比如 x² + x）就非奇非偶。</p>
+</div>
+
+<h2>四、五个必须认识的图像</h2>
+<p>考试不会让你画得多漂亮，但<b>心里要有图</b>。判断单调性、找极值、求面积，全靠脑子里的这张图。下面五个，请一定记住形状。</p>
+
+<table>
+  <tr>
+    <th class="l">表达式</th><th class="l">定义域</th><th class="l">图像形状</th><th class="l">要记住的一句话</th>
+  </tr>
+  <tr>
+    <td class="l"><span class="m">y = x</span></td><td class="l">全体实数</td><td class="l">一条过原点的斜直线，45°</td><td class="l">一直往上走，不快不慢</td>
+  </tr>
+  <tr>
+    <td class="l"><span class="m">y = x²</span></td><td class="l">全体实数</td><td class="l">开口向上的抛物线（U 形）</td><td class="l">先降后升，最低点在 (0,0)</td>
+  </tr>
+  <tr>
+    <td class="l"><span class="m">y = x³</span></td><td class="l">全体实数</td><td class="l">像字母 S 拉长，穿过原点</td><td class="l">一直往上走，中间变平一下</td>
+  </tr>
+  <tr>
+    <td class="l"><span class="m">y = 1/x</span></td><td class="l"><span class="m">x ≠ 0</span></td><td class="l">两支，像"双曲线"，不碰坐标轴</td><td class="l">x 越大越贴近 0；x 靠 0 时飞出去</td>
+  </tr>
+  <tr>
+    <td class="l"><span class="m">y = e<sup>x</sup></span></td><td class="l">全体实数</td><td class="l">从左边贴近 0，往右越升越陡</td><td class="l">永远在 x 轴上方，且永不为 0</td>
+  </tr>
+</table>
+
+<div class="box example">
+  <h4>用一张图看懂"极限"为什么重要</h4>
+  <p>看 <span class="m">y = 1/x</span> 这一行。当 x 越来越大（1、10、100、1000…），1/x 变成 0.1、0.01、0.001…<b>越来越靠近 0，但永远到不了 0</b>。</p>
+  <p>数学上就把这个"<b>越来越靠近的那条线</b>"写成：当 x 趋向无穷时，1/x 的极限是 0。</p>
+  <p>你看，极限不需要什么高深的概念——<b>它就是"趋势"</b>。下一讲我们正式讲它。</p>
+</div>
+
+<h2>五、练习（今天只要做这 4 题）</h2>
+<p>做题的时候：<b>先自己在纸上写，不许马上看答案</b>。写不出来就写你能想到的第一步，也是进步。</p>
+
+<ol class="practice">
+  <li>求 <span class="m">f(x) = 1/(x − 2)</span> 的定义域。</li>
+  <li>求 <span class="m">f(x) = √(x + 5)</span> 的定义域。</li>
+  <li>判断 <span class="m">f(x) = x⁴ + 3</span> 是奇函数还是偶函数，写出判断过程。</li>
+  <li>求 <span class="m">f(x) = √(2 − x) / (x − 3)</span> 的定义域。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>分母不能为 0，所以 <span class="m">x − 2 ≠ 0</span>，得 <span class="m">x ≠ 2</span>。<br>
+答案：<span class="m">(−∞, 2) ∪ (2, +∞)</span>。</p>
+
+<p><b>第 2 题：</b>根号里面 ≥ 0，所以 <span class="m">x + 5 ≥ 0</span>，得 <span class="m">x ≥ −5</span>。<br>
+答案：<span class="m">[−5, +∞)</span>。</p>
+
+<p><b>第 3 题：</b>把 x 换成 −x：<span class="m">f(−x) = (−x)⁴ + 3 = x⁴ + 3 = f(x)</span>。<br>
+算出来等于原来的 f(x)，所以是<b>偶函数</b>。<br>
+<span class="small">注意 (−x)⁴：负数的偶数次方是正的，所以 (−x)⁴ = x⁴。</span></p>
+
+<p><b>第 4 题：</b>两条规矩：<br>
+① 根号 <span class="m">2 − x ≥ 0</span>，得 <span class="m">x ≤ 2</span>；<br>
+② 分母 <span class="m">x − 3 ≠ 0</span>，得 <span class="m">x ≠ 3</span>。<br>
+两个一起满足：<span class="m">x ≤ 2</span> 且 <span class="m">x ≠ 3</span>。因为 ≤ 2 的数本来就不等于 3，第二个条件自动满足。<br>
+答案：<span class="m">(−∞, 2]</span>。</p>
+</details>
+
+<h2>六、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>函数是一台机器；定义域是它能收的原料，只有三条规矩（分母不为 0、根号 ≥ 0、对数 &gt; 0）；奇偶性就是把 x 换成 −x 算一下。</b></p>
+</div>
+
+<div class="box warn">
+  <p><b>卡住了怎么办？</b>任何一道题、任何一句话看不懂，直接发给我，比如"第 4 题那个 x ≠ 3 我为什么可以不管"。我会换个说法再讲一遍，讲到你点头为止。</p>
+</div>
+
+<div class="footer">
+  <a href="index.html">← 总目录</a> &nbsp;|&nbsp; <a href="lesson1.html">下一讲：极限入门 →</a>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

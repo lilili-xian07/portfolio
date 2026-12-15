@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 8 讲 · 凹凸、拐点、渐近线</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson7.html">← 上一讲：极值</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 8 讲 · 凹凸、拐点、渐近线</h1>
+<p class="muted">上一讲看"升降"，这一讲看"弯的方向"。方法几乎一样，只是这次用二阶导数。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>会判断曲线往哪边弯；会找拐点；会找水平、垂直、斜渐近线。</div>
+</div>
+
+<h2>一、凹凸：曲线往哪边弯</h2>
+<p>看两个图形，想象你在上面走：</p>
+<ul>
+  <li>像 <b>U</b> 一样的（比如 <span class="m">y = x²</span>）：越走越"往上翘"，像<b>碗口朝上</b>；</li>
+  <li>像 <b>∩</b> 一样的（比如 <span class="m">y = −x²</span>）：越走越"往下掉"，像<b>碗口朝下</b>。</li>
+</ul>
+<p>数学上，<b>用二阶导数的正负来判断</b>：</p>
+
+<div class="box key">
+  <table>
+    <tr><th class="l">二阶导数</th><th class="l">曲线形状</th><th class="l">叫什么</th></tr>
+    <tr><td class="l"><span class="m">f″(x) &gt; 0</span></td><td class="l">碗口朝上（U 形）</td><td class="l"><b>凹</b>（或"下凸"）</td></tr>
+    <tr><td class="l"><span class="m">f″(x) &lt; 0</span></td><td class="l">碗口朝下（∩ 形）</td><td class="l"><b>凸</b>（或"上凸"）</td></tr>
+    <tr><td class="l"><span class="m">f″(x) = 0</span></td><td class="l">可能正在换方向</td><td class="l">可能是<b>拐点</b></td></tr>
+  </table>
+  <p class="small">不同教材/老师可能把"凹""凸"叫反，<b>考试时看题目要求，或者直接说"凹向上/凹向下"最稳</b>。判断的核心永远是：<b>f″ 正 = 碗口朝上</b>。</p>
+</div>
+
+<div class="box tip">
+  <h4>一个直观的记法</h4>
+  <p>把 <span class="m">f″</span> 想成"<b>加速度的方向</b>"：</p>
+  <ul>
+    <li><span class="m">f″ &gt; 0</span>：在往上加速 → 曲线被"往上拽" → 碗口朝上；</li>
+    <li><span class="m">f″ &lt; 0</span>：在往下加速 → 曲线被"往下拽" → 碗口朝下。</li>
+  </ul>
+</div>
+
+<h2>二、拐点：曲线从"朝上弯"变"朝下弯"的那个点</h2>
+<p>拐点就是<b>凹凸性发生改变</b>的地方。比如 S 形曲线，下面那段碗口朝上，上面那段碗口朝下，中间那个转换点就是拐点。</p>
+
+<div class="box key">
+  <h4>求拐点：三步</h4>
+  <div class="template">
+    <div class="step"><div class="n">1</div><div class="what"><b>求 f″(x)</b><span>对 f′ 再求一次导。</span></div></div>
+    <div class="step"><div class="n">2</div><div class="what"><b>令 f″(x) = 0，解出可疑点</b><span>顺便看看 f″ 在哪些地方不存在（比如分母为 0），也算可疑点。</span></div></div>
+    <div class="step"><div class="n">3</div><div class="what"><b>检查可疑点两边 f″ 的符号有没有"变"</b><span>变了才是拐点；没变就不是。<b>这一步千万不能省。</b></span></div></div>
+  </div>
+</div>
+
+<div class="box warn">
+  <p><b>最常见的错误：</b>算到 <span class="m">f″ = 0</span> 就直接说"这是拐点"。<b>不对！</b>必须验证两边符号相反。<br>
+  反例：<span class="m">y = x⁴</span>，<span class="m">y″ = 12x²</span>，在 <span class="m">x = 0</span> 处等于 0，但两边 y″ 都是正的（碗口一直朝上），所以 <span class="m">(0,0)</span> <b>不是</b>拐点。</p>
+</div>
+
+<h3>例题 1</h3>
+<p>求 <span class="m">f(x) = x³ − 3x²</span> 的凹凸区间和拐点。</p>
+<div class="box example">
+  <p><b>第 1 步 · 求二阶导数。</b>先一阶：<span class="m">f′ = 3x² − 6x</span>。再求一次：</p>
+  <div class="eq"><span class="m">f″ = 6x − 6</span></div>
+  <p><b>第 2 步 · 令 f″ = 0。</b></p>
+  <div class="eq"><span class="m">6x − 6 = 0 &nbsp;⟹&nbsp; x = 1</span></div>
+  <p><b>第 3 步 · 检查两边符号。</b></p>
+  <table>
+    <tr><th>区间</th><th>测试数</th><th>f″ = 6x − 6</th><th>符号</th><th>凹凸</th></tr>
+    <tr><td><span class="m">(−∞,1)</span></td><td>0</td><td><span class="m">−6</span></td><td>负</td><td>碗口朝下（凸）</td></tr>
+    <tr><td><span class="m">(1,+∞)</span></td><td>2</td><td><span class="m">6</span></td><td>正</td><td>碗口朝上（凹）</td></tr>
+  </table>
+  <p>符号从负变正，<b>确实变了</b>，所以 x = 1 是拐点。</p>
+  <p><b>第 4 步 · 算拐点的 y 坐标。</b><span class="m">f(1) = 1 − 3 = −2</span>。</p>
+  <p><b>答案：</b>凹区间 <span class="m">(1,+∞)</span>（碗口朝上），凸区间 <span class="m">(−∞,1)</span>（碗口朝下），拐点 <span class="m">(1, −2)</span>。</p>
+</div>
+
+<h3>例题 2（带 e 的）</h3>
+<p>求 <span class="m">f(x) = x·e<sup>x</sup></span> 的凹凸区间和拐点。</p>
+<div class="box example">
+  <p><b>第 1 步 · 一阶导。</b>乘积法则：<span class="m">f′ = 1·e<sup>x</sup> + x·e<sup>x</sup> = e<sup>x</sup>(1 + x)</span>。</p>
+  <p><b>第 2 步 · 二阶导。</b>对 <span class="m">e<sup>x</sup>(1 + x)</span> 再用一次乘积法则：</p>
+  <div class="eq"><span class="m">f″ = e<sup>x</sup>(1 + x) + e<sup>x</sup>·1 = e<sup>x</sup>(2 + x)</span></div>
+  <p><b>第 3 步 · 令 f″ = 0。</b>因为 <span class="m">e<sup>x</sup> &gt; 0</span>，所以只需 <span class="m">2 + x = 0</span>，得 <span class="m">x = −2</span>。</p>
+  <p><b>第 4 步 · 看符号。</b>x &lt; −2 时 <span class="m">2 + x &lt; 0</span>（凸）；x &gt; −2 时 <span class="m">2 + x &gt; 0</span>（凹）。符号变了。</p>
+  <p><b>第 5 步 · 算 y。</b><span class="m">f(−2) = −2e<sup>−2</sup></span>。</p>
+  <p><b>答案：</b>拐点 <span class="m">(−2, −2e<sup>−2</sup>)</span>；凸区间 <span class="m">(−∞,−2)</span>，凹区间 <span class="m">(−2,+∞)</span>。</p>
+</div>
+
+<h2>三、渐近线：远远看去，曲线贴着哪条线</h2>
+<p>渐近线就是"<b>曲线无限靠近、但一般不穿过</b>"的一条直线。分三种：</p>
+
+<h3>类型 1：水平渐近线（x 跑到无穷远时）</h3>
+<div class="box key">
+  <p>算 <span class="m">lim<sub>x→±∞</sub> f(x)</span>：</p>
+  <ul>
+    <li>如果极限是常数 <span class="m">b</span>，那么 <span class="m">y = b</span> 就是水平渐近线；</li>
+    <li>如果极限是无穷大，就没有水平渐近线。</li>
+  </ul>
+</div>
+
+<h3>类型 2：垂直渐近线（函数在某点冲到无穷）</h3>
+<div class="box key">
+  <p>找那些"没定义"的点，通常是<b>分母为 0</b> 的点 <span class="m">x₀</span>。如果 <span class="m">x→x₀</span> 时函数趋于 ±∞，那么 <span class="m">x = x₀</span> 就是垂直渐近线。</p>
+</div>
+
+<h3>类型 3：斜渐近线（x 跑远时，曲线像一条斜线）</h3>
+<div class="box key">
+  <p>如果 <span class="m">x→+∞</span>（或 −∞）时，<span class="m">f(x)/x → k</span> 且 <span class="m">f(x) − kx → b</span>（k ≠ 0，b 是常数），那么 <span class="m">y = kx + b</span> 就是斜渐近线。</p>
+  <p class="small">实际做题时更简单的办法：<b>把函数做多项式除法（或凑项），写成"km + b + 一个趋于 0 的尾巴"</b>，那 <span class="m">y = kx + b</span> 就是斜渐近线。</p>
+</div>
+
+<h3>例题 3</h3>
+<p>求 <span class="m">f(x) = (x + 1)/(x − 1)</span> 的渐近线。</p>
+<div class="box example">
+  <p><b>第 1 步 · 找垂直渐近线。</b>分母 <span class="m">x − 1 = 0</span>，得 <span class="m">x = 1</span>。x→1 时分母趋于 0，分数冲到无穷，所以 <span class="m">x = 1</span> 是垂直渐近线。</p>
+  <p><b>第 2 步 · 找水平渐近线。</b>算 x→∞ 的极限。上下同除以 x：</p>
+  <div class="eq"><span class="frac"><span class="top">1 + 1/x</span><span class="bot">1 − 1/x</span></span> → <span class="frac"><span class="top">1 + 0</span><span class="bot">1 − 0</span></span> = 1</div>
+  <p>极限是常数 1，所以 <span class="m">y = 1</span> 是水平渐近线。</p>
+  <p><b>答案：</b>垂直渐近线 <span class="m">x = 1</span>，水平渐近线 <span class="m">y = 1</span>。</p>
+</div>
+
+<h3>例题 4（斜渐近线）</h3>
+<p>求 <span class="m">f(x) = x²/(x − 1)</span> 的斜渐近线。</p>
+<div class="box example">
+  <p><b>第 1 步 · 做除法，把式子拆开。</b>用 <span class="m">x² ÷ (x − 1)</span>：</p>
+  <div class="eq"><span class="m">x² = (x − 1)(x + 1) + 1</span></div>
+  <p>验证一下右边：<span class="m">(x−1)(x+1) = x² − 1</span>，再加 1 正好是 <span class="m">x²</span>。</p>
+  <p><b>第 2 步 · 两边除以 (x − 1)。</b></p>
+  <div class="eq"><span class="m">f(x) = <span class="frac"><span class="top">x²</span><span class="bot">x − 1</span></span> = x + 1 + <span class="frac"><span class="top">1</span><span class="bot">x − 1</span></span></span></div>
+  <p><b>第 3 步 · 看"尾巴"。</b>当 x→∞，最后那一项 <span class="m">1/(x − 1)</span> 趋于 0。所以曲线越来越接近 <span class="m">y = x + 1</span>。</p>
+  <p><b>答案：</b>斜渐近线 <span class="m">y = x + 1</span>；另外 <span class="m">x = 1</span> 是垂直渐近线。</p>
+</div>
+
+<h2>四、练习（5 题）</h2>
+<ol class="practice">
+  <li>求 <span class="m">f(x) = x³ − 3x²</span> 的凹凸区间和拐点。</li>
+  <li>求 <span class="m">f(x) = ln x</span> 的凹凸区间。<span class="small muted">（提示：定义域是 x &gt; 0）</span></li>
+  <li>求 <span class="m">f(x) = x³ − 6x²</span> 的拐点。</li>
+  <li>求 <span class="m">f(x) = (x² + 1)/x</span> 的垂直渐近线和斜渐近线。</li>
+  <li>求 <span class="m">f(x) = 1/(x − 2)</span> 的垂直渐近线和水平渐近线。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>同例题 1。<span class="m">f″ = 6x − 6</span>，x = 1 是拐点。<br>
+<b>答案：</b>凹区间 <span class="m">(1,+∞)</span>，凸区间 <span class="m">(−∞,1)</span>，拐点 <span class="m">(1,−2)</span>。</p>
+
+<p><b>第 2 题：</b><span class="m">f′ = 1/x</span>，<span class="m">f″ = −1/x²</span>。<br>
+在 <span class="m">x &gt; 0</span> 时 <span class="m">x² &gt; 0</span>，所以 <span class="m">f″ &lt; 0</span> 始终成立。<br>
+<b>答案：</b>在整个定义域 <span class="m">(0,+∞)</span> 上都是碗口朝下（凸），<b>没有拐点</b>。</p>
+
+<p><b>第 3 题：</b><span class="m">f′ = 3x² − 12x</span>，<span class="m">f″ = 6x − 12 = 0</span>，得 <span class="m">x = 2</span>。<br>
+x &lt; 2 时 f″ &lt; 0，x &gt; 2 时 f″ &gt; 0，符号变了，是拐点。<br>
+<span class="m">f(2) = 8 − 24 = −16</span>。<br>
+<b>答案：</b>拐点 <span class="m">(2, −16)</span>。</p>
+
+<p><b>第 4 题：</b>先化简：<span class="m">(x² + 1)/x = x + 1/x</span>。<br>
+<b>垂直渐近线：</b>分母 x = 0，所以 <span class="m">x = 0</span>（y 轴）。<br>
+<b>斜渐近线：</b>x→∞ 时，<span class="m">1/x → 0</span>，所以曲线靠近 <span class="m">y = x</span>。<br>
+<b>答案：</b>垂直 <span class="m">x = 0</span>，斜渐近线 <span class="m">y = x</span>。没有水平渐近线（因为 f(x)/x → 1，不是常数 0）。</p>
+
+<p><b>第 5 题：</b>分母 <span class="m">x − 2 = 0</span> 得 <span class="m">x = 2</span>，是垂直渐近线。<br>
+x→±∞ 时 <span class="m">1/(x−2) → 0</span>，所以 <span class="m">y = 0</span>（x 轴）是水平渐近线。<br>
+<b>答案：</b>垂直 <span class="m">x = 2</span>，水平 <span class="m">y = 0</span>。</p>
+</details>
+
+<h2>五、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>f″ &gt; 0 碗口朝上，f″ &lt; 0 碗口朝下；f″ = 0 且两边变号才是拐点。垂直渐近线看分母为 0，水平渐近线看 x→∞ 的极限，斜渐近线把式子拆成"kx + b + 尾巴"。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson7.html">← 上一讲：极值</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：不定积分</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

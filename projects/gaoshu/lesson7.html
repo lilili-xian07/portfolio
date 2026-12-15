@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 7 讲 · 单调性与极值</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson6.html">← 上一讲：洛必达</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 7 讲 · 单调性与极值</h1>
+<p class="muted">这一讲是"画表格"的一讲。方法就一套，学会了你做得比谁都快。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>会判断函数在哪段上升、哪段下降；会找极大值、极小值；会在闭区间上求最大值和最小值。</div>
+</div>
+
+<h2>一、导数为什么能告诉我们"上升还是下降"</h2>
+<p>导数就是"<b>陡不陡</b>"，也就是斜率。想象你沿着一条山路走：</p>
+<ul>
+  <li>路在<b>往上</b>（越来越陡起来）：导数<b>正的</b>；</li>
+  <li>路是<b>平的</b>（到顶了）：导数<b>等于 0</b>；</li>
+  <li>路在<b>往下</b>：导数<b>负的</b>。</li>
+</ul>
+
+<div class="box key">
+  <h4>判断单调性的核心结论</h4>
+  <table>
+    <tr><th class="l">在某个区间里</th><th class="l">函数</th></tr>
+    <tr><td class="l"><span class="m">f′(x) &gt; 0</span></td><td class="l"><b>单调递增</b>（往右往上）</td></tr>
+    <tr><td class="l"><span class="m">f′(x) &lt; 0</span></td><td class="l"><b>单调递减</b>（往右往下）</td></tr>
+    <tr><td class="l"><span class="m">f′(x) = 0</span></td><td class="l">那是"<b>拐点</b>"所在的位置（可能到顶或到底）</td></tr>
+  </table>
+</div>
+
+<h2>二、固定套路：三步画一张表</h2>
+<p>所有这类题，都走同一条路。熟了你根本不用想。</p>
+
+<div class="template">
+  <div class="step"><div class="n">1</div><div class="what"><b>求 f′(x)</b><span>用前面几讲学的公式，把导数算出来。</span></div></div>
+  <div class="step"><div class="n">2</div><div class="what"><b>令 f′(x) = 0，求出"分界点"</b><span>解方程，得到几个 x。这些点把数轴分成几段。</span></div></div>
+  <div class="step"><div class="n">3</div><div class="what"><b>在每段里取一个"测试数"，代进 f′，看正负</b><span>正号写升 ↑，负号写降 ↓。最后把 x 代回 f(x) 得到极值。</span></div></div>
+</div>
+
+<h2>三、例题，一步一步画表</h2>
+
+<h3>例题 1</h3>
+<p>求 <span class="m">f(x) = x³ − 3x</span> 的单调区间和极值。</p>
+<div class="box example">
+  <p><b>第 1 步 · 求导。</b></p>
+  <div class="eq"><span class="m">f′(x) = 3x² − 3</span></div>
+  <p><b>第 2 步 · 令它等于 0。</b></p>
+  <div class="eq"><span class="m">3x² − 3 = 0 &nbsp;⟹&nbsp; x² = 1 &nbsp;⟹&nbsp; x = 1 或 x = −1</span></div>
+  <p>两个分界点：<span class="m">−1</span> 和 <span class="m">1</span>。数轴被分成三段：<span class="m">(−∞,−1)</span>、<span class="m">(−1,1)</span>、<span class="m">(1,+∞)</span>。</p>
+  <p><b>第 3 步 · 每段取一个测试数。</b></p>
+  <table>
+    <tr><th>区间</th><th>取测试数</th><th>代入 f′(x) = 3x² − 3</th><th>正负</th><th>结论</th></tr>
+    <tr><td><span class="m">(−∞,−1)</span></td><td><span class="m">x = −2</span></td><td><span class="m">3×4 − 3 = 9</span></td><td>正</td><td>↑ 递增</td></tr>
+    <tr><td><span class="m">(−1,1)</span></td><td><span class="m">x = 0</span></td><td><span class="m">0 − 3 = −3</span></td><td>负</td><td>↓ 递减</td></tr>
+    <tr><td><span class="m">(1,+∞)</span></td><td><span class="m">x = 2</span></td><td><span class="m">12 − 3 = 9</span></td><td>正</td><td>↑ 递增</td></tr>
+  </table>
+  <p><b>第 4 步 · 找极值。</b></p>
+  <ul>
+    <li>在 <span class="m">x = −1</span> 处，函数由"升"变"降"，是<b>极大值</b>：<span class="m">f(−1) = −1 + 3 = 2</span>。</li>
+    <li>在 <span class="m">x = 1</span> 处，函数由"降"变"升"，是<b>极小值</b>：<span class="m">f(1) = 1 − 3 = −2</span>。</li>
+  </ul>
+  <p><b>答案：</b>增区间 <span class="m">(−∞,−1)</span> 和 <span class="m">(1,+∞)</span>；减区间 <span class="m">(−1,1)</span>；极大值 2（在 x = −1），极小值 −2（在 x = 1）。</p>
+</div>
+
+<div class="box tip">
+  <p><b>怎么记住"极大"还是"极小"？</b>看符号变化：</p>
+  <ul>
+    <li><b>+ 变 −</b>（先升后降）→ 到顶了 → <b>极大值</b>；</li>
+    <li><b>− 变 +</b>（先降后升）→ 到底了 → <b>极小值</b>。</li>
+  </ul>
+  <p>口诀：<b>上坡转为下坡，山顶是极大；下坡转为上坡，谷底是极小。</b></p>
+</div>
+
+<h3>例题 2</h3>
+<p>求 <span class="m">f(x) = x²e<sup>x</sup></span> 的单调区间和极值。</p>
+<div class="box example">
+  <p><b>第 1 步 · 求导。</b>这是乘积，用乘法法则。设 <span class="m">f₁ = x²</span>，<span class="m">f₂ = e<sup>x</sup></span>：</p>
+  <div class="eq"><span class="m">f′(x) = 2x·e<sup>x</sup> + x²·e<sup>x</sup> = e<sup>x</sup>(2x + x²)</span></div>
+  <p><b>第 2 步 · 令它等于 0。</b>因为 <span class="m">e<sup>x</sup></span> 永远大于 0（永远不会是 0），所以只需要：</p>
+  <div class="eq"><span class="m">2x + x² = 0 &nbsp;⟹&nbsp; x(x + 2) = 0 &nbsp;⟹&nbsp; x = 0 或 x = −2</span></div>
+  <p><b>第 3 步 · 分三段测试。</b>注意 <span class="m">e<sup>x</sup></span> 一直是正的，所以符号只看 <span class="m">x² + 2x</span>。</p>
+  <table>
+    <tr><th>区间</th><th>测试数</th><th><span class="m">x² + 2x</span></th><th>结论</th></tr>
+    <tr><td><span class="m">(−∞,−2)</span></td><td>−3</td><td>9 − 6 = 3，正</td><td>↑</td></tr>
+    <tr><td><span class="m">(−2,0)</span></td><td>−1</td><td>1 − 2 = −1，负</td><td>↓</td></tr>
+    <tr><td><span class="m">(0,+∞)</span></td><td>1</td><td>1 + 2 = 3，正</td><td>↑</td></tr>
+  </table>
+  <p><b>第 4 步 · 极值。</b></p>
+  <ul>
+    <li><span class="m">x = −2</span>：由升变降，<b>极大值</b> <span class="m">f(−2) = 4e<sup>−2</sup></span>；</li>
+    <li><span class="m">x = 0</span>：由降变升，<b>极小值</b> <span class="m">f(0) = 0</span>。</li>
+  </ul>
+</div>
+
+<h2>四、闭区间上的最大值和最小值（应用题必考）</h2>
+<p>如果题目给了范围，比如"在 <span class="m">[a, b]</span> 上"，那要找的是<b>整个区间里最大（小）的那个点</b>，不一定在导数为 0 的地方——<b>两个端点也要检查！</b></p>
+
+<div class="box key">
+  <h4>闭区间求最值：三件事</h4>
+  <div class="template">
+    <div class="step"><div class="n">1</div><div class="what"><b>找区间内 f′ = 0 的点</b><span>这些叫"驻点"。顺便把区间外的点扔掉。</span></div></div>
+    <div class="step"><div class="n">2</div><div class="what"><b>把这些点和两个端点都代入 f(x)，算函数值</b><span>注意：代进 f(x)，不是 f′(x)。</span></div></div>
+    <div class="step"><div class="n">3</div><div class="what"><b>比大小，最大的就是最大值，最小的就是最小值</b><span>完事。</span></div></div>
+  </div>
+</div>
+
+<h3>例题 3</h3>
+<p>求 <span class="m">f(x) = x³ − 3x</span> 在区间 <span class="m">[−2, 2]</span> 上的最大值和最小值。</p>
+<div class="box example">
+  <p><b>第 1 步 · 驻点。</b>由例题 1，<span class="m">f′(x) = 3x² − 3 = 0</span> 得 <span class="m">x = ±1</span>，两个都在 <span class="m">[−2,2]</span> 里面，保留。</p>
+  <p><b>第 2 步 · 算四个点的函数值。</b></p>
+  <table>
+    <tr><th>x</th><th>f(x) = x³ − 3x</th></tr>
+    <tr><td>−2（端点）</td><td><span class="m">−8 + 6 = −2</span></td></tr>
+    <tr><td>−1（驻点）</td><td><span class="m">−1 + 3 = 2</span></td></tr>
+    <tr><td>1（驻点）</td><td><span class="m">1 − 3 = −2</span></td></tr>
+    <tr><td>2（端点）</td><td><span class="m">8 − 6 = 2</span></td></tr>
+  </table>
+  <p><b>第 3 步 · 比大小。</b>最大是 2，最小是 −2。</p>
+  <p><b>答案：</b>最大值 2（在 x = −1 和 x = 2 都取到），最小值 −2（在 x = −2 和 x = 1 都取到）。</p>
+  <p class="small">看到没？端点的值也可能并列最大。<b>所以端点一定要算。</b></p>
+</div>
+
+<h2>五、应用题：怎么把文字变成函数</h2>
+<p>考试最后常有一道"求最大面积/最大利润/最省钱"的题。难点不在求导，在<b>把文字翻译成函数</b>。</p>
+
+<h3>例题 4</h3>
+<p>用一根长 20 米的绳子围一个矩形，怎样围面积最大？最大面积是多少？</p>
+<div class="box example">
+  <p><b>第 1 步 · 设未知数。</b>设矩形长 <span class="m">x</span> 米，宽 <span class="m">y</span> 米。</p>
+  <p><b>第 2 步 · 写条件。</b>周长 20：</p>
+  <div class="eq"><span class="m">2x + 2y = 20 &nbsp;⟹&nbsp; x + y = 10 &nbsp;⟹&nbsp; y = 10 − x</span></div>
+  <p><b>第 3 步 · 写出要最大化的东西（面积），并化成一个变量。</b></p>
+  <div class="eq"><span class="m">S = x·y = x(10 − x) = 10x − x²</span></div>
+  <p><b>第 4 步 · 确定 x 的范围。</b>长和宽都不能是负数：<span class="m">0 &lt; x &lt; 10</span>。</p>
+  <p><b>第 5 步 · 求导找极值。</b></p>
+  <div class="eq"><span class="m">S′ = 10 − 2x = 0 &nbsp;⟹&nbsp; x = 5</span></div>
+  <p><b>第 6 步 · 判断是最大。</b><span class="m">S′</span> 在 x &lt; 5 时为正（升），x &gt; 5 时为负（降），所以 x = 5 是极大值，也就是最大值。</p>
+  <p><b>第 7 步 · 算答案。</b>宽 <span class="m">y = 10 − 5 = 5</span>，面积 <span class="m">S = 5 × 5 = 25</span>。</p>
+  <p><b>答案：</b>围成边长 5 米的正方形，面积最大，是 25 平方米。</p>
+</div>
+
+<div class="box tip">
+  <p><b>发现了吗？</b>周长固定时，正方形面积最大。这是生活中的常识，数学只是把它算出来了。</p>
+</div>
+
+<h2>六、练习（5 题）</h2>
+<ol class="practice">
+  <li>求 <span class="m">f(x) = x² − 4x + 1</span> 的单调区间和极值。</li>
+  <li>求 <span class="m">f(x) = x³ − 12x</span> 的单调区间和极值。</li>
+  <li>求 <span class="m">f(x) = x²e<sup>−x</sup></span> 的极值。</li>
+  <li>求 <span class="m">f(x) = x³ − 3x</span> 在 <span class="m">[0, 2]</span> 上的最大值和最小值。</li>
+  <li>某商品卖 x 件时，利润 <span class="m">L = −x² + 20x − 30</span>。卖多少件利润最大？最大利润多少？</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b><span class="m">f′ = 2x − 4 = 0</span>，得 <span class="m">x = 2</span>。<br>
+x &lt; 2 时 f′ &lt; 0（降），x &gt; 2 时 f′ &gt; 0（升）。<br>
+<b>答案：</b>减区间 <span class="m">(−∞,2)</span>，增区间 <span class="m">(2,+∞)</span>；极小值 <span class="m">f(2) = 4 − 8 + 1 = −3</span>。</p>
+
+<p><b>第 2 题：</b><span class="m">f′ = 3x² − 12 = 0</span>，得 <span class="m">x = ±2</span>。<br>
+测试：x = −3 时 f′ = 27 − 12 &gt; 0（升）；x = 0 时 f′ = −12 &lt; 0（降）；x = 3 时 f′ &gt; 0（升）。<br>
+<b>答案：</b>增区间 <span class="m">(−∞,−2)</span>、<span class="m">(2,+∞)</span>，减区间 <span class="m">(−2,2)</span>；极大值 <span class="m">f(−2) = −8 + 24 = 16</span>，极小值 <span class="m">f(2) = 8 − 24 = −16</span>。</p>
+
+<p><b>第 3 题：</b>乘积法则：<span class="m">f′ = 2x·e<sup>−x</sup> + x²·(−e<sup>−x</sup>) = e<sup>−x</sup>(2x − x²)</span>。<span class="m">e<sup>−x</sup> &gt; 0</span>，所以看 <span class="m">2x − x² = x(2 − x) = 0</span>，得 <span class="m">x = 0</span> 或 <span class="m">x = 2</span>。<br>
+x &lt; 0：负（降）；0 &lt; x &lt; 2：正（升）；x &gt; 2：负（降）。<br>
+<b>答案：</b>极小值 <span class="m">f(0) = 0</span>，极大值 <span class="m">f(2) = 4e<sup>−2</sup></span>。</p>
+
+<p><b>第 4 题：</b>由例题 1，驻点 ±1，但在 [0,2] 里只剩 <span class="m">x = 1</span>。检查 <span class="m">x = 1</span>、端点 0、端点 2：<br>
+<span class="m">f(0) = 0</span>，<span class="m">f(1) = −2</span>，<span class="m">f(2) = 2</span>。<br>
+<b>答案：</b>最大值 2，最小值 −2。</p>
+
+<p><b>第 5 题：</b><span class="m">L′ = −2x + 20 = 0</span>，得 <span class="m">x = 10</span>。<br>
+<span class="m">L′</span> 在 x &lt; 10 时正、x &gt; 10 时负，所以 x = 10 是最大值。<br>
+最大利润 <span class="m">L(10) = −100 + 200 − 30 = 70</span>。<br>
+<b>答案：</b>卖 10 件，最大利润 70。</p>
+</details>
+
+<h2>七、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>求导 → 令 f′ = 0 找分界点 → 每段代一个数看正负 → 正升负降 → 由升变降是极大，由降变升是极小。闭区间别忘了算端点。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson6.html">← 上一讲：洛必达</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：凹凸与渐近线</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

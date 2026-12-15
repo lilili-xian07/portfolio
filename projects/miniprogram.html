@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>颐养苑 · 养老院家属端小程序 — 李衔</title>
+<meta name="description" content="颐养苑养老院家属端小程序：家属、护工、院长三种身份，探视预约、护理日报、费用账单、通知与一键联系。">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<nav class="nav" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◆</span>李衔</a>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html#projects">作品</a>
+      <a class="nav-link" href="../index.html#about">关于</a>
+      <a class="nav-link nav-cta" href="../index.html#contact">联系我</a>
+    </div>
+  </div>
+</nav>
+
+<main class="article-page">
+  <a class="back-link" href="../index.html#projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    返回作品集
+  </a>
+
+  <header class="article-head">
+    <span class="kicker">PROJECT · WECHAT MINI PROGRAM</span>
+    <h1>颐养苑 · 养老院家属端小程序</h1>
+    <p class="article-lead">面向单家养老院的三端微信小程序：家属、护工、院长各有一套界面，探视预约、护理日报、费用账单、通知和联系都在一个手机里完成。</p>
+    <div class="skill-tags">
+      <span>微信小程序</span><span>原生 WXML / WXSS / JS</span><span>微信云开发</span><span>多租户</span><span>角色权限</span>
+    </div>
+  </header>
+
+  <div class="phone-gallery">
+    <figure class="phone-card reveal">
+      <div class="phone"><img src="../assets/mp-family-home.png" alt="家属端首页：长辈信息、今日护理、一键联系、探视预约、费用账单和消息通知" loading="lazy"></div>
+      <figcaption>家属端 · 首页</figcaption>
+    </figure>
+    <figure class="phone-card reveal">
+      <div class="phone"><img src="../assets/mp-family-visits.png" alt="家属端探视预约页：时段、剩余名额和预约状态" loading="lazy"></div>
+      <figcaption>家属端 · 探视预约</figcaption>
+    </figure>
+    <figure class="phone-card reveal">
+      <div class="phone"><img src="../assets/mp-family-daily.png" alt="家属端护理日报页：按日期查看护工提交的照片和记录" loading="lazy"></div>
+      <figcaption>家属端 · 护理日报</figcaption>
+    </figure>
+  </div>
+
+  <div class="stat-row reveal">
+    <div class="stat"><b>3</b><span>演示身份</span></div>
+    <div class="stat"><b>22</b><span>页面</span></div>
+    <div class="stat"><b>5</b><span>核心功能</span></div>
+    <div class="stat"><b>158</b><span>项自动化校验</span></div>
+  </div>
+
+  <section class="article-block reveal">
+    <span class="kicker">WHAT IT DOES</span>
+    <h2>做了什么</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-no">01</span>
+        <h3>三种身份，各看各的</h3>
+        <p>家属、护工、院长分别进入不同工作台。页面守卫之外，数据层还会再次校验角色；家属只能看到自己关联的长者，未授权操作按“不存在”处理。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-no">02</span>
+        <h3>五个高频场景</h3>
+        <p>探视预约支持时段容量、防重复与超时过期；护理日报是拍照加一句话；费用账单覆盖月费、代购、押金和缴费凭证核对；通知有未读角标、已读统计和撤回；首页还能一键联系院方。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-no">03</span>
+        <h3>从演示到云端</h3>
+        <p>本地演示数据与微信云开发共用一套页面代码，由 <code>services/config.js</code> 的 CLOUD_ENABLED 切换。单聚合云函数包含 21 个 action，在服务端校验身份、机构、角色和数据归属，并按机构隔离租户。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-no">04</span>
+        <h3>给长辈家属做的界面</h3>
+        <p>深绿加米色的高对比配色、大圆角卡片、32rpx 基准字号和 96rpx 主按钮；列表有清楚的空状态和错误提示，关键操作都有确认。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-block reveal">
+    <span class="kicker">MORE SCREENS</span>
+    <h2>界面一览</h2>
+    <p>截图来自项目在微信开发者工具里的真实运行画面，使用本地演示数据。</p>
+    <div class="phone-gallery">
+      <figure class="phone-card">
+        <div class="phone"><img src="../assets/mp-family-bills.png" alt="家属端费用账单页：账户余额、本月应缴已缴待缴和费用明细" loading="lazy"></div>
+        <figcaption>家属端 · 费用账单</figcaption>
+      </figure>
+      <figure class="phone-card">
+        <div class="phone"><img src="../assets/mp-admin-home.png" alt="院长端工作台：今日待审批探视、日报完成、本月待收和院务通知" loading="lazy"></div>
+        <figcaption>院长端 · 工作台</figcaption>
+      </figure>
+      <figure class="phone-card">
+        <div class="phone"><img src="../assets/mp-admin-bills.png" alt="院长端费用管理页：本月应收、已收、待收与费用列表" loading="lazy"></div>
+        <figcaption>院长端 · 费用管理</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="article-block reveal">
+    <span class="kicker">UNDER THE HOOD</span>
+    <h2>技术实现</h2>
+    <ul class="stack-list">
+      <li><b>前端</b><span>原生小程序（WXML / WXSS / JavaScript），无 npm、无第三方 UI 库</span></li>
+      <li><b>数据</b><span>本地演示数据（wx.setStorageSync），或微信云开发（云函数 / 云数据库 / 云存储）</span></li>
+      <li><b>权限</b><span>页面角色守卫加数据层二次校验；家属数据按关联长者过滤，服务端按 institutionId 隔离机构</span></li>
+      <li><b>测试</b><span>Node 直接运行的回归脚本：本地 59 项、云端 55 项、端到端 44 项，共 158 项</span></li>
+      <li><b>文档</b><span>云开发部署指南、多租户架构设计、UI 评审规范、上线操作清单</span></li>
+    </ul>
+  </section>
+
+  <div class="article-note">截图来自本地演示模式。想运行项目，可以在微信开发者工具中导入源码；源码和演示账号可以找我了解。</div>
+
+  <div class="article-actions">
+    <a class="btn ghost" href="../index.html#projects">← 返回作品集</a>
+    <a class="btn primary" href="../index.html#contact">聊聊这个项目</a>
+  </div>
+</main>
+
+<footer>© 2026 李衔 · <a href="../index.html">回到主页</a></footer>
+<a class="to-top" id="toTop" href="#top" aria-label="回到顶部">↑</a>
+
+<script src="../main.js" defer></script>
+</body>
+</html>

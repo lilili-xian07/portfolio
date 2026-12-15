@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 3 讲 · 生产与费用业务的分录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson2.html">← 上一讲：筹资与采购</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 3 讲 · 生产与费用</h1>
+<p class="muted">这一讲是分录里最容易乱的地方：三个"费用"朋友，要分清谁是谁。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>分清"生产成本、制造费用、管理费用"；会写领料、工资、折旧、费用、完工入库的分录；会做制造费用分配。</div>
+</div>
+
+<h2>一、先把三个"费"分清楚</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">科目</th><th class="l">管什么</th><th class="l">怎么理解</th></tr>
+    <tr><td class="l"><b>生产成本</b></td><td class="l">直接做产品的那部分成本</td><td class="l">直接材料、直接人工——能一眼看出是花在哪个产品上的</td></tr>
+    <tr><td class="l"><b>制造费用</b></td><td class="l">车间里共同发生的间接费用</td><td class="l">车间的水电、车间设备折旧、车间主管工资——<b>好几个产品一起用</b>，最后要分摊</td></tr>
+    <tr><td class="l"><b>管理费用</b></td><td class="l">公司行政管理部门花的</td><td class="l">办公室的水电、行政人员工资、业务招待——<b>和产品没关系</b>，直接算期间费用</td></tr>
+  </table>
+  <p class="small">还有两个"期间费用"兄弟：<b>销售费用</b>（广告、销售人员的工资、运输费）、<b>财务费用</b>（利息、手续费）。它们都不进产品成本，直接进利润表。</p>
+</div>
+
+<div class="box tip">
+  <p><b>一句话区分：</b>车间的间接费用是"<b>制造费用</b>"（要分摊进产品成本）；办公室的费用是"<b>管理费用</b>"（不进产品成本）。<b>看地点：车间 → 制造费用；办公室 → 管理费用。</b></p>
+</div>
+
+<h2>二、生产业务的流程（四步）</h2>
+<div class="template">
+  <div class="step"><div class="n">1</div><div class="what"><b>领材料</b><span>仓库把材料发给车间，原材料减少，生产成本增加。</span></div></div>
+  <div class="step"><div class="n">2</div><div class="what"><b>发工资</b><span>算工人该拿多少，生产成本（或制造费用）增加，应付职工薪酬增加。</span></div></div>
+  <div class="step"><div class="n">3</div><div class="what"><b>归集制造费用</b><span>先把车间的间接费用都集中到"制造费用"里，再分配进生产成本。</span></div></div>
+  <div class="step"><div class="n">4</div><div class="what"><b>完工入库</b><span>生产完了，生产成本转成"库存商品"。</span></div></div>
+</div>
+
+<h2>三、逐笔写分录</h2>
+
+<h3>模板 1：领用材料</h3>
+<div class="entry">
+  <div class="head">生产车间领用原材料</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：生产成本</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：原材料</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+<p class="small">原材料（资产）减少 → 贷方；生产成本（成本类，增加记借方）→ 借方。</p>
+
+<h3>模板 2：计提工资</h3>
+<div class="entry">
+  <div class="head">计提本月职工工资</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：生产成本（生产工人）</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="acct">　　制造费用（车间管理人员）</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="acct">　　管理费用（行政人员）</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：应付职工薪酬</td><td class="dash">—</td><td class="credit">合计</td></tr>
+  </table>
+</div>
+
+<div class="box warn">
+  <p><b>注意顺序：</b>"计提"是<b>算出该发多少、先记一笔账</b>（钱还没发）；"发放"才是真的给钱。考试里两个词经常一起出现，别搞混。</p>
+  <ul>
+    <li><b>计提</b>：借 费用类科目，贷 应付职工薪酬。</li>
+    <li><b>发放</b>：借 应付职工薪酬，贷 银行存款/库存现金。</li>
+  </ul>
+</div>
+
+<h3>例题 1（领料 + 工资，一起练）</h3>
+<div class="box example">
+  <p><b>业务 A：</b>本月生产 A 产品领用原材料 50,000 元，生产 B 产品领用 30,000 元，车间一般耗用 5,000 元。</p>
+  <div class="entry">
+    <div class="head">业务 A · 领用材料</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：生产成本—A 产品</td><td class="debit">50,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　生产成本—B 产品</td><td class="debit">30,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　制造费用</td><td class="debit">5,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：原材料</td><td class="dash">—</td><td class="credit">85,000</td></tr>
+    </table>
+  </div>
+  <p><b>业务 B：</b>本月应付工资共 40,000 元，其中生产工人 30,000 元，车间管理人员 4,000 元，行政管理人员 6,000 元。</p>
+  <div class="entry">
+    <div class="head">业务 B · 计提工资</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：生产成本</td><td class="debit">30,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　制造费用</td><td class="debit">4,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　管理费用</td><td class="debit">6,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：应付职工薪酬</td><td class="dash">—</td><td class="credit">40,000</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>模板 3：计提固定资产折旧</h3>
+<div class="box key">
+  <p><b>折旧</b>就是"设备用旧了，那份损耗要算进成本"。</p>
+  <ul>
+    <li><b>车间用的设备</b>折旧 → 记"<b>制造费用</b>"；</li>
+    <li><b>办公室、行政楼</b>折旧 → 记"<b>管理费用</b>"；</li>
+    <li><b>销售部门</b>的设备折旧 → 记"<b>销售费用</b>"。</li>
+  </ul>
+  <p>贷方都是"<b>累计折旧</b>"（资产的抵减科目，增加记贷方）。</p>
+</div>
+<div class="entry">
+  <div class="head">计提折旧（车间）</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：制造费用</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：累计折旧</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+
+<h3>模板 4：支付水电费</h3>
+<div class="entry">
+  <div class="head">支付车间水电费（办公室同理，换成管理费用）</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：制造费用</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：银行存款</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+
+<h2>四、制造费用分配：把"共同的"分到"各自的"</h2>
+<p>"制造费用"是个"中转站"：车间共同的费用先堆在这里，月底再按一定标准（比如生产工时、工资）分摊给各个产品。</p>
+
+<div class="box key">
+  <div class="eq">分配率 = 制造费用总额 ÷ 分配标准合计</div>
+  <div class="eq">某产品应分摊的制造费用 = 该产品的分配标准 × 分配率</div>
+  <p class="small">最常用的分配标准是<b>生产工时</b>（小时数）。题目给你谁的工时多，谁就分得多。</p>
+</div>
+
+<h3>例题 2（分配制造费用）</h3>
+<div class="box example">
+  <p><b>业务：</b>本月"制造费用"共 <b>10,000 元</b>。A 产品耗用生产工时 <b>600 小时</b>，B 产品 <b>400 小时</b>。按生产工时分配。</p>
+  <p><b>第 1 步 · 算分配率。</b></p>
+  <div class="eq">分配率 = 10,000 ÷ (600 + 400) = 10,000 ÷ 1,000 = 10（元/小时）</div>
+  <p><b>第 2 步 · 分给各产品。</b></p>
+  <ul>
+    <li>A 产品：600 × 10 = <b>6,000 元</b>；</li>
+    <li>B 产品：400 × 10 = <b>4,000 元</b>。</li>
+  </ul>
+  <p><b>第 3 步 · 写分录。</b>把制造费用转进生产成本：</p>
+  <div class="entry">
+    <div class="head">分配结转制造费用</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：生产成本—A 产品</td><td class="debit">6,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　生产成本—B 产品</td><td class="debit">4,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：制造费用</td><td class="dash">—</td><td class="credit">10,000</td></tr>
+    </table>
+  </div>
+  <p class="small">分完之后，"制造费用"账户就空了（借方发生额 = 贷方转出额），这是对的。</p>
+</div>
+
+<h2>五、完工入库</h2>
+<p>产品做完了，从"在生产的东西"变成"可以卖的东西"：生产成本 → 库存商品。</p>
+<div class="entry">
+  <div class="head">产品完工验收入库</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：库存商品</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：生产成本</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+
+<h3>例题 3（完整算一遍）</h3>
+<div class="box example">
+  <p><b>业务：</b>某产品本月发生：直接材料 20,000 元，直接人工 8,000 元，分摊的制造费用 2,000 元。本月全部完工入库。</p>
+  <p><b>第 1 步 · 算总成本。</b></p>
+  <div class="eq">总成本 = 20,000 + 8,000 + 2,000 = 30,000</div>
+  <p><b>第 2 步 · 写分录。</b></p>
+  <div class="entry">
+    <div class="head">完工入库</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：库存商品</td><td class="debit">30,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：生产成本</td><td class="dash">—</td><td class="credit">30,000</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="box warn">
+  <h4>这一讲最容易错的四处</h4>
+  <ul>
+    <li><b>把办公室的费用记成制造费用。</b>看地点：车间才是制造费用。</li>
+    <li><b>忘了"计提"和"发放"是两笔。</b>计提用"应付职工薪酬"，发放才动银行存款。</li>
+    <li><b>折旧贷方写"固定资产"。</b>错的！贷方是"<b>累计折旧</b>"。</li>
+    <li><b>分配制造费用时只分给一个产品。</b>题目给了几个产品，就要按标准分给几个。</li>
+  </ul>
+</div>
+
+<h2>六、练习（6 题）</h2>
+<ol class="practice">
+  <li>生产车间领用原材料 25,000 元（用于产品生产）。</li>
+  <li>计提本月工资：生产工人 18,000 元，车间管理人员 3,000 元，行政人员 5,000 元。</li>
+  <li>计提车间设备折旧 4,000 元。</li>
+  <li>用银行存款支付办公室水电费 1,200 元。</li>
+  <li>本月制造费用共 8,000 元，A、B 产品工时分别为 300 小时和 500 小时，按工时分配并写分录。</li>
+  <li>本月完工产品成本共 60,000 元，验收入库。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：生产成本</td><td class="debit">25,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：原材料</td><td class="dash">—</td><td class="credit">25,000</td></tr>
+</table></div>
+
+<p><b>第 2 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：生产成本</td><td class="debit">18,000</td><td class="dash">—</td></tr>
+  <tr><td class="acct">　　制造费用</td><td class="debit">3,000</td><td class="dash">—</td></tr>
+  <tr><td class="acct">　　管理费用</td><td class="debit">5,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：应付职工薪酬</td><td class="dash">—</td><td class="credit">26,000</td></tr>
+</table></div>
+
+<p><b>第 3 题：</b>车间设备折旧 → 制造费用；贷方是累计折旧。</p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：制造费用</td><td class="debit">4,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：累计折旧</td><td class="dash">—</td><td class="credit">4,000</td></tr>
+</table></div>
+
+<p><b>第 4 题：</b>办公室 → 管理费用。</p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：管理费用</td><td class="debit">1,200</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：银行存款</td><td class="dash">—</td><td class="credit">1,200</td></tr>
+</table></div>
+
+<p><b>第 5 题：</b>分配率 = 8,000 ÷ (300 + 500) = 10 元/小时。<br>
+A 产品：300 × 10 = 3,000；B 产品：500 × 10 = 5,000。</p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：生产成本—A 产品</td><td class="debit">3,000</td><td class="dash">—</td></tr>
+  <tr><td class="acct">　　生产成本—B 产品</td><td class="debit">5,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：制造费用</td><td class="dash">—</td><td class="credit">8,000</td></tr>
+</table></div>
+
+<p><b>第 6 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：库存商品</td><td class="debit">60,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：生产成本</td><td class="dash">—</td><td class="credit">60,000</td></tr>
+</table></div>
+</details>
+
+<h2>七、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>直接花在产品的进"生产成本"，车间共同的进"制造费用"，办公室的进"管理费用"；月末把制造费用按工时（或其他标准）分进生产成本；产品做完再转入库存商品。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson2.html">← 上一讲：筹资与采购</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <a href="lesson4.html">下一讲：销售与收款 →</a>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

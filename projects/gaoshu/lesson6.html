@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 6 讲 · 洛必达法则</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson5.html">← 上一讲：隐函数</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 6 讲 · 洛必达法则</h1>
+<p class="muted">这一讲是一个"作弊按钮"：遇到 0/0 和 ∞/∞ 的极限，上下分别求导，答案就出来了。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>学会洛必达法则；知道它什么时候能用、什么时候千万不能用；会处理 1<sup>∞</sup> 这种怪形状。</div>
+</div>
+
+<h2>一、先回顾：极限里最烦的形状</h2>
+<p>第 1 讲我们说过，代入后会出现几种情况。最烦的是这两类：</p>
+<div class="eq"><span class="frac"><span class="top">0</span><span class="bot">0</span></span> &nbsp;&nbsp;&nbsp;&nbsp; <span class="frac"><span class="top">∞</span><span class="bot">∞</span></span></div>
+<p>以前我们靠"分解因式"或"等价无穷小"来破。但有些式子又丑又不好分解，比如：</p>
+<div class="eq"><span class="mu">lim</span><sub>x→0</sub> <span class="frac"><span class="top">e<sup>x</sup> − 1 − x</span><span class="bot">x²</span></span></div>
+<p>代入是 0/0，但上面既不能分解，也不像能直接替换。这时候就用洛必达。</p>
+
+<h2>二、法则内容：一句话</h2>
+<div class="box key">
+  <p><b>如果是 0/0 或 ∞/∞，那么：</b></p>
+  <div class="eq"><span class="mu">lim</span> <span class="frac"><span class="top">f(x)</span><span class="bot">g(x)</span></span> = <span class="mu">lim</span> <span class="frac"><span class="top">f′(x)</span><span class="bot">g′(x)</span></span></div>
+  <p><b>也就是：分子、分母各自求导，再算这个新的极限。</b></p>
+</div>
+
+<div class="box warn">
+  <p><b>千万记住：是"上下分别求导"，不是"用除法的求导公式"！</b>不要把整个分式当成一个函数去套商法则。洛必达只是把分子求导、分母求导，然后重新做除法。<b>这是最常见的错误。</b></p>
+</div>
+
+<h2>三、操作四步</h2>
+<div class="template">
+  <div class="step"><div class="n">1</div><div class="what"><b>先代入，确认是 0/0 或 ∞/∞</b><span>不是这两种形状，洛必达<b>不能用</b>。</span></div></div>
+  <div class="step"><div class="n">2</div><div class="what"><b>分子求导，分母求导</b><span>分别求，别用商法则。</span></div></div>
+  <div class="step"><div class="n">3</div><div class="what"><b>把新分式再代入</b><span>能算出来就结束。</span></div></div>
+  <div class="step"><div class="n">4</div><div class="what"><b>如果还是 0/0，就再来一次</b><span>可以反复用，但要每次都确认形状。</span></div></div>
+</div>
+
+<h2>四、例题，一步一步来</h2>
+
+<h3>例题 1（最简单的一个）</h3>
+<p>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(e<sup>x</sup> − 1)/x</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 代入确认形状。</b>x = 0 时，上面 <span class="m">e⁰ − 1 = 1 − 1 = 0</span>，下面 0。是 <b>0/0</b>，可以用。</p>
+  <p><b>第 2 步 · 上下分别求导。</b></p>
+  <ul>
+    <li>分子 <span class="m">(e<sup>x</sup> − 1)′ = e<sup>x</sup></span>（常数的导数是 0）；</li>
+    <li>分母 <span class="m">(x)′ = 1</span>。</li>
+  </ul>
+  <p><b>第 3 步 · 新的分式，再代入。</b></p>
+  <div class="eq"><span class="mu">lim</span><sub>x→0</sub> <span class="frac"><span class="top">e<sup>x</sup></span><span class="bot">1</span></span> = e⁰ = 1</div>
+  <p><b>答案：</b>1。</p>
+  <p class="small">这个结果和等价无穷小表里的 <span class="m">e<sup>x</sup> − 1 ~ x</span> 完全一致。两条路都对，洛必达更省脑子。</p>
+</div>
+
+<h3>例题 2（用两次）</h3>
+<p>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(e<sup>x</sup> − 1 − x)/x²</span>。</p>
+<div class="box example">
+  <p><b>第 1 次。</b>代入：上面 <span class="m">1 − 1 − 0 = 0</span>，下面 0。是 0/0。</p>
+  <p>上下分别求导：上面 <span class="m">e<sup>x</sup> − 1</span>，下面 <span class="m">2x</span>。得到</p>
+  <div class="eq"><span class="mu">lim</span><sub>x→0</sub> <span class="frac"><span class="top">e<sup>x</sup> − 1</span><span class="bot">2x</span></span></div>
+  <p><b>再代一次。</b>上面 <span class="m">1 − 1 = 0</span>，下面 0。还是 0/0，<b>再洛必达一次</b>。</p>
+  <p>求导：上面 <span class="m">e<sup>x</sup></span>，下面 <span class="m">2</span>。</p>
+  <div class="eq"><span class="mu">lim</span><sub>x→0</sub> <span class="frac"><span class="top">e<sup>x</sup></span><span class="bot">2</span></span> = <span class="frac"><span class="top">1</span><span class="bot">2</span></span></div>
+  <p><b>答案：</b><span class="m">1/2</span>。</p>
+</div>
+
+<h3>例题 3（∞/∞）</h3>
+<p>求 <span class="mu">lim</span><sub>x→+∞</sub> <span class="m">(ln x)/x</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 确认形状。</b>x→+∞ 时，上面 ln x→+∞，下面 x→+∞，是 <b>∞/∞</b>，可以用。</p>
+  <p><b>第 2 步 · 上下分别求导。</b></p>
+  <ul>
+    <li>上面 <span class="m">(ln x)′ = 1/x</span>；</li>
+    <li>下面 <span class="m">(x)′ = 1</span>。</li>
+  </ul>
+  <p><b>第 3 步 · 新分式。</b></p>
+  <div class="eq"><span class="mu">lim</span><sub>x→+∞</sub> <span class="frac"><span class="top">1/x</span><span class="bot">1</span></span> = <span class="mu">lim</span><sub>x→+∞</sub> <span class="frac"><span class="top">1</span><span class="bot">x</span></span> = 0</div>
+  <p><b>答案：</b>0。</p>
+  <p class="small">直觉：x 增长得比 ln x 快得多，所以上面的"慢家伙"除以"快家伙"就趋近 0。</p>
+</div>
+
+<h3>例题 4（三角函数，用两次）</h3>
+<p>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(1 − cos x)/x²</span>。</p>
+<div class="box example">
+  <p><b>第 1 次。</b>代入 0/0。求导：上面 <span class="m">(1 − cos x)′ = sin x</span>，下面 <span class="m">2x</span>。</p>
+  <div class="eq"><span class="mu">lim</span><sub>x→0</sub> <span class="frac"><span class="top">sin x</span><span class="bot">2x</span></span></div>
+  <p><b>再代。</b>还是 0/0。<b>再洛必达。</b>上面 <span class="m">(sin x)′ = cos x</span>，下面 2。</p>
+  <div class="eq"><span class="mu">lim</span><sub>x→0</sub> <span class="frac"><span class="top">cos x</span><span class="bot">2</span></span> = <span class="frac"><span class="top">1</span><span class="bot">2</span></span></div>
+  <p><b>答案：</b><span class="m">1/2</span>。和第 2 讲的等价替换结果一致。</p>
+</div>
+
+<h2>五、什么时候不能用（这一节比公式还重要）</h2>
+<div class="box warn">
+  <ul>
+    <li><b>不是 0/0 或 ∞/∞，就不能用。</b>比如 <span class="m">lim (x + 1)/x</span> 当 x→1，代入是 2/1 = 2，直接就是 2，别去求导。</li>
+    <li><b>不能把"求导"和"求极限"搞反。</b>洛必达处理的是"极限里的 0/0"，不是"先求导再求极限"。</li>
+    <li><b>求导完之后如果极限不存在，不能反过来说原极限不存在。</b>这条考试很少考，知道就好。</li>
+  </ul>
+</div>
+
+<h3>例题 5（正确的打开方式：先化简化）</h3>
+<p>求 <span class="mu">lim</span><sub>x→1</sub> <span class="m">(x² − 1)/(x − 1)</span>。</p>
+<div class="box example">
+  <p><b>做法一 · 洛必达。</b>代入 0/0。上面求导 <span class="m">2x</span>，下面求导 1。得 <span class="m">2 × 1 = 2</span>。</p>
+  <p><b>做法二 · 分解因式。</b>（第 1 讲的方法）<span class="m">x² − 1 = (x+1)(x−1)</span>，约掉得 <span class="m">x + 1</span>，代 1 得 2。</p>
+  <p><b>都对。</b>但要养成习惯：<b>先看能不能约分/替换，能的话更快更稳</b>；实在不行再洛必达。</p>
+</div>
+
+<h2>六、怪形状：1<sup>∞</sup> 怎么处理</h2>
+<p>有时候代入会得到 <span class="m">1<sup>∞</sup></span>，比如 <span class="m">(1 + 1/x)<sup>x</sup></span> 当 x→∞。这个不能直接洛必达，要用<b>取对数</b>的方法把它拉下来。</p>
+
+<div class="box key">
+  <h4>三步处理 1<sup>∞</sup></h4>
+  <div class="template">
+    <div class="step"><div class="n">1</div><div class="what"><b>设 y = 原式，两边取 ln</b><span>把指数"拉"到前面变成乘法。</span></div></div>
+    <div class="step"><div class="n">2</div><div class="what"><b>算 ln y 的极限</b><span>这时一般是 0/0 或者 ∞/∞，可以用洛必达。</span></div></div>
+    <div class="step"><div class="n">3</div><div class="what"><b>把结果放回 e 的指数上：原极限 = e<sup>(ln y 的极限)</sup></b><span>因为 y = e<sup>ln y</sup>。</span></div></div>
+  </div>
+</div>
+
+<h3>例题 6</h3>
+<p>求 <span class="mu">lim</span><sub>x→+∞</sub> <span class="m">(1 + 1/x)<sup>x</sup></span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 设 y = (1 + 1/x)<sup>x</sup>，取 ln。</b></p>
+  <div class="eq"><span class="m">ln y = x·ln(1 + 1/x)</span></div>
+  <p><b>第 2 步 · 求 ln y 的极限。</b>把它写成分式好洛必达：</p>
+  <div class="eq"><span class="m">ln y = <span class="frac"><span class="top">ln(1 + 1/x)</span><span class="bot">1/x</span></span></span></div>
+  <p>x→+∞ 时，上面 ln 1 = 0，下面 1/x → 0，是 0/0。上下求导：</p>
+  <ul>
+    <li>上面：<span class="m">1/(1 + 1/x) × (−1/x²)</span> <span class="small">（链式法则，内层 1 + 1/x 的导数是 −1/x²）</span></li>
+    <li>下面：<span class="m">(1/x)′ = −1/x²</span></li>
+  </ul>
+  <p>相除，两个 <span class="m">−1/x²</span> 约掉：</p>
+  <div class="eq"><span class="frac"><span class="top">1/(1 + 1/x)</span><span class="bot">1</span></span> → <span class="frac"><span class="top">1</span><span class="bot">1 + 0</span></span> = 1</div>
+  <p>所以 <span class="m">ln y → 1</span>。</p>
+  <p><b>第 3 步 · 放回去。</b></p>
+  <div class="eq"><span class="m">y → e¹ = e</span></div>
+  <p><b>答案：</b><span class="m">e</span>。这就是第 1 讲里那个标准结果——现在你能自己推出来了。</p>
+</div>
+
+<h2>七、练习（5 题）</h2>
+<ol class="practice">
+  <li>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(e<sup>x</sup> − 1)/x</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(e<sup>2x</sup> − 1)/x</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">sin x/x³</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→+∞</sub> <span class="m">(ln x)/x²</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(x − sin x)/x³</span>。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>0/0。上下求导：<span class="m">e<sup>x</sup>/1 → e⁰ = 1</span>。<b>答案：1。</b></p>
+
+<p><b>第 2 题：</b>0/0。上面求导 <span class="m">2e<sup>2x</sup></span>，下面 1，得 <span class="m">2e⁰ = 2</span>。<b>答案：2。</b><br>
+<span class="small">也可以用等价替换：<span class="m">e<sup>2x</sup> − 1 ~ 2x</span>，得 2。</span></p>
+
+<p><b>第 3 题：</b>代入是 0/0。第一次求导：<span class="m">cos x/(3x²)</span>，代 0 得 1/0，<b>不是 0/0 了</b>。<br>
+这里要小心：分母趋于 0，分子趋于 1，结果是无穷大，<b>极限不存在</b>。写答案时写"不存在"（或 ∞）。<b>答案：不存在（趋于 ∞）。</b></p>
+
+<p><b>第 4 题：</b>∞/∞。上下求导：<span class="m">(1/x)/(2x) = 1/(2x²) → 0</span>。<b>答案：0。</b></p>
+
+<p><b>第 5 题：</b>0/0，用三次。<br>
+① 求导：<span class="m">(1 − cos x)/(3x²)</span>，仍 0/0；<br>
+② 再求导：<span class="m">sin x/(6x)</span>，仍 0/0；<br>
+③ 再求导：<span class="m">cos x/6 → 1/6</span>。<br>
+<b>答案：1/6。</b></p>
+</details>
+
+<h2>八、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>洛必达：确认是 0/0 或 ∞/∞ → 分子分母各自求导 → 再算 → 还不行就再来一次。遇到 1<sup>∞</sup> 先取 ln，算完再放回 e 的指数上。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson5.html">← 上一讲：隐函数</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：单调性与极值</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

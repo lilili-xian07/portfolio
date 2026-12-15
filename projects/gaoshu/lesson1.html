@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 1 讲 · 极限入门（保命四招）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson0.html">← 上一讲：函数</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 1 讲 · 极限入门</h1>
+<p class="muted">这一讲只有一个目的：让你会算最简单的极限。先会算，道理我们边算边说。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>认识 <span class="mu">lim</span> 这个符号；学会用"四招"处理 0/0 型和 ∞/∞ 型的极限；背下两个常用结果。</div>
+</div>
+
+<h2>一、极限就是"越来越靠近"</h2>
+<p>你已经见过一次了：第 0 讲里 <span class="m">y = 1/x</span>，x 越来越大时，1/x 越来越靠近 0。</p>
+<p>我们把这个意思写成数学符号：</p>
+<div class="eq"><span class="mu">lim</span><sub>x→+∞</sub> <span class="frac"><span class="top">1</span><span class="bot">x</span></span> = 0</div>
+<p>从上往下读：<b>当 x 趋向正无穷时，1/x 的极限等于 0。</b></p>
+<ul>
+  <li><span class="mu">lim</span> 是 limit（极限）的缩写，你就当它读"极限"；</li>
+  <li><span class="mu">x→+∞</span> 写在 lim 的右下角，意思是"x 越来越大，趋向正无穷"；</li>
+  <li>等号右边的 0，就是"它最后靠向哪个数"。</li>
+</ul>
+
+<div class="box tip">
+  <h4>三个必须知道的小符号</h4>
+  <table>
+    <tr><th class="l">写法</th><th class="l">怎么读</th><th class="l">意思</th></tr>
+    <tr><td class="l"><span class="mu">x→a</span></td><td class="l">x 趋向 a</td><td class="l">x 从两边慢慢靠近 a（但可以不到 a）</td></tr>
+    <tr><td class="l"><span class="mu">x→a⁺</span></td><td class="l">x 趋向 a 正</td><td class="l">从<b>右边</b>靠近 a，也就是比 a 大一点点</td></tr>
+    <tr><td class="l"><span class="mu">x→+∞</span></td><td class="l">x 趋向正无穷</td><td class="l">x 越来越大，没有上限</td></tr>
+  </table>
+</div>
+
+<div class="box warn">
+  <p><b>最容易误会的一点：</b>极限说的是"<b>靠近</b>"，不是"<b>到达</b>"。x 永远不等于 a，也可以求极限。这就是为什么有的式子在 a 点没有意义（比如分母为 0），但它照样有极限——我们关心的是"靠近的时候会怎样"。</p>
+</div>
+
+<h2>二、第一招：能直接代入就代入</h2>
+<p>先给你一条底气：<b>大部分极限，第一反应就是把数代进去。</b>只要代进去不出现"分母为 0"或"根号里负数"这种毛病，代出来的结果就是答案。</p>
+
+<div class="box key">
+  <h4>代入之后可能遇到的四种结果</h4>
+  <table>
+    <tr><th class="l">代出来是什么</th><th class="l">怎么办</th></tr>
+    <tr><td class="l">一个普通的数，比如 7</td><td class="l">恭喜，<b>答案就是它</b>，结束</td></tr>
+    <tr><td class="l"><span class="m">0/0</span>（"零比零"）</td><td class="l">不能直接算，<b>要变形</b>，用第二、三、四招</td></tr>
+    <tr><td class="l"><span class="m">非零数/0</span>，比如 3/0</td><td class="l">极限不存在（结果是无穷大）</td></tr>
+    <tr><td class="l"><span class="m">∞/∞</span></td><td class="l">用第四招</td></tr>
+  </table>
+</div>
+
+<h3>例题 1（直接代）</h3>
+<p>求 <span class="mu">lim</span><sub>x→2</sub> <span class="m">(3x² + 1)</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 直接代 x = 2。</b></p>
+  <div class="eq">3 × 2² + 1 = 3 × 4 + 1 = 13</div>
+  <p><b>第 2 步 · 检查有没有毛病。</b>多项式，没有分母、没有根号，代出来的 13 就是答案。</p>
+  <p><b>答案：</b>13。</p>
+</div>
+
+<h3>例题 2（代入得到 0/0，怎么办？）</h3>
+<p>求 <span class="mu">lim</span><sub>x→3</sub> <span class="m">(x² − 9)/(x − 3)</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 先代 x = 3 看看。</b>上面 <span class="m">3² − 9 = 0</span>，下面 <span class="m">3 − 3 = 0</span>。得到 0/0。</p>
+  <p><b>第 2 步 · 别慌，这说明"上下都含有 x − 3 这个因子"，只是约掉了就能算。</b>把上面因式分解（平方差公式 <span class="m">a² − b² = (a+b)(a−b)</span>）：</p>
+  <div class="eq"><span class="m">x² − 9 = (x + 3)(x − 3)</span></div>
+  <p><b>第 3 步 · 约掉公因子。</b></p>
+  <div class="eq"><span class="frac"><span class="top">(x + 3)(x − 3)</span><span class="bot">x − 3</span></span> = x + 3 &nbsp;&nbsp;<span class="small muted">（因为 x→3 时 x ≠ 3，可以放心约）</span></div>
+  <p><b>第 4 步 · 现在再代。</b></p>
+  <div class="eq"><span class="mu">lim</span><sub>x→3</sub> (x + 3) = 3 + 3 = 6</div>
+  <p><b>答案：</b>6。</p>
+</div>
+
+<div class="box key">
+  <p><b>这条路要记牢：</b>先代 → 得 0/0 → 说明上下有公因子 → 约掉 → 再代。<b>绝大多数 0/0 的题，都是这个套路。</b></p>
+</div>
+
+<h2>三、第二招：因式分解，约掉公因子</h2>
+<p>上一题已经用过了。这一招专门对付"0/0 且分子分母都是多项式"的题。你要会的分解只有三种：</p>
+
+<table>
+  <tr><th class="l">公式</th><th class="l">例子</th></tr>
+  <tr><td class="l">提公因式 <span class="m">ax + ay = a(x + y)</span></td><td class="l"><span class="m">x² − x = x(x − 1)</span></td></tr>
+  <tr><td class="l">平方差 <span class="m">a² − b² = (a + b)(a − b)</span></td><td class="l"><span class="m">x² − 4 = (x + 2)(x − 2)</span></td></tr>
+  <tr><td class="l">十字相乘 <span class="m">x² + (p+q)x + pq = (x+p)(x+q)</span></td><td class="l"><span class="m">x² + 5x + 6 = (x + 2)(x + 3)</span></td></tr>
+</table>
+
+<h3>例题 3</h3>
+<p>求 <span class="mu">lim</span><sub>x→1</sub> <span class="m">(x² − 1)/(x − 1)</span>。</p>
+<div class="box example">
+  <p><b>代 x = 1：</b>上 <span class="m">1 − 1 = 0</span>，下 <span class="m">1 − 1 = 0</span>，是 0/0。</p>
+  <p><b>分解：</b><span class="m">x² − 1 = (x + 1)(x − 1)</span>。</p>
+  <p><b>约掉：</b></p>
+  <div class="eq"><span class="frac"><span class="top">(x + 1)(x − 1)</span><span class="bot">x − 1</span></span> = x + 1</div>
+  <p><b>再代：</b><span class="m">1 + 1 = 2</span>。<b>答案：</b>2。</p>
+</div>
+
+<h3>例题 4（十字相乘）</h3>
+<p>求 <span class="mu">lim</span><sub>x→2</sub> <span class="m">(x² − 5x + 6)/(x − 2)</span>。</p>
+<div class="box example">
+  <p><b>代 x = 2：</b><span class="m">4 − 10 + 6 = 0</span>，下面 0。是 0/0。</p>
+  <p><b>分解上面。</b>要找两个数，乘积是 6，和是 −5。试一下：−2 和 −3。乘积 6 ✓，和 −5 ✓。</p>
+  <div class="eq"><span class="m">x² − 5x + 6 = (x − 2)(x − 3)</span></div>
+  <p><b>约掉 (x − 2)，再代：</b></p>
+  <div class="eq"><span class="mu">lim</span><sub>x→2</sub> (x − 3) = 2 − 3 = −1</div>
+  <p><b>答案：</b>−1。</p>
+</div>
+
+<h2>四、第三招：根号不好办，就"有理化"</h2>
+<p>如果 0/0 的题里带根号，分解往往不好做，这时用"<b>有理化</b>"——分子分母同乘一个"共轭"的式子，把根号变没。</p>
+
+<div class="box key">
+  <p><b>共轭就是"中间符号反一下"：</b></p>
+  <div class="eq"><span class="m">(√a − √b)</span> 的共轭是 <span class="m">(√a + √b)</span></div>
+  <p>乘一下会用到平方差：</p>
+  <div class="eq"><span class="m">(√a − √b)(√a + √b) = a − b</span></div>
+  <p>你看，根号没了，变成普通的数。</p>
+</div>
+
+<h3>例题 5</h3>
+<p>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(√(x + 1) − 1)/x</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 代 x = 0。</b>上面 <span class="m">√1 − 1 = 0</span>，下面 0。是 0/0。</p>
+  <p><b>第 2 步 · 分子有根号，分子分母同乘分子的共轭</b> <span class="m">(√(x+1) + 1)</span>：</p>
+  <div class="eq"><span class="frac"><span class="top">(√(x+1) − 1)(√(x+1) + 1)</span><span class="bot">x(√(x+1) + 1)</span></span></div>
+  <p><b>第 3 步 · 上面用平方差化简。</b>这里 <span class="m">a = √(x+1)</span>，<span class="m">b = 1</span>，所以上面变成 <span class="m">(x + 1) − 1 = x</span>：</p>
+  <div class="eq"><span class="frac"><span class="top">x</span><span class="bot">x(√(x+1) + 1)</span></span> = <span class="frac"><span class="top">1</span><span class="bot">√(x+1) + 1</span></span></div>
+  <p><b>第 4 步 · 再代 x = 0。</b></p>
+  <div class="eq"><span class="frac"><span class="top">1</span><span class="bot">√1 + 1</span></span> = <span class="frac"><span class="top">1</span><span class="bot">2</span></span></div>
+  <p><b>答案：</b><span class="m">1/2</span>。</p>
+</div>
+
+<h2>五、第四招：x 趋向无穷，就看"谁最大"</h2>
+<p>当 x 越来越大，多项式里<b>次数最高的那一项说了算</b>，其他的都可以忽略。比如 <span class="m">x² + 100x</span>，x 大到一万时，x² 是一亿，100x 才一百万，差 100 倍。</p>
+
+<div class="box key">
+  <h4>无穷比无穷的窍门：分子分母同时除以"最高的次数"</h4>
+  <p>做完之后，含 x 的项都趋于 0，只剩下常数。</p>
+</div>
+
+<h3>例题 6</h3>
+<p>求 <span class="mu">lim</span><sub>x→+∞</sub> <span class="m">(3x² + 2x + 1)/(x² − 5)</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 看最高次数。</b>上面最高是 <span class="m">x²</span>，下面最高也是 <span class="m">x²</span>。</p>
+  <p><b>第 2 步 · 分子分母同除以 x²。</b></p>
+  <div class="eq"><span class="frac"><span class="top">3 + <span class="frac"><span class="top">2</span><span class="bot">x</span></span> + <span class="frac"><span class="top">1</span><span class="bot">x²</span></span></span><span class="bot">1 − <span class="frac"><span class="top">5</span><span class="bot">x²</span></span></span></span></div>
+  <p><b>第 3 步 · x→∞ 时，1/x 和 1/x² 都趋于 0。</b>代进去：</p>
+  <div class="eq"><span class="frac"><span class="top">3 + 0 + 0</span><span class="bot">1 − 0</span></span> = 3</div>
+  <p><b>答案：</b>3。</p>
+  <p class="small">直观理解：x 特别大时，3x² 是老大，x² 也是老大，老大比老大，系数比一下就是 3/1。</p>
+</div>
+
+<div class="box tip">
+  <h4>一眼看出答案的规律（会用就行）</h4>
+  <table>
+    <tr><th class="l">分子的最高次数 vs 分母的最高次数</th><th class="l">极限结果</th></tr>
+    <tr><td class="l">分子高</td><td class="l">无穷大（不存在）</td></tr>
+    <tr><td class="l">一样高</td><td class="l">最高次项<b>系数之比</b></td></tr>
+    <tr><td class="l">分母高</td><td class="l">0</td></tr>
+  </table>
+</div>
+
+<h2>六、第五招：两个"标准结果"，建议背下来</h2>
+<p>有两个极限，考试特别爱考，而且没法靠代入算出来。它们的结果是固定的，记住直接用。</p>
+
+<div class="box key">
+  <div class="eq"><span class="mu">lim</span><sub>x→0</sub> <span class="frac"><span class="top">sin x</span><span class="bot">x</span></span> = 1</div>
+  <div class="eq"><span class="mu">lim</span><sub>x→0</sub> (1 + x)<sup>1/x</sup> = e</div>
+  <p class="small">第二个也可以写成 <span class="m">lim<sub>x→∞</sub> (1 + 1/x)<sup>x</sup> = e</span>，是同一个东西。<span class="m">e</span> 是一个常数，约等于 2.718，你就当它是一个固定的数（和 π 一样是个数），不用算出具体值。</p>
+</div>
+
+<h3>例题 7（用第一个结果）</h3>
+<p>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">sin(3x)/x</span>。</p>
+<div class="box example">
+  <p><b>想法：</b>要凑成 <span class="m">sin(□)/□</span> 的形式，而且 □ 要一样。</p>
+  <p><b>第 1 步 · 把分母也变成 3x。</b>分子有 3x，分母只有 x，那就分子分母同乘 3：</p>
+  <div class="eq"><span class="frac"><span class="top">sin 3x</span><span class="bot">x</span></span> = 3 · <span class="frac"><span class="top">sin 3x</span><span class="bot">3x</span></span></div>
+  <p><b>第 2 步 · 令 □ = 3x。</b>当 x→0 时，3x→0，所以 <span class="m">sin(3x)/(3x) → 1</span>。</p>
+  <p><b>第 3 步 · 结果：</b><span class="m">3 × 1 = 3</span>。<b>答案：</b>3。</p>
+</div>
+
+<div class="box warn">
+  <p><b>提醒：</b>这说明 <span class="m">sin(3x)/x</span> 不能写成"sin 3x 约掉 x"——<b>sin 不是乘法，不能约！</b>只能靠乘一个 3 去凑形状。这是新手最容易翻车的地方。</p>
+</div>
+
+<h2>七、练习（5 题，约 15 分钟）</h2>
+<p>每题先写"代进去是什么"，再决定用哪一招。写不出就写出第一步。</p>
+
+<ol class="practice">
+  <li>求 <span class="mu">lim</span><sub>x→1</sub> <span class="m">(2x² + 3x − 1)</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→2</sub> <span class="m">(x² − 4)/(x − 2)</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→+∞</sub> <span class="m">(2x + 1)/(x + 3)</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(√(x + 4) − 2)/x</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">sin(2x)/x</span>。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>多项式，直接代 x = 1：<span class="m">2 + 3 − 1 = 4</span>。<b>答案：4。</b></p>
+
+<p><b>第 2 题：</b>代 x = 2 得 <span class="m">(4 − 4)/(2 − 2) = 0/0</span>，用第二招。<br>
+平方差：<span class="m">x² − 4 = (x + 2)(x − 2)</span>，约掉 <span class="m">(x − 2)</span> 得 <span class="m">x + 2</span>。<br>
+再代 x = 2：<span class="m">2 + 2 = 4</span>。<b>答案：4。</b></p>
+
+<p><b>第 3 题：</b>x→∞，用第四招。上下最高都是 x，同除以 x：<br>
+<span class="m">(2 + 1/x)/(1 + 3/x) → (2 + 0)/(1 + 0) = 2</span>。<b>答案：2。</b><br>
+<span class="small">也可以直接用"一样高，系数之比"：2/1 = 2。</span></p>
+
+<p><b>第 4 题：</b>代 x = 0 得 <span class="m">(√4 − 2)/0 = 0/0</span>，用第三招，乘共轭 <span class="m">(√(x+4) + 2)</span>：<br>
+上面变成 <span class="m">(x + 4) − 4 = x</span>，式子变成</p>
+<div class="eq"><span class="frac"><span class="top">x</span><span class="bot">x(√(x+4) + 2)</span></span> = <span class="frac"><span class="top">1</span><span class="bot">√(x+4) + 2</span></span></div>
+<p>再代 x = 0：<span class="m">1/(2 + 2) = 1/4</span>。<b>答案：1/4。</b></p>
+
+<p><b>第 5 题：</b>凑形状。分子 sin 2x，分母 x，同乘 2：<br>
+<span class="m">sin(2x)/x = 2 · sin(2x)/(2x)</span>，而 <span class="m">sin(2x)/(2x) → 1</span>，所以结果是 <span class="m">2 × 1 = 2</span>。<b>答案：2。</b></p>
+</details>
+
+<h2>八、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>求极限：先代；代出 0/0 就"约公因子"或者"乘共轭"；x 趋于无穷就"除以最高次"；<span class="mu">sin x/x → 1</span>、<span class="mu">(1+x)<sup>1/x</sup> → e</span> 这两个背下来。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson0.html">← 上一讲：函数</a> &nbsp;|&nbsp; <a href="index.html">总目录</a>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

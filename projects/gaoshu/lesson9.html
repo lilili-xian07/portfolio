@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 9 讲 · 不定积分</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson8.html">← 上一讲：凹凸渐近线</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 9 讲 · 不定积分</h1>
+<p class="muted">导数是"往前推"，积分是"往回找"。这一讲先学会"找原函数"。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>知道积分是求导的逆运算；背下基本积分表；会用"凑微分"和"分部积分"两种方法。</div>
+</div>
+
+<h2>一、积分是"倒着求导"</h2>
+<p>你已经在做这样的题了：<b>已知 <span class="m">f(x) = x²</span>，求导得 <span class="m">2x</span>。</b></p>
+<p>积分就是把这个问题反过来问：<b>什么东西求导之后等于 <span class="m">2x</span>？</b>答案是 <span class="m">x²</span>。这就是"原函数"。</p>
+
+<div class="box key">
+  <p>记作：</p>
+  <div class="eq">∫ 2x dx = x² + C</div>
+  <p>读作"2x 对 x 的积分等于 x 平方加 C"。</p>
+  <ul>
+    <li>那个像拉长了的 S 的符号 <b>∫</b>，就是积分号；</li>
+    <li><b>dx</b> 表示"对 x 积分"（告诉你变量是谁）；</li>
+    <li><b>C</b> 是常数，叫<b>积分常数</b>。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <p><b>为什么一定有个 +C？</b>因为 <span class="m">x²</span>、<span class="m">x² + 1</span>、<span class="m">x² − 100</span> 求导之后<b>都是 <span class="m">2x</span></b>（常数的导数是 0）。所以"原函数"不止一个，差一个常数。写答案时<b>不写 +C 会扣分</b>，一定要写。</p>
+</div>
+
+<h2>二、基本积分表（和导数表对着背）</h2>
+<p>下面每一个，都是从第 3 讲的导数公式<b>反过来</b>得到的。你不需要重新记，只要"倒着想"就行。</p>
+
+<div class="box key">
+  <table>
+    <tr><th class="l">积分</th><th class="l">结果</th><th class="l">怎么倒着想</th></tr>
+    <tr><td class="l"><span class="m">∫ k dx</span></td><td class="l"><span class="m">kx + C</span></td><td class="l">kx 求导是 k</td></tr>
+    <tr><td class="l"><span class="m">∫ x dx</span></td><td class="l"><span class="m">x²/2 + C</span></td><td class="l">x²/2 求导是 x</td></tr>
+    <tr><td class="l"><span class="m">∫ x² dx</span></td><td class="l"><span class="m">x³/3 + C</span></td><td class="l">次数加 1，再除以新次数</td></tr>
+    <tr><td class="l"><span class="m">∫ xⁿ dx</span></td><td class="l"><span class="m">x<sup>n+1</sup>/(n+1) + C</span></td><td class="l">n ≠ −1 时通用</td></tr>
+    <tr><td class="l"><span class="m">∫ (1/x) dx</span></td><td class="l"><span class="m">ln|x| + C</span></td><td class="l"><b>唯一要单独记的</b>（因为上面公式 n=−1 不能用）</td></tr>
+    <tr><td class="l"><span class="m">∫ e<sup>x</sup> dx</span></td><td class="l"><span class="m">e<sup>x</sup> + C</span></td><td class="l">e<sup>x</sup> 求导还是 e<sup>x</sup></td></tr>
+    <tr><td class="l"><span class="m">∫ sin x dx</span></td><td class="l"><span class="m">−cos x + C</span></td><td class="l"><b>有负号</b>：−cos 求导是 sin</td></tr>
+    <tr><td class="l"><span class="m">∫ cos x dx</span></td><td class="l"><span class="m">sin x + C</span></td><td class="l">sin 求导是 cos</td></tr>
+  </table>
+  <p class="small">记忆诀窍：<b>积分是"次数加 1，除以新次数"；三角函数是"sin 积出来是 −cos，cos 积出来是 sin"。</b></p>
+</div>
+
+<div class="box warn">
+  <p><b>最容易搞混的两对：</b></p>
+  <ul>
+    <li><b>求导：</b>sin → cos；cos → −sin。<b>积分：</b>sin → −cos；cos → sin。方向反了，符号也跟着反！</li>
+    <li><span class="m">∫ (1/x) dx = ln|x| + C</span>，那个绝对值不能丢。</li>
+  </ul>
+</div>
+
+<h2>三、两条基本性质：能拆就拆</h2>
+<div class="box key">
+  <div class="eq">∫ [f(x) + g(x)] dx = ∫ f(x) dx + ∫ g(x) dx</div>
+  <div class="eq">∫ k·f(x) dx = k·∫ f(x) dx</div>
+  <p><b>大白话：</b>积分可以"一项一项分开积"；常数可以"提到积分号外面"。</p>
+</div>
+
+<h3>例题 1</h3>
+<p>求 <span class="m">∫ (x² + 3x − 1) dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 拆成三项。</b></p>
+  <div class="eq">∫ x² dx + 3∫ x dx − ∫ 1 dx</div>
+  <p><b>第 2 步 · 分别套表。</b></p>
+  <ul>
+    <li><span class="m">∫ x² dx = x³/3</span>；</li>
+    <li><span class="m">3∫ x dx = 3 · x²/2</span>；</li>
+    <li><span class="m">∫ 1 dx = x</span>。</li>
+  </ul>
+  <p><b>第 3 步 · 合起来，最后加 C。</b></p>
+  <div class="eq"><span class="m">= <span class="frac"><span class="top">x³</span><span class="bot">3</span></span> + <span class="frac"><span class="top">3x²</span><span class="bot">2</span></span> − x + C</span></div>
+</div>
+
+<h2>四、凑微分（换元法）：把不认识的变成认识的</h2>
+<p>有时候要积的式子不是表里的样子，但它"差一点点"。我们就补一下，把它变成表里的。</p>
+
+<div class="box key">
+  <h4>核心想法</h4>
+  <p>看到 <span class="m">∫ f(g(x))·g′(x) dx</span>，就把 <span class="m">g′(x) dx</span> 凑成 <span class="m">d(g(x))</span>，然后令 <span class="m">u = g(x)</span>，式子就变成 <span class="m">∫ f(u) du</span>。</p>
+  <p><b>大白话：</b>发现"里面有个东西的导数，正好就在旁边"，就把那个东西整体换成一个新字母。</p>
+</div>
+
+<h3>例题 2</h3>
+<p>求 <span class="m">∫ 2x·e<sup>x²</sup> dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 找"里面那个东西"。</b>指数里是 <span class="m">x²</span>。它的导数是 <span class="m">2x</span>——<b>正好在旁边！</b></p>
+  <p><b>第 2 步 · 换元。</b>令 <span class="m">u = x²</span>，则 <span class="m">du = 2x dx</span>。把 <span class="m">2x dx</span> 整个换成 <span class="m">du</span>：</p>
+  <div class="eq">∫ e<sup>u</sup> du</div>
+  <p><b>第 3 步 · 查表。</b><span class="m">∫ e<sup>u</sup> du = e<sup>u</sup> + C</span>。</p>
+  <p><b>第 4 步 · 换回来。</b></p>
+  <div class="eq"><span class="m">= e<sup>x²</sup> + C</span></div>
+</div>
+
+<h3>例题 3（线性换元，更常见）</h3>
+<p>求 <span class="m">∫ (2x + 1)⁵ dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 令 u = 2x + 1。</b>则 <span class="m">du = 2 dx</span>，也就是 <span class="m">dx = du/2</span>。</p>
+  <p><b>第 2 步 · 换掉。</b></p>
+  <div class="eq">∫ u⁵ · <span class="frac"><span class="top">du</span><span class="bot">2</span></span> = <span class="frac"><span class="top">1</span><span class="bot">2</span></span> ∫ u⁵ du</div>
+  <p><b>第 3 步 · 套表。</b><span class="m">∫ u⁵ du = u⁶/6</span>，所以：</p>
+  <div class="eq"><span class="m">= <span class="frac"><span class="top">1</span><span class="bot">2</span></span> · <span class="frac"><span class="top">u⁶</span><span class="bot">6</span></span> + C = <span class="frac"><span class="top">u⁶</span><span class="bot">12</span></span> + C</span></div>
+  <p><b>第 4 步 · 换回来。</b></p>
+  <div class="eq"><span class="m">= <span class="frac"><span class="top">(2x + 1)⁶</span><span class="bot">12</span></span> + C</span></div>
+  <p class="small">快速检验：把答案求导，<span class="m">6(2x+1)⁵·2/12 = (2x+1)⁵</span>，正好是原来的被积函数。对了。</p>
+</div>
+
+<h3>例题 4</h3>
+<p>求 <span class="m">∫ x·e<sup>x²</sup> dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 这次旁边只有 x，不是 2x。</b>没关系，先凑一个 2。</p>
+  <p>令 <span class="m">u = x²</span>，<span class="m">du = 2x dx</span>，所以 <span class="m">x dx = du/2</span>。</p>
+  <p><b>第 2 步 · 换掉。</b></p>
+  <div class="eq">∫ e<sup>u</sup> · <span class="frac"><span class="top">du</span><span class="bot">2</span></span> = <span class="frac"><span class="top">1</span><span class="bot">2</span></span> e<sup>u</sup> + C</div>
+  <p><b>第 3 步 · 换回来。</b></p>
+  <div class="eq"><span class="m">= <span class="frac"><span class="top">1</span><span class="bot">2</span></span> e<sup>x²</sup> + C</span></div>
+</div>
+
+<h3>例题 5（分母是 1 + 某东西）</h3>
+<p>求 <span class="m">∫ e<sup>x</sup>/(1 + e<sup>x</sup>) dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 看分母。</b>分母是 <span class="m">1 + e<sup>x</sup></span>，它的导数正好是 <span class="m">e<sup>x</sup></span>——<b>就在分子上！</b></p>
+  <p><b>第 2 步 · 令 u = 1 + e<sup>x</sup>，du = e<sup>x</sup> dx。</b></p>
+  <div class="eq">∫ <span class="frac"><span class="top">1</span><span class="bot">u</span></span> du</div>
+  <p><b>第 3 步 · 查表：</b><span class="m">∫ (1/u) du = ln|u| + C</span>。</p>
+  <p><b>第 4 步 · 换回来。</b></p>
+  <div class="eq"><span class="m">= ln|1 + e<sup>x</sup>| + C</span></div>
+  <p class="small">因为 <span class="m">1 + e<sup>x</sup> &gt; 0</span>，绝对值其实可以省，写成 <span class="m">ln(1 + e<sup>x</sup>) + C</span> 也行。</p>
+</div>
+
+<h2>五、分部积分：专治"两种东西乘在一起"</h2>
+<p>像 <span class="m">∫ x·e<sup>x</sup> dx</span> 这种，凑微分凑不出来。这时候用分部积分。</p>
+
+<div class="box key">
+  <div class="eq">∫ u dv = uv − ∫ v du</div>
+  <p><b>大白话：</b>把被积的式子拆成"u"和"dv"两部分，套这个公式，把难的积分化成容易的积分。</p>
+  <p><b>怎么选 u？</b>一个常用的口诀：<b>"反对幂指三"</b>——反三角、对数、幂函数、指数、三角，<b>排在前面的优先当 u</b>。</p>
+  <p class="small">实际上你只要记住：<b>对数、反三角当 u</b>（因为它们求导后变简单）；<b>指数、三角当 dv</b>（因为好积）。</p>
+</div>
+
+<h3>例题 6</h3>
+<p>求 <span class="m">∫ x·e<sup>x</sup> dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 选 u 和 dv。</b>这里有幂函数 x 和指数 e<sup>x</sup>。按"反对幂指三"，幂在指数前面，所以：</p>
+  <ul>
+    <li>令 <span class="m">u = x</span>；</li>
+    <li>剩下的 <span class="m">dv = e<sup>x</sup> dx</span>。</li>
+  </ul>
+  <p><b>第 2 步 · 算出 du 和 v。</b></p>
+  <ul>
+    <li><span class="m">du = dx</span>（x 求导）；</li>
+    <li><span class="m">v = ∫ e<sup>x</sup> dx = e<sup>x</sup></span>（dv 积分）。</li>
+  </ul>
+  <p><b>第 3 步 · 套公式 <span class="m">uv − ∫ v du</span>。</b></p>
+  <div class="eq"><span class="m">= x·e<sup>x</sup> − ∫ e<sup>x</sup> dx</span></div>
+  <p><b>第 4 步 · 算剩下的积分。</b><span class="m">∫ e<sup>x</sup> dx = e<sup>x</sup></span>。</p>
+  <div class="eq"><span class="m">= x·e<sup>x</sup> − e<sup>x</sup> + C = e<sup>x</sup>(x − 1) + C</span></div>
+  <p class="small">检验：对 <span class="m">e<sup>x</sup>(x−1)</span> 求导，用乘法法则：<span class="m">e<sup>x</sup>(x−1) + e<sup>x</sup>·1 = e<sup>x</sup>·x</span>。对了。</p>
+</div>
+
+<h3>例题 7（对数当 u）</h3>
+<p>求 <span class="m">∫ ln x dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 这题看起来只有一项，怎么分部？</b>技巧：把 <span class="m">ln x</span> 看成 <span class="m">ln x · 1</span>，于是令 <span class="m">u = ln x</span>，<span class="m">dv = dx</span>。</p>
+  <p><b>第 2 步 · 算 du 和 v。</b></p>
+  <p><span class="m">du = (1/x) dx</span>，<span class="m">v = x</span>。</p>
+  <p><b>第 3 步 · 套公式。</b></p>
+  <div class="eq"><span class="m">= x·ln x − ∫ x·(1/x) dx = x ln x − ∫ 1 dx</span></div>
+  <p><b>第 4 步 · 算完。</b></p>
+  <div class="eq"><span class="m">= x ln x − x + C</span></div>
+  <p class="small">这个结果建议记住，考试里 <span class="m">∫ ln x dx</span> 出现率很高。</p>
+</div>
+
+<h2>六、练习（6 题）</h2>
+<ol class="practice">
+  <li>求 <span class="m">∫ x³ dx</span>。</li>
+  <li>求 <span class="m">∫ (2x + 1)⁴ dx</span>。</li>
+  <li>求 <span class="m">∫ (x + 1)² dx</span>。<span class="small muted">（提示：先展开，别硬凑）</span></li>
+  <li>求 <span class="m">∫ e<sup>3x</sup> dx</span>。</li>
+  <li>求 <span class="m">∫ x·e<sup>x</sup> dx</span>。</li>
+  <li>求 <span class="m">∫ x·ln x dx</span>。<span class="small muted">（提示：u = ln x）</span></li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>次数加 1 除以新次数：<b><span class="m">x⁴/4 + C</span></b>。</p>
+
+<p><b>第 2 题：</b>令 <span class="m">u = 2x + 1</span>，<span class="m">du = 2dx</span>，<span class="m">dx = du/2</span>。<br>
+<span class="m">∫ (2x+1)⁴ dx = (1/2)∫ u⁴ du = (1/2)(u⁵/5) + C = u⁵/10 + C = (2x+1)⁵/10 + C</span>。<br>
+<b>答案：</b><span class="m">(2x + 1)⁵/10 + C</span>。</p>
+
+<p><b>第 3 题：</b>先展开：<span class="m">(x + 1)² = x² + 2x + 1</span>。<br>
+<span class="m">∫ (x² + 2x + 1) dx = x³/3 + x² + x + C</span>。<br>
+<b>答案：</b><span class="m">x³/3 + x² + x + C</span>。</p>
+
+<p><b>第 4 题：</b>令 <span class="m">u = 3x</span>，<span class="m">du = 3dx</span>，<span class="m">dx = du/3</span>。<br>
+<span class="m">= (1/3)∫ e<sup>u</sup> du = (1/3)e<sup>u</sup> + C</span>。<br>
+<b>答案：</b><span class="m">e<sup>3x</sup>/3 + C</span>。</p>
+
+<p><b>第 5 题：</b>分部积分。令 <span class="m">u = x</span>，<span class="m">dv = e<sup>x</sup> dx</span>，则 <span class="m">du = dx</span>，<span class="m">v = e<sup>x</sup></span>。<br>
+<span class="m">= x e<sup>x</sup> − ∫ e<sup>x</sup> dx = x e<sup>x</sup> − e<sup>x</sup> + C</span>。<br>
+<b>答案：</b><span class="m">e<sup>x</sup>(x − 1) + C</span>。</p>
+
+<p><b>第 6 题：</b>令 <span class="m">u = ln x</span>，<span class="m">dv = x dx</span>，则 <span class="m">du = (1/x)dx</span>，<span class="m">v = x²/2</span>。<br>
+<span class="m">= (x²/2)ln x − ∫ (x²/2)·(1/x) dx = (x²/2)ln x − (1/2)∫ x dx</span><br>
+<span class="m">= (x²/2)ln x − x²/4 + C</span>。<br>
+<b>答案：</b><span class="m">(x²/2)ln x − x²/4 + C</span>。</p>
+</details>
+
+<h2>七、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>积分是求导倒过来，别忘 +C。次数加 1 除以新次数；sin 积成 −cos，cos 积成 sin。看到"某东西的导数在旁边"就用换元；两种东西乘在一起就用分部，对数当 u。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson8.html">← 上一讲：凹凸渐近线</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：定积分</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

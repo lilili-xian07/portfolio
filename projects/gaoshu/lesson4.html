@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 4 讲 · 复合函数求导（链式法则）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson3.html">← 上一讲：导数公式</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 4 讲 · 复合函数求导</h1>
+<p class="muted">这一讲只干一件事：把"套娃"式的函数，一层层剥开求导。学完它，考试里的导数计算题你基本都能动手。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>看懂什么叫"复合"；会用链式法则求导；能分清 <span class="mu">sin²x</span> 和 <span class="mu">sin(x²)</span> 这种容易混的写法。</div>
+</div>
+
+<h2>一、什么叫"复合"：一个套一个</h2>
+<p>先看两个简单的函数：</p>
+<div class="eq"><span class="m">u = 2x + 1</span> &nbsp;&nbsp;&nbsp;&nbsp; <span class="m">y = u³</span></div>
+<p>第一个把 x 变成 u；第二个把 u 变成 y。如果把它们接起来，先算 u，再把 u 立方：</p>
+<div class="eq"><span class="m">y = (2x + 1)³</span></div>
+<p>这就是<b>复合函数</b>：<b>里面一层，外面一层</b>，像套娃，也像洋葱。</p>
+
+<div class="box tip">
+  <h4>如何看出一层套一层（重点！）</h4>
+  <p>看这个式子 <span class="m">(2x + 1)³</span>，问自己两个问题：</p>
+  <ul>
+    <li><b>最外面在干什么？</b>在"立方"。所以外层是"三次方"，也就是 <span class="m">□³</span>。</li>
+    <li><b>往里面看，那个 □ 是什么？</b>是 <span class="m">2x + 1</span>。这就是内层。</li>
+  </ul>
+  <p>再练两个：</p>
+  <ul>
+    <li><span class="m">sin(3x)</span>：外层是 sin，内层是 3x。</li>
+    <li><span class="m">e<sup>x²</sup></span>：外层是 e 的某次方，内层是 x²。<b>注意</b>：不是 e 乘 x²，是 e 的 x² 次方。</li>
+  </ul>
+</div>
+
+<h2>二、链式法则：一层层求，然后乘起来</h2>
+<p>这就是全部的秘密，只有三步：</p>
+
+<div class="box key">
+  <div class="template">
+    <div class="step"><div class="n">1</div><div class="what"><b>外层求导（内层先当它是一个整体 □）</b><span>只对外层动手，内层原封不动地抄下来。</span></div></div>
+    <div class="step"><div class="n">2</div><div class="what"><b>内层求导</b><span>再算 □ 自己的导数。</span></div></div>
+    <div class="step"><div class="n">3</div><div class="what"><b>两个结果相乘</b><span>这就完事了。</span></div></div>
+  </div>
+  <p class="center"><b>一句话：外导 × 内导。</b></p>
+</div>
+
+<h2>三、从最简单的开始，一步一步来</h2>
+
+<h3>例题 1</h3>
+<p>求 <span class="m">y = (2x + 1)³</span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 找外层和内层。</b></p>
+  <ul>
+    <li>外层：<span class="m">□³</span>（把里面的东西立方）；</li>
+    <li>内层：<span class="m">□ = 2x + 1</span>。</li>
+  </ul>
+  <p><b>第 2 步 · 外层求导。</b>用公式 <span class="m">(□³)′ = 3□²</span>，内层先不动：</p>
+  <div class="eq"><span class="m">3(2x + 1)²</span></div>
+  <p><b>第 3 步 · 内层求导。</b><span class="m">(2x + 1)′ = 2</span>。</p>
+  <p><b>第 4 步 · 相乘。</b></p>
+  <div class="eq"><span class="m">y′ = 3(2x + 1)² × 2 = 6(2x + 1)²</span></div>
+</div>
+
+<div class="box warn">
+  <p><b>初学者最常犯的错：</b>只写 <span class="m">3(2x+1)²</span>，<b>忘了乘内层的 2</b>。记住：链式法则一定要"乘内导"，漏了就错。</p>
+</div>
+
+<h3>例题 2</h3>
+<p>求 <span class="m">y = sin(3x)</span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 外层是 sin，内层是 3x。</b></p>
+  <p><b>第 2 步 · 外层求导。</b><span class="m">sin</span> 求导是 <span class="m">cos</span>，里面不动：</p>
+  <div class="eq"><span class="m">cos(3x)</span></div>
+  <p><b>第 3 步 · 内层求导。</b><span class="m">(3x)′ = 3</span>。</p>
+  <p><b>第 4 步 · 相乘。</b></p>
+  <div class="eq"><span class="m">y′ = 3cos(3x)</span></div>
+</div>
+
+<h3>例题 3</h3>
+<p>求 <span class="m">y = e<sup>x²</sup></span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 外层是"e 的 □ 次方"，内层是 x²。</b></p>
+  <p><b>第 2 步 · 外层求导。</b><span class="m">e<sup>□</sup></span> 求导还是 <span class="m">e<sup>□</sup></span>：</p>
+  <div class="eq"><span class="m">e<sup>x²</sup></span></div>
+  <p><b>第 3 步 · 内层求导。</b><span class="m">(x²)′ = 2x</span>。</p>
+  <p><b>第 4 步 · 相乘。</b></p>
+  <div class="eq"><span class="m">y′ = e<sup>x²</sup> × 2x = 2x·e<sup>x²</sup></span></div>
+</div>
+
+<h3>例题 4</h3>
+<p>求 <span class="m">y = ln(x² + 1)</span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 外层是 ln □，内层是 x² + 1。</b></p>
+  <p><b>第 2 步 · 外层求导。</b><span class="m">(ln □)′ = 1/□</span>：</p>
+  <div class="eq"><span class="frac"><span class="top">1</span><span class="bot">x² + 1</span></span></div>
+  <p><b>第 3 步 · 内层求导。</b><span class="m">(x² + 1)′ = 2x</span>。</p>
+  <p><b>第 4 步 · 相乘。</b></p>
+  <div class="eq"><span class="m">y′ = <span class="frac"><span class="top">2x</span><span class="bot">x² + 1</span></span></span></div>
+</div>
+
+<h3>例题 5（带根号）</h3>
+<p>求 <span class="m">y = √(x² + 1)</span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 外层是 √□，内层是 x² + 1。</b></p>
+  <p><b>第 2 步 · 外层求导。</b>用公式 <span class="m">(√□)′ = 1/(2√□)</span>：</p>
+  <div class="eq"><span class="frac"><span class="top">1</span><span class="bot">2√(x² + 1)</span></span></div>
+  <p><b>第 3 步 · 内层求导。</b><span class="m">(x² + 1)′ = 2x</span>。</p>
+  <p><b>第 4 步 · 相乘并约分。</b></p>
+  <div class="eq"><span class="m">y′ = <span class="frac"><span class="top">1</span><span class="bot">2√(x² + 1)</span></span> × 2x = <span class="frac"><span class="top">x</span><span class="bot">√(x² + 1)</span></span></span></div>
+  <p class="small">这里的 2 和 2 约掉了，很常见，别慌。</p>
+</div>
+
+<h2>四、两种特别容易混的写法</h2>
+<div class="box warn">
+  <h4>看清括号，别把它们当成一样</h4>
+  <table>
+    <tr><th class="l">写法</th><th class="l">意思是</th><th class="l">求导怎么想</th></tr>
+    <tr><td class="l"><span class="m">sin²x</span></td><td class="l"><span class="m">(sin x)²</span>，先 sin 再平方</td><td class="l">外层是平方，内层是 sin x</td></tr>
+    <tr><td class="l"><span class="m">sin(x²)</span></td><td class="l">先平方，再 sin</td><td class="l">外层是 sin，内层是 x²</td></tr>
+    <tr><td class="l"><span class="m">sin 2x</span></td><td class="l"><span class="m">sin(2x)</span>，先乘 2 再 sin</td><td class="l">外层是 sin，内层是 2x</td></tr>
+  </table>
+</div>
+
+<h3>例题 6</h3>
+<p>求 <span class="m">y = sin²x</span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 先改写成看懂的样子。</b><span class="m">sin²x = (sin x)²</span>。</p>
+  <p><b>第 2 步 · 外层是平方，内层是 sin x。</b></p>
+  <p><b>第 3 步 · 外层求导：</b><span class="m">2(sin x)</span>。<b>内层求导：</b><span class="m">cos x</span>。</p>
+  <p><b>第 4 步 · 相乘。</b></p>
+  <div class="eq"><span class="m">y′ = 2 sin x · cos x</span></div>
+  <p class="small">如果你学过倍角公式，这个也等于 <span class="m">sin(2x)</span>，两种写法都对。</p>
+</div>
+
+<h3>例题 7</h3>
+<p>求 <span class="m">y = sin(x²)</span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 外层是 sin，内层是 x²。</b></p>
+  <p><b>第 2 步 · 外层求导：</b><span class="m">cos(x²)</span>。<b>内层求导：</b><span class="m">2x</span>。</p>
+  <p><b>第 3 步 · 相乘。</b></p>
+  <div class="eq"><span class="m">y′ = 2x·cos(x²)</span></div>
+  <p class="small">对比例题 6：一个结果是 <span class="m">2 sin x cos x</span>，一个是 <span class="m">2x cos(x²)</span>。长得像，但不一样。<b>看清谁在外、谁在内。</b></p>
+</div>
+
+<h2>五、当"链式"遇上"乘法"</h2>
+<p>有时候一个式子里既有乘法，又有套娃。这时<b>先看整体是乘法，用乘法法则；每一部分内部再套链式法则。</b></p>
+
+<h3>例题 8</h3>
+<p>求 <span class="m">y = x·e<sup>2x</sup></span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 整体是两个东西相乘。</b>设 <span class="m">f = x</span>，<span class="m">g = e<sup>2x</sup></span>。</p>
+  <p><b>第 2 步 · 分别求导。</b></p>
+  <ul>
+    <li><span class="m">f′ = 1</span>；</li>
+    <li><span class="m">g = e<sup>2x</sup></span> 是复合的：外层 e<sup>□</sup>，内层 2x，所以 <span class="m">g′ = e<sup>2x</sup> × 2 = 2e<sup>2x</sup></span>。</li>
+  </ul>
+  <p><b>第 3 步 · 套乘法法则 <span class="m">f′g + fg′</span>。</b></p>
+  <div class="eq"><span class="m">y′ = 1·e<sup>2x</sup> + x·2e<sup>2x</sup> = e<sup>2x</sup>(1 + 2x)</span></div>
+</div>
+
+<h2>六、练习（6 题）</h2>
+<ol class="practice">
+  <li>求 <span class="m">y = (3x + 2)⁵</span> 的导数。</li>
+  <li>求 <span class="m">y = cos(2x)</span> 的导数。</li>
+  <li>求 <span class="m">y = e<sup>3x</sup></span> 的导数。</li>
+  <li>求 <span class="m">y = ln(3x + 1)</span> 的导数。</li>
+  <li>求 <span class="m">y = sin²x</span> 的导数。</li>
+  <li>求 <span class="m">y = x²·e<sup>x</sup></span> 的导数。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>外层 <span class="m">□⁵</span>，内层 <span class="m">3x + 2</span>。<br>
+外导：<span class="m">5(3x + 2)⁴</span>；内导：<span class="m">3</span>。<br>
+<b>答案：</b><span class="m">y′ = 15(3x + 2)⁴</span>。</p>
+
+<p><b>第 2 题：</b>外层 cos，内层 2x。<span class="m">(cos □)′ = −sin □</span>，所以外导是 <span class="m">−sin(2x)</span>；内导是 2。<br>
+<b>答案：</b><span class="m">y′ = −2sin(2x)</span>。<span class="small">（两个负号要留心：cos 求导本来就带负号）</span></p>
+
+<p><b>第 3 题：</b>外层 e 的 □ 次方，内层 3x。外导 <span class="m">e<sup>3x</sup></span>，内导 3。<br>
+<b>答案：</b><span class="m">y′ = 3e<sup>3x</sup></span>。</p>
+
+<p><b>第 4 题：</b>外层 ln，内层 3x + 1。外导 <span class="m">1/(3x + 1)</span>，内导 3。<br>
+<b>答案：</b><span class="m">y′ = 3/(3x + 1)</span>。</p>
+
+<p><b>第 5 题：</b><span class="m">sin²x = (sin x)²</span>。外层平方，内层 sin x。<br>
+外导：<span class="m">2 sin x</span>；内导：<span class="m">cos x</span>。<br>
+<b>答案：</b><span class="m">y′ = 2 sin x cos x</span>（也等于 <span class="m">sin 2x</span>）。</p>
+
+<p><b>第 6 题：</b>乘法法则。设 <span class="m">f = x²</span>，<span class="m">g = e<sup>x</sup></span>，则 <span class="m">f′ = 2x</span>，<span class="m">g′ = e<sup>x</sup></span>。<br>
+<b>答案：</b><span class="m">y′ = 2x·e<sup>x</sup> + x²·e<sup>x</sup> = e<sup>x</sup>(2x + x²)</span>。</p>
+</details>
+
+<h2>七、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>看见"一个东西套在另一个东西里"，就是复合：外层求导（里面不动）× 内层求导。别漏了"乘内导"。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson3.html">← 上一讲：导数公式</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：隐函数与高阶导数</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

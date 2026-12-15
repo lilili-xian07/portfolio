@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 −1 讲 · 先补五样"螺丝刀"</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 −1 讲 · 先补五样"螺丝刀"</h1>
+<p class="muted">这一讲讲的东西，高中都学过。但我发现很多同学卡在高数，不是高数不会，是这五样生锈了。花 20 分钟磨一磨，后面会顺很多。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>把分数、符号、指数、因式分解、解简单方程这五样，弄到"不用想就能用"。</div>
+</div>
+
+<h2>一、分数：加减乘除各一句口诀</h2>
+
+<div class="box key">
+  <table>
+    <tr><th class="l">运算</th><th class="l">口诀</th><th class="l">例子</th></tr>
+    <tr><td class="l">加减</td><td class="l"><b>先通分</b>（分母变一样）</td><td class="l"><span class="m">1/2 + 1/3 = 3/6 + 2/6 = 5/6</span></td></tr>
+    <tr><td class="l">乘法</td><td class="l"><b>分子乘分子，分母乘分母</b></td><td class="l"><span class="m">2/3 × 4/5 = 8/15</span></td></tr>
+    <tr><td class="l">除法</td><td class="l"><b>颠倒相乘</b></td><td class="l"><span class="m">(2/3) ÷ (4/5) = 2/3 × 5/4 = 10/12 = 5/6</span></td></tr>
+  </table>
+</div>
+
+<h3>练习 1（口头算，不用写）</h3>
+<ol class="practice">
+  <li><span class="m">1/2 + 1/4</span> = ?</li>
+  <li><span class="m">2/5 × 5/2</span> = ?</li>
+  <li><span class="m">3/4 ÷ 3/8</span> = ?</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+<p>1. <span class="m">2/4 + 1/4 = 3/4</span>　2. <span class="m">1</span>（一个数乘它的倒数等于 1）　3. <span class="m">3/4 × 8/3 = 2</span></p>
+</details>
+
+<h2>二、正负号：最容易白丢分的地方</h2>
+
+<div class="box key">
+  <h4>乘法/除法的符号规则</h4>
+  <table>
+    <tr><th class="l">式子</th><th class="l">符号</th></tr>
+    <tr><td class="l">正 × 正</td><td class="l">正</td></tr>
+    <tr><td class="l">正 × 负</td><td class="l">负</td></tr>
+    <tr><td class="l">负 × 负</td><td class="l">正（负负得正）</td></tr>
+    <tr><td class="l">负 × 负 × 负</td><td class="l">负（奇数个负号 → 负）</td></tr>
+  </table>
+  <p><b>口诀：负号成对就消掉，剩一个就留着。</b></p>
+</div>
+
+<div class="box warn">
+  <p><b>减一个负数 = 加一个正数：</b></p>
+  <div class="eq"><span class="m">3 − (−5) = 3 + 5 = 8</span></div>
+  <p>这一步看起来简单，但在求导、代值时天天用，写错一个符号整道题就废了。</p>
+</div>
+
+<h3>练习 2</h3>
+<ol class="practice">
+  <li><span class="m">(−2) × (−3)</span> = ?</li>
+  <li><span class="m">−2 − (−7)</span> = ?</li>
+  <li><span class="m">(−1)³</span> = ?　<span class="m">(−1)⁴</span> = ?</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+<p>1. 6　2. 5　3. −1；1（奇数次方是负的，偶数次方是正的）</p>
+</details>
+
+<h2>三、指数：三条就够用</h2>
+
+<div class="box key">
+  <div class="eq"><span class="m">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></span></div>
+  <div class="eq"><span class="m">(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></span></div>
+  <div class="eq"><span class="m">a<sup>−n</sup> = <span class="frac"><span class="top">1</span><span class="bot">a<sup>n</sup></span></span></span></div>
+  <p><b>还有两个特例：</b><span class="m">a⁰ = 1</span>（任何非零数的 0 次方都是 1）；<span class="m">a<sup>1/2</sup> = √a</span>。</p>
+</div>
+
+<h3>练习 3</h3>
+<ol class="practice">
+  <li><span class="m">x² · x³</span> = ?</li>
+  <li><span class="m">(x²)³</span> = ?</li>
+  <li><span class="m">x<sup>−2</sup></span> 写成 1/... 的形式是？</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+<p>1. <span class="m">x⁵</span>　2. <span class="m">x⁶</span>　3. <span class="m">1/x²</span></p>
+</details>
+
+<h2>四、因式分解：三种套路</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">方法</th><th class="l">公式</th><th class="l">例子</th></tr>
+    <tr><td class="l">提公因式</td><td class="l">找共同的字母/数，提出来</td><td class="l"><span class="m">x² − x = x(x − 1)</span></td></tr>
+    <tr><td class="l">平方差</td><td class="l"><span class="m">a² − b² = (a+b)(a−b)</span></td><td class="l"><span class="m">x² − 9 = (x+3)(x−3)</span></td></tr>
+    <tr><td class="l">十字相乘</td><td class="l">找两个数，乘积是常数项，和是一次项系数</td><td class="l"><span class="m">x² + 5x + 6 = (x+2)(x+3)</span></td></tr>
+  </table>
+</div>
+
+<div class="box tip">
+  <p><b>十字相乘怎么练：</b>对 <span class="m">x² + 5x + 6</span>，问自己："哪两个数乘起来是 6，加起来是 5？" 试：2 和 3（2×3=6，2+3=5 ✓）。所以是 <span class="m">(x+2)(x+3)</span>。</p>
+  <p>再练一个：<span class="m">x² − 5x + 6</span>。哪两个数乘 6、加 −5？−2 和 −3。所以 <span class="m">(x−2)(x−3)</span>。</p>
+</div>
+
+<h3>练习 4</h3>
+<ol class="practice">
+  <li>分解 <span class="m">x² − 4</span>。</li>
+  <li>分解 <span class="m">x² + 7x + 12</span>。</li>
+  <li>分解 <span class="m">2x² − 2x</span>。</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+<p>1. <span class="m">(x+2)(x−2)</span>　2. 3 和 4：<span class="m">(x+3)(x+4)</span>　3. 提 2x：<span class="m">2x(x − 1)</span></p>
+</details>
+
+<h2>五、解简单方程</h2>
+<p>移项的时候，<b>过等号就变号</b>。</p>
+<div class="box example">
+  <p><b>例：</b>解 <span class="m">2x + 3 = 7</span>。</p>
+  <p>第 1 步：把 3 移到右边，<b>变号</b>：<span class="m">2x = 7 − 3 = 4</span>。</p>
+  <p>第 2 步：两边除以 2：<span class="m">x = 2</span>。</p>
+</div>
+
+<h3>练习 5</h3>
+<ol class="practice">
+  <li>解 <span class="m">3x − 1 = 8</span>。</li>
+  <li>解 <span class="m">x² − 9 = 0</span>。</li>
+  <li>解 <span class="m">2x + 1 = 0</span>。<span class="small muted">（答案是个分数）</span></li>
+</ol>
+<details class="answer"><summary>答案</summary>
+<p>1. <span class="m">3x = 9</span>，<span class="m">x = 3</span>　2. <span class="m">x² = 9</span>，<span class="m">x = ±3</span>　3. <span class="m">2x = −1</span>，<span class="m">x = −1/2</span></p>
+</details>
+
+<h2>六、这五样和后面有什么关系</h2>
+<div class="box tip">
+  <ul>
+    <li><b>分数</b>：第 6 讲洛必达、第 9 讲积分，到处是分式。</li>
+    <li><b>符号</b>：求导的负号、定积分代上下限，一步错全错。</li>
+    <li><b>指数</b>：<span class="m">√x = x<sup>1/2</sup></span>、<span class="m">1/x = x<sup>−1</sup></span>，是求导公式的来源。</li>
+    <li><b>因式分解</b>：第 1 讲求 0/0 极限、第 8 讲求拐点，全靠它。</li>
+    <li><b>解方程</b>：求驻点、求交点，都是解方程。</li>
+  </ul>
+  <p><b>这五样练熟，后面每一讲你都会觉得"哦，原来就这么回事"。</b></p>
+</div>
+
+<div class="box warn">
+  <p><b>如果上面任何一道练习你卡住了</b>（尤其是分数和符号），直接告诉我卡在哪。<b>一点都不可笑</b>——这恰恰是很多人悄悄卡住、又不敢问的地方。我们把它补上，后面就通了。</p>
+</div>
+
+<div class="footer">
+  <a href="index.html">← 总目录</a> &nbsp;|&nbsp; <a href="lesson0.html">下一讲：函数 →</a>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

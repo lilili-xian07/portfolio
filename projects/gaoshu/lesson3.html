@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 3 讲 · 导数入门（看懂 + 会算）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson2.html">← 上一讲：极限</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 3 讲 · 导数入门</h1>
+<p class="muted">这一讲是全书最值钱的一讲。学完它，你已经拿下了考试里最大的一块。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>知道导数在说什么（速度/陡度）；背下 10 个基本公式；会用加、减、乘、除四条法则，把多项式之类的式子求导出结果。</div>
+</div>
+
+<h2>一、导数就是"变化得有多快"</h2>
+<p>先不写公式，先想一件事：</p>
+
+<div class="box example">
+  <p>你骑自行车去学校。<b>走了 2 小时，走了 20 公里。</b>平均速度 = 20 ÷ 2 = <b>10 公里/小时</b>。</p>
+  <p>但你没有一直保持 10。有上坡慢一点，下坡快一点。<b>如果我想知道"第 37 分钟那一瞬间，速度到底是多少"，怎么算？</b></p>
+  <p>办法是：把时间间隔取得越来越小。测 1 分钟、测 1 秒、测 0.01 秒……测到"几乎就是那一瞬间"的速度。这个<b>"瞬间速度"就是导数</b>。</p>
+</div>
+
+<p>所以，导数的意思是：<b>自变量（x）变化一点点，函数值（y）跟着变化多快。</b></p>
+
+<div class="box key">
+  <h4>三种说法，是同一件事</h4>
+  <table>
+    <tr><th class="l">在什么场景</th><th class="l">导数叫</th></tr>
+    <tr><td class="l">路程随时间的函数 <span class="m">s(t)</span></td><td class="l">速度</td></tr>
+    <tr><td class="l">图像上的曲线</td><td class="l">那一点的<b>切线斜率</b>（陡不陡）</td></tr>
+    <tr><td class="l">随便一个函数 <span class="m">f(x)</span></td><td class="l">变化率</td></tr>
+  </table>
+  <p>考试里最常见的一句话是：<b>"求曲线在点 (x₀, y₀) 处的切线方程"</b>——那就是先求导数，再把 x₀ 代进去得到斜率。</p>
+</div>
+
+<h2>二、导数的记号（看到别害怕）</h2>
+<p>导数有三种写法，考试都会出现，你要能认出来是同一个东西：</p>
+<div class="eq"><span class="m">f′(x)</span> &nbsp;&nbsp;=&nbsp;&nbsp; <span class="m">y′</span> &nbsp;&nbsp;=&nbsp;&nbsp; <span class="frac"><span class="top">dy</span><span class="bot">dx</span></span></div>
+<p>那个小撇 <b>′</b> 读作"撇"，<span class="m">f′(x)</span> 就读"f 撇 x"。<span class="m">dy/dx</span> 读作"dy 比 dx"，意思是"y 的变化 ÷ x 的变化"。</p>
+<p>如果要求"在 <span class="m">x = 1</span> 处的导数值"，就写成 <span class="m">f′(1)</span>：<b>先求导，再把 1 代进去。</b></p>
+
+<h2>三、求导的"三步定义法"（理解用，考试少用）</h2>
+<p>课本上导数的定义长这样：</p>
+<div class="eq"><span class="m">f′(x) = <span class="mu">lim</span><sub>Δx→0</sub> <span class="frac"><span class="top">f(x + Δx) − f(x)</span><span class="bot">Δx</span></span></span></div>
+<p>别被它吓到，它说的就是"<b>变化量之比，取极限</b>"。那个 <span class="m">Δx</span> 读"delta x"，表示"x 的一小段变化"。</p>
+
+<div class="box tip">
+  <p><b>现在你只需要知道：</b>这个定义能算导数是真的，但考试里<b>绝大部分题都用公式</b>，不用定义去硬算。定义主要用来考"证明"或者"求某个特殊点"，我们先跳过，把公式练熟。</p>
+</div>
+
+<h2>四、10 个基本公式（这张表要背到条件反射）</h2>
+<p>下面这些是"零件"。复杂函数都是这些零件拼起来的。先背下来，再谈怎么拼。</p>
+
+<div class="box key">
+  <table>
+    <tr><th class="l">原函数</th><th class="l">导数</th><th class="l">记忆方式</th></tr>
+    <tr><td class="l"><span class="m">C</span>（常数）</td><td class="l"><b>0</b></td><td class="l">常数不变，变化率为 0</td></tr>
+    <tr><td class="l"><span class="m">x</span></td><td class="l"><b>1</b></td><td class="l">x 变化多快？一样快</td></tr>
+    <tr><td class="l"><span class="m">x²</span></td><td class="l"><b>2x</b></td><td class="l">指数跳下来，次数减 1</td></tr>
+    <tr><td class="l"><span class="m">x³</span></td><td class="l"><b>3x²</b></td><td class="l">同上</td></tr>
+    <tr><td class="l"><span class="m">xⁿ</span></td><td class="l"><b>n·x<sup>n−1</sup></b></td><td class="l">幂函数通用公式</td></tr>
+    <tr><td class="l"><span class="m">√x</span></td><td class="l"><b>1/(2√x)</b></td><td class="l">因为 √x = x<sup>1/2</sup>，套上面的公式</td></tr>
+    <tr><td class="l"><span class="m">1/x</span></td><td class="l"><b>−1/x²</b></td><td class="l">因为 1/x = x<sup>−1</sup></td></tr>
+    <tr><td class="l"><span class="m">e<sup>x</sup></span></td><td class="l"><b>e<sup>x</sup></b></td><td class="l">它求导后还是自己（很特别）</td></tr>
+    <tr><td class="l"><span class="m">ln x</span></td><td class="l"><b>1/x</b></td><td class="l">对数的导数是很简单的分式</td></tr>
+    <tr><td class="l"><span class="m">sin x</span></td><td class="l"><b>cos x</b></td><td class="l">sin 求导变 cos</td></tr>
+    <tr><td class="l"><span class="m">cos x</span></td><td class="l"><b>−sin x</b></td><td class="l">cos 求导变 −sin（<b>有负号</b>）</td></tr>
+  </table>
+</div>
+
+<div class="box warn">
+  <p><b>最容易错的三个：</b></p>
+  <ul>
+    <li><span class="m">(cos x)′ = −sin x</span>，<b>负号千万别丢</b>。</li>
+    <li><span class="m">(1/x)′ = −1/x²</span>，也是负的。</li>
+    <li><span class="m">(ln x)′ = 1/x</span>，不是 <span class="m">1/(x ln x)</span> 或别的，就是 <span class="m">1/x</span>。</li>
+  </ul>
+</div>
+
+<h2>五、四条法则：把零件拼起来</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">法则</th><th class="l">公式</th><th class="l">大白话</th></tr>
+    <tr><td class="l">常数倍</td><td class="l"><span class="m">(C·f)′ = C·f′</span></td><td class="l">常数可以提到外面</td></tr>
+    <tr><td class="l">加减</td><td class="l"><span class="m">(f ± g)′ = f′ ± g′</span></td><td class="l">一项一项分别求</td></tr>
+    <tr><td class="l">乘法</td><td class="l"><span class="m">(f·g)′ = f′g + fg′</span></td><td class="l">"前导后不导 + 前不导后导"</td></tr>
+    <tr><td class="l">除法</td><td class="l"><span class="m">(f/g)′ = (f′g − fg′)/g²</span></td><td class="l">"上导下不导 − 上不导下导，除以下面的平方"</td></tr>
+  </table>
+</div>
+
+<div class="box tip">
+  <p><b>乘法法则的道理（一句话）：</b>两块面积都在变的时候，变化量 = 第一块的增量 × 第二块 + 第一块 × 第二块的增量。写成式子就是 <span class="m">f′g + fg′</span>。记不住就念口诀：<b>前导后不导，加，前不导后导</b>。</p>
+</div>
+
+<h3>例题 1（多项式：只用加减和常数倍）</h3>
+<p>求 <span class="m">f(x) = 3x² + 2x − 5</span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 一项一项来。</b></p>
+  <ul>
+    <li><span class="m">3x²</span>：常数 3 提到外面，<span class="m">(x²)′ = 2x</span>，所以是 <span class="m">3 · 2x = 6x</span>。</li>
+    <li><span class="m">2x</span>：<span class="m">(x)′ = 1</span>，所以是 <span class="m">2 · 1 = 2</span>。</li>
+    <li><span class="m">−5</span>：常数，导数是 0。</li>
+  </ul>
+  <p><b>第 2 步 · 加起来。</b></p>
+  <div class="eq"><span class="m">f′(x) = 6x + 2</span></div>
+</div>
+
+<h3>例题 2（含 1/x 和 √x）</h3>
+<p>求 <span class="m">f(x) = x³ − <span class="frac"><span class="top">1</span><span class="bot">x</span></span> + √x</span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 先拆成三项。</b></p>
+  <ul>
+    <li><span class="m">(x³)′ = 3x²</span></li>
+    <li><span class="m">(1/x)′ = −1/x²</span>，前面带一个减号，所以这一项是 <span class="m">−(−1/x²) = +1/x²</span>。</li>
+    <li><span class="m">(√x)′ = 1/(2√x)</span></li>
+  </ul>
+  <p><b>第 2 步 · 合起来。</b></p>
+  <div class="eq"><span class="m">f′(x) = 3x² + <span class="frac"><span class="top">1</span><span class="bot">x²</span></span> + <span class="frac"><span class="top">1</span><span class="bot">2√x</span></span></span></div>
+  <p class="small">注意中间那个正负号：式子里有一项是"减 1/x"，求导后 1/x 的导数是 −1/x²，负负得正。</p>
+</div>
+
+<h3>例题 3（乘法法则）</h3>
+<p>求 <span class="m">f(x) = x² · e<sup>x</sup></span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 认人。</b>这里是两个东西相乘：<span class="m">f = x²</span>，<span class="m">g = e<sup>x</sup></span>，不能直接"分开各求各的"。</p>
+  <p><b>第 2 步 · 套 <span class="m">f′g + fg′</span>。</b></p>
+  <div class="eq"><span class="m">f′ = 2x</span>，<span class="m">g′ = e<sup>x</sup></span></div>
+  <div class="eq"><span class="m">(x²e<sup>x</sup>)′ = 2x·e<sup>x</sup> + x²·e<sup>x</sup></span></div>
+  <p><b>第 3 步 · 整理（可做可不做，但做了更漂亮）。</b>提出 <span class="m">e<sup>x</sup></span>：</p>
+  <div class="eq"><span class="m">= e<sup>x</sup>(2x + x²)</span></div>
+</div>
+
+<h3>例题 4（除法法则）</h3>
+<p>求 <span class="m">f(x) = x/(x + 1)</span> 的导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 认人。</b>上面 <span class="m">f = x</span>，下面 <span class="m">g = x + 1</span>。</p>
+  <p><b>第 2 步 · 算需要的四个东西。</b></p>
+  <div class="eq"><span class="m">f′ = 1</span>，<span class="m">g′ = 1</span>，<span class="m">g² = (x + 1)²</span></div>
+  <p><b>第 3 步 · 套公式 <span class="m">(f′g − fg′)/g²</span>。</b></p>
+  <div class="eq"><span class="frac"><span class="top">1·(x + 1) − x·1</span><span class="bot">(x + 1)²</span></span> = <span class="frac"><span class="top">x + 1 − x</span><span class="bot">(x + 1)²</span></span> = <span class="frac"><span class="top">1</span><span class="bot">(x + 1)²</span></span></div>
+  <p><b>答案：</b><span class="m">1/(x + 1)²</span>。</p>
+</div>
+
+<h2>六、求导能干什么：切线方程（很爱考）</h2>
+<p>曲线在某点的切线，是一条"刚好贴着"那条曲线的直线。它的斜率，正好等于函数在那点的导数。</p>
+
+<div class="box key">
+  <h4>切线方程的固定三步</h4>
+  <div class="template">
+    <div class="step"><div class="n">1</div><div class="what"><b>先求导数，得到"斜率公式"</b><span>也就是 f′(x)。</span></div></div>
+    <div class="step"><div class="n">2</div><div class="what"><b>把 x₀ 代进 f′(x)，得到斜率 k</b><span>k = f′(x₀)。</span></div></div>
+    <div class="step"><div class="n">3</div><div class="what"><b>写点斜式：y − y₀ = k(x − x₀)</b><span>其中 y₀ = f(x₀)，要自己算出来。</span></div></div>
+  </div>
+</div>
+
+<h3>例题 5</h3>
+<p>求曲线 <span class="m">y = x²</span> 在点 <span class="m">(1, 1)</span> 处的切线方程。</p>
+<div class="box example">
+  <p><b>第 1 步 · 求导。</b><span class="m">y′ = 2x</span>。</p>
+  <p><b>第 2 步 · 代 x₀ = 1 得斜率。</b><span class="m">k = 2 × 1 = 2</span>。</p>
+  <p><b>第 3 步 · 点斜式。</b>点是 <span class="m">(1, 1)</span>，k = 2：</p>
+  <div class="eq"><span class="m">y − 1 = 2(x − 1)</span></div>
+  <p><b>整理：</b><span class="m">y = 2x − 1</span>。</p>
+</div>
+
+<h2>七、练习（5 题，约 15 分钟）</h2>
+<ol class="practice">
+  <li>求 <span class="m">y = x³ + 2x² − 7</span> 的导数。</li>
+  <li>求 <span class="m">y = 5x⁴ − 3/x</span> 的导数。</li>
+  <li>求 <span class="m">y = x² ln x</span> 的导数。</li>
+  <li>求 <span class="m">y = sin x + 2cos x</span> 的导数。</li>
+  <li>求曲线 <span class="m">y = x³</span> 在点 <span class="m">(2, 8)</span> 处的切线方程。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>一项一项：<span class="m">(x³)′ = 3x²</span>，<span class="m">(2x²)′ = 4x</span>，<span class="m">(−7)′ = 0</span>。<br>
+<b>答案：</b><span class="m">y′ = 3x² + 4x</span>。</p>
+
+<p><b>第 2 题：</b><span class="m">(5x⁴)′ = 20x³</span>；<span class="m">(3/x)′ = 3 · (−1/x²) = −3/x²</span>，前面是减号，所以变成 <span class="m">+3/x²</span>。<br>
+<b>答案：</b><span class="m">y′ = 20x³ + 3/x²</span>。</p>
+
+<p><b>第 3 题：</b>乘法法则。设 <span class="m">f = x²</span>，<span class="m">g = ln x</span>，则 <span class="m">f′ = 2x</span>，<span class="m">g′ = 1/x</span>。<br>
+<span class="m">y′ = 2x·ln x + x²·(1/x) = 2x ln x + x</span>。<br>
+<b>答案：</b><span class="m">y′ = 2x ln x + x</span>。</p>
+
+<p><b>第 4 题：</b><span class="m">(sin x)′ = cos x</span>，<span class="m">(2cos x)′ = −2sin x</span>。<br>
+<b>答案：</b><span class="m">y′ = cos x − 2sin x</span>。</p>
+
+<p><b>第 5 题：</b><br>
+① 求导：<span class="m">y′ = 3x²</span>；<br>
+② 代 <span class="m">x = 2</span>：<span class="m">k = 3 × 2² = 12</span>；<br>
+③ 点斜式：<span class="m">y − 8 = 12(x − 2)</span>，整理得 <b><span class="m">y = 12x − 16</span></b>。</p>
+</details>
+
+<h2>八、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>导数是"变化得快不快"；基本公式背下来；加减就一项项求，乘法用"前导后不导 + 前不导后导"，除法用"上导下不导减上不导下导，除以下面的平方"。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson2.html">← 上一讲：极限</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：复合函数求导（链式法则）</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

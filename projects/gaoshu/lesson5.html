@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 5 讲 · 隐函数、参数方程、高阶导数</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson4.html">← 上一讲：链式法则</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 5 讲 · 隐函数、参数方程、高阶导数</h1>
+<p class="muted">这一讲是导数计算的"三件套"，每一件都是选择题/填空题的常客。都不难，方法固定。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>① 会从方程里求 y′（隐函数）；② 会用参数式求导；③ 会求二阶导数。</div>
+</div>
+
+<h2>一、隐函数：y 没单独写出来，也能求导</h2>
+<p>前面我们见的都是 <span class="m">y = ...</span>，y 被单独放在一边，叫<b>显函数</b>。</p>
+<p>但有些式子，y 和 x 搅在一起，比如：</p>
+<div class="eq"><span class="m">x² + y² = 25</span></div>
+<p>这是个圆的方程。y 没有单独写出来（要写也行，y = ±√(25 − x²)，但很麻烦）。这种叫<b>隐函数</b>。</p>
+
+<div class="box key">
+  <h4>隐函数求导：四步</h4>
+  <div class="template">
+    <div class="step"><div class="n">1</div><div class="what"><b>两边同时对 x 求导</b><span>左边求导，右边也求导，等号保持。</span></div></div>
+    <div class="step"><div class="n">2</div><div class="what"><b>遇到含 y 的项，每求导一次，就乘一个 y′</b><span>这是关键！因为 y 是 x 的函数，要用链式法则。</span></div></div>
+    <div class="step"><div class="n">3</div><div class="what"><b>把含 y′ 的项挪到一边</b><span>其他的都挪到另一边。</span></div></div>
+    <div class="step"><div class="n">4</div><div class="what"><b>两边除以 y′ 的系数</b><span>得到 y′ = ...</span></div></div>
+  </div>
+</div>
+
+<div class="box tip">
+  <p><b>为什么"乘一个 y′"？</b>因为 <span class="m">y</span> 本身是由 <span class="m">x</span> 决定的，就像 <span class="m">y = f(x)</span>。所以对这一项求导，必须先对外层求导，再乘 <span class="m">y′</span>——这就是上一讲的链式法则。<b>比如对 <span class="m">y²</span> 求导，结果是 <span class="m">2y·y′</span>，不是 <span class="m">2y</span>。</b></p>
+</div>
+
+<h3>例题 1</h3>
+<p>已知 <span class="m">x² + y² = 25</span>，求 <span class="m">y′</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 两边对 x 求导。</b></p>
+  <ul>
+    <li>左边第一项 <span class="m">x²</span>：求导得 <span class="m">2x</span>。</li>
+    <li>左边第二项 <span class="m">y²</span>：含 y，用链式法则，得 <span class="m">2y·y′</span>。</li>
+    <li>右边 <span class="m">25</span>：常数，导数为 0。</li>
+  </ul>
+  <div class="eq"><span class="m">2x + 2y·y′ = 0</span></div>
+  <p><b>第 2 步 · 解出 y′。</b>先移项：</p>
+  <div class="eq"><span class="m">2y·y′ = −2x</span></div>
+  <p>两边除以 <span class="m">2y</span>：</p>
+  <div class="eq"><span class="m">y′ = −<span class="frac"><span class="top">x</span><span class="bot">y</span></span></span></div>
+  <p><b>答案：</b><span class="m">y′ = −x/y</span>。</p>
+  <p class="small">检验一下：圆在 (3,4) 那点，切线斜率应该是 −(3/4) = −3/4。而半径 (0,0)→(3,4) 的斜率是 4/3，切线确实与半径垂直，乘积是 −1。对的。</p>
+</div>
+
+<h3>例题 2（数学上更常见的一种：求切线）</h3>
+<p>求曲线 <span class="m">x² + y² = 25</span> 在点 <span class="m">(3, 4)</span> 处的切线方程。</p>
+<div class="box example">
+  <p><b>第 1 步 · 先求 y′ 的公式。</b>由例题 1：<span class="m">y′ = −x/y</span>。</p>
+  <p><b>第 2 步 · 代入点的坐标。</b><span class="m">x = 3</span>，<span class="m">y = 4</span>：</p>
+  <div class="eq"><span class="m">k = −<span class="frac"><span class="top">3</span><span class="bot">4</span></span></span></div>
+  <p><b>第 3 步 · 点斜式。</b></p>
+  <div class="eq"><span class="m">y − 4 = −<span class="frac"><span class="top">3</span><span class="bot">4</span></span>(x − 3)</span></div>
+  <p>两边乘 4 再整理：<span class="m">4y − 16 = −3x + 9</span>，即 <b><span class="m">3x + 4y = 25</span></b>。</p>
+</div>
+
+<h3>例题 3（乘积型的隐函数）</h3>
+<p>已知 <span class="m">xy = 1</span>，求 <span class="m">y′</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 两边求导。</b>左边 <span class="m">xy</span> 是乘积，用乘法法则：</p>
+  <div class="eq"><span class="m">(xy)′ = x′·y + x·y′ = 1·y + x·y′ = y + x·y′</span></div>
+  <p>右边 1 的导数是 0，所以：</p>
+  <div class="eq"><span class="m">y + x·y′ = 0</span></div>
+  <p><b>第 2 步 · 解出 y′。</b></p>
+  <div class="eq"><span class="m">x·y′ = −y &nbsp;⟹&nbsp; y′ = −<span class="frac"><span class="top">y</span><span class="bot">x</span></span></span></div>
+  <p class="small">如果你先把 y = 1/x 写出来再求导，会得到 <span class="m">y′ = −1/x²</span>。因为 <span class="m">y = 1/x</span>，所以 <span class="m">−y/x = −1/x²</span>，两种做法结果一样——可以用来检验自己。</p>
+</div>
+
+<h2>二、参数方程：x 和 y 都听 t 的</h2>
+<p>有些曲线不好写成 y = f(x)，但可以写成：</p>
+<div class="eq"><span class="m">x = x(t)</span>，<span class="m">y = y(t)</span></div>
+<p>t 叫<b>参数</b>。比如圆可以写成 <span class="m">x = cos t，y = sin t</span>。</p>
+
+<div class="box key">
+  <p><b>求导公式（记这一个就够）：</b></p>
+  <div class="eq"><span class="m"><span class="frac"><span class="top">dy</span><span class="bot">dx</span></span> = <span class="frac"><span class="top">dy/dt</span><span class="bot">dx/dt</span></span></span></div>
+  <p class="small">意思：<b>y 对 t 求导，除以 x 对 t 求导。</b>分母不能为 0。</p>
+</div>
+
+<h3>例题 4</h3>
+<p>设 <span class="m">x = t − sin t</span>，<span class="m">y = 1 − cos t</span>，求 <span class="m">dy/dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 先求 x 对 t 的导数。</b></p>
+  <p><span class="m">dx/dt = 1 − cos t</span>。<span class="small">（−sin t 求导是 −cos t，前面还有这个负号，合起来是 1 − cos t）</span></p>
+  <p><b>第 2 步 · 再求 y 对 t 的导数。</b></p>
+  <p><span class="m">dy/dt = 0 − (−sin t) = sin t</span>。<span class="small">（1 是常数导数为 0；−cos t 求导是 +sin t）</span></p>
+  <p><b>第 3 步 · 相除。</b></p>
+  <div class="eq"><span class="m"><span class="frac"><span class="top">dy</span><span class="bot">dx</span></span> = <span class="frac"><span class="top">sin t</span><span class="bot">1 − cos t</span></span></span></div>
+</div>
+
+<h3>例题 5</h3>
+<p>设 <span class="m">x = t²</span>，<span class="m">y = t³</span>，求 <span class="m">dy/dx</span>。</p>
+<div class="box example">
+  <p><span class="m">dx/dt = 2t</span>，<span class="m">dy/dt = 3t²</span>。</p>
+  <div class="eq"><span class="m"><span class="frac"><span class="top">dy</span><span class="bot">dx</span></span> = <span class="frac"><span class="top">3t²</span><span class="bot">2t</span></span> = <span class="frac"><span class="top">3t</span><span class="bot">2</span></span></span></div>
+  <p class="small">注意：结果里可以留 t，也可以把 t 换回 x（这里 t = √x，但没必要）。考试一般允许保留 t。</p>
+</div>
+
+<h2>三、高阶导数：导数再求导</h2>
+<p>一阶导数 <span class="m">y′</span> 表示"变化快慢"。如果再对 <span class="m">y′</span> 求一次导，得到的就是<b>二阶导数</b>，记作 <span class="m">y″</span>（读"y 两撇"）或 <span class="m">d²y/dx²</span>。</p>
+
+<div class="box tip">
+  <h4>它是什么意思？</h4>
+  <p>还是骑车的例子：</p>
+  <ul>
+    <li>路程 <span class="m">s(t)</span> 的导数 = <b>速度</b>（变化多快）；</li>
+    <li>速度的导数 = <b>加速度</b>（速度变化多快）。</li>
+  </ul>
+  <p>所以二阶导数就是"<b>变化的变化</b>"。物理里叫加速度，数学里就是再求一次导。</p>
+</div>
+
+<h3>例题 6</h3>
+<p>求 <span class="m">f(x) = x³ − 3x² + 2x</span> 的二阶导数。</p>
+<div class="box example">
+  <p><b>第 1 步 · 求一阶导数。</b></p>
+  <div class="eq"><span class="m">f′(x) = 3x² − 6x + 2</span></div>
+  <p><b>第 2 步 · 再对 f′(x) 求一次导。</b></p>
+  <div class="eq"><span class="m">f″(x) = 6x − 6</span></div>
+  <p class="small">如果还要三阶导数，就再求一次：<span class="m">f‴(x) = 6</span>。继续求就是 0 了。</p>
+</div>
+
+<h3>例题 7（带链式的二阶导）</h3>
+<p>求 <span class="m">y = e<sup>2x</sup></span> 的二阶导数。</p>
+<div class="box example">
+  <p><b>一阶：</b>外层 e、内层 2x，所以 <span class="m">y′ = 2e<sup>2x</sup></span>。</p>
+  <p><b>二阶：</b>对 <span class="m">2e<sup>2x</sup></span> 再求导。常数 2 不动，<span class="m">(e<sup>2x</sup>)′ = 2e<sup>2x</sup></span>，所以：</p>
+  <div class="eq"><span class="m">y″ = 2 × 2e<sup>2x</sup> = 4e<sup>2x</sup></span></div>
+</div>
+
+<h3>例题 8（应用题：速度和加速度）</h3>
+<p>一个物体沿直线运动，路程（米）与时间（秒）的关系是 <span class="m">s(t) = t³ − 3t² + 2</span>。求 <span class="m">t = 2</span> 秒时的速度和加速度。</p>
+<div class="box example">
+  <p><b>第 1 步 · 速度是路程的导数。</b></p>
+  <div class="eq"><span class="m">v(t) = s′(t) = 3t² − 6t</span></div>
+  <p>代 <span class="m">t = 2</span>：<span class="m">v(2) = 3×4 − 12 = 0</span>（米/秒）。</p>
+  <p><b>第 2 步 · 加速度是速度的导数。</b></p>
+  <div class="eq"><span class="m">a(t) = v′(t) = 6t − 6</span></div>
+  <p>代 <span class="m">t = 2</span>：<span class="m">a(2) = 12 − 6 = 6</span>（米/秒²）。</p>
+  <p class="small">速度是 0、加速度不是 0，意思是"这一瞬间它停了下来，但正在被加速"——这就是后面"极值"的地方。第 7 讲会细说。</p>
+</div>
+
+<h2>四、练习（6 题）</h2>
+<ol class="practice">
+  <li>已知 <span class="m">x² + y² = 9</span>，求 <span class="m">y′</span>。</li>
+  <li>已知 <span class="m">xy + y² = 3</span>，求 <span class="m">y′</span>。</li>
+  <li>设 <span class="m">x = t²</span>，<span class="m">y = t³</span>，求 <span class="m">dy/dx</span>。</li>
+  <li>求 <span class="m">y = x⁴ − 2x³</span> 的二阶导数。</li>
+  <li>设物体的路程 <span class="m">s = t² + 3t</span>，求 <span class="m">t = 1</span> 时的速度。</li>
+  <li>设 <span class="m">y = sin(2x)</span>，求 <span class="m">y″</span>。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>两边求导：<span class="m">2x + 2y·y′ = 0</span>，解出 <span class="m">y′ = −x/y</span>。<br>
+<b>答案：</b><span class="m">y′ = −x/y</span>。</p>
+
+<p><b>第 2 题：</b>两边求导。第一项 <span class="m">xy</span> 用乘法法则得 <span class="m">y + x·y′</span>；第二项 <span class="m">y²</span> 得 <span class="m">2y·y′</span>；右边 3 得 0。<br>
+所以 <span class="m">y + x·y′ + 2y·y′ = 0</span>。<br>
+把带 y′ 的合并：<span class="m">(x + 2y)y′ = −y</span>。<br>
+<b>答案：</b><span class="m">y′ = −<span class="frac"><span class="top">y</span><span class="bot">x + 2y</span></span></span>。</p>
+
+<p><b>第 3 题：</b><span class="m">dx/dt = 2t</span>，<span class="m">dy/dt = 3t²</span>，所以 <span class="m">dy/dx = 3t²/(2t) = 3t/2</span>。<br>
+<b>答案：</b><span class="m">3t/2</span>。</p>
+
+<p><b>第 4 题：</b><br>
+一阶：<span class="m">y′ = 4x³ − 6x²</span>；<br>
+二阶：<span class="m">y″ = 12x² − 12x</span>。<br>
+<b>答案：</b><span class="m">y″ = 12x² − 12x</span>。</p>
+
+<p><b>第 5 题：</b>速度 <span class="m">v = s′ = 2t + 3</span>。代 <span class="m">t = 1</span>：<span class="m">v = 2 + 3 = 5</span>。<br>
+<b>答案：</b>5。</p>
+
+<p><b>第 6 题：</b>一阶：<span class="m">y′ = 2cos(2x)</span>（外层 sin→cos，内层 2x 的导数是 2）。<br>
+二阶：对 <span class="m">2cos(2x)</span> 再求导。<span class="m">(cos 2x)′ = −2sin(2x)</span>，所以 <span class="m">y″ = 2 × (−2sin 2x) = −4sin(2x)</span>。<br>
+<b>答案：</b><span class="m">y″ = −4sin(2x)</span>。</p>
+</details>
+
+<h2>五、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>隐函数：两边求导，遇到 y 就乘 y′，然后解出来。参数方程：dy/dx = (dy/dt) ÷ (dx/dt)。高阶导数：求完一次再求一次。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson4.html">← 上一讲：链式法则</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：洛必达法则</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

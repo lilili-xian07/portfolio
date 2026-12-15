@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 2 讲 · 等价无穷小与连续</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson1.html">← 上一讲：极限</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 2 讲 · 等价无穷小与连续</h1>
+<p class="muted">这一讲是极限的"升级包"：一个让计算变快的替换表，和一个必考的小概念——连续。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>① 会用等价替换把极限算得又快又对；② 知道"连续"是什么意思，会判断分段函数连不连续。</div>
+</div>
+
+<h2>一、什么叫"无穷小"</h2>
+<p>"无穷小"不是"很小的数"，而是<b>极限为 0 的量</b>。意思是：它随着变化，最后会趋近于 0。</p>
+<ul>
+  <li>当 <span class="m">x→0</span> 时，<span class="m">x</span>、<span class="m">x²</span>、<span class="m">sin x</span>、<span class="m">1 − cos x</span> 都是无穷小；</li>
+  <li>当 <span class="m">x→+∞</span> 时，<span class="m">1/x</span>、<span class="m">1/x²</span> 是无穷小。</li>
+</ul>
+<p>注意 <span class="m">0.000001</span> 这个具体的数<b>不是</b>无穷小——它是个固定的数，不会"趋向"什么。</p>
+
+<h2>二、等价替换表（这张表，建议抄在纸上）</h2>
+<p>当 <span class="m">x→0</span> 时，下面这些式子彼此"差不多快"地趋于 0，可以互相替换：</p>
+
+<div class="box key">
+  <table>
+    <tr><th class="l">当 x→0 时</th><th class="l">可以换成</th><th class="l">记忆要点</th></tr>
+    <tr><td class="l"><span class="m">sin x</span></td><td class="l"><b>x</b></td><td class="l">sin 和 x 一样快</td></tr>
+    <tr><td class="l"><span class="m">tan x</span></td><td class="l"><b>x</b></td><td class="l">tan 也一样快</td></tr>
+    <tr><td class="l"><span class="m">arcsin x</span></td><td class="l"><b>x</b></td><td class="l">反三角也一样</td></tr>
+    <tr><td class="l"><span class="m">arctan x</span></td><td class="l"><b>x</b></td><td class="l">反三角也一样</td></tr>
+    <tr><td class="l"><span class="m">1 − cos x</span></td><td class="l"><b>x²/2</b></td><td class="l">注意是<b>平方</b>，还除以 2</td></tr>
+    <tr><td class="l"><span class="m">ln(1 + x)</span></td><td class="l"><b>x</b></td><td class="l">对数的"小量"就是 x</td></tr>
+    <tr><td class="l"><span class="m">e<sup>x</sup> − 1</span></td><td class="l"><b>x</b></td><td class="l">指数的"小量"就是 x</td></tr>
+  </table>
+  <p class="small">这张表其实就是把第 1 讲的"标准结果"推广了一下。你不需要现在证明它，先用熟。</p>
+</div>
+
+<div class="box tip">
+  <p><b>为什么能换？</b>因为两个无穷小"趋于 0 的速度一样"，在乘除法里，它们对结果的影响是等价的。就像 1 公斤铁和 1 公斤棉花一样重，比较重量时可以互相代替。</p>
+</div>
+
+<h2>三、怎么用：乘除随便换，加减要小心</h2>
+
+<div class="box warn">
+  <h4>一条铁律（考试判分就看这条）</h4>
+  <p><b>在"乘、除"里，可以放心用等价替换；在"加、减"里，不能随便换。</b></p>
+</div>
+
+<h3>例题 1（乘法/除法里替换，很快）</h3>
+<p>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">sin(5x)/tan(3x)</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 判断形状。</b>分子分母都是"乘除"结构，可以用替换。</p>
+  <p><b>第 2 步 · 逐个替换。</b>x→0 时 5x→0，所以 <span class="m">sin(5x) ~ 5x</span>；同理 <span class="m">tan(3x) ~ 3x</span>。</p>
+  <div class="eq"><span class="frac"><span class="top">sin 5x</span><span class="bot">tan 3x</span></span> → <span class="frac"><span class="top">5x</span><span class="bot">3x</span></span> = <span class="frac"><span class="top">5</span><span class="bot">3</span></span></div>
+  <p><b>答案：</b><span class="m">5/3</span>。比凑形状快多了吧？</p>
+</div>
+
+<h3>例题 2（1 − cos x，注意平方）</h3>
+<p>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(1 − cos x)/x²</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 分子是 1 − cos x，查表得 ~ x²/2。</b></p>
+  <div class="eq"><span class="frac"><span class="top">1 − cos x</span><span class="bot">x²</span></span> → <span class="frac"><span class="top">x²/2</span><span class="bot">x²</span></span> = <span class="frac"><span class="top">1</span><span class="bot">2</span></span></div>
+  <p><b>答案：</b><span class="m">1/2</span>。</p>
+  <p class="small">这一题如果不知道表，会卡很久；知道表，两行写完。</p>
+</div>
+
+<h3>例题 3（反例：加减里替换会出错）</h3>
+<p>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(tan x − sin x)/x³</span>。</p>
+<div class="box example">
+  <p><b>错误做法（千万别学）：</b>把 tan x 换成 x、sin x 换成 x，上面变成 x − x = 0，于是说答案是 0。<b>这是错的。</b></p>
+  <p><b>为什么错？</b>因为这时真正"起作用"的是两个东西的差，而它们差得非常小，是 x³ 这个级别的，被我们替换的时候丢了。</p>
+  <p><b>正确做法：</b>先把 tan x 变形成 sin x / cos x：</p>
+  <div class="eq"><span class="m">tan x − sin x = <span class="frac"><span class="top">sin x</span><span class="bot">cos x</span></span> − sin x = sin x · <span class="frac"><span class="top">1 − cos x</span><span class="bot">cos x</span></span></span></div>
+  <p>现在分子是<b>乘积</b>了，可以替换：<span class="m">sin x ~ x</span>，<span class="m">1 − cos x ~ x²/2</span>，<span class="m">cos x → 1</span>。所以</p>
+  <div class="eq">分子 ~ <span class="m">x · (x²/2) / 1 = x³/2</span></div>
+  <p>于是原式 → <span class="m">(x³/2)/x³ = 1/2</span>。<b>答案：1/2</b>（不是 0）。</p>
+</div>
+
+<div class="box key">
+  <p><b>那到底怎么判断？</b>看这个式子能不能整理成"<b>一个东西 × 另一个东西</b>"或者"<b>两个东西相除</b>"。能，就替换；只能写成"相加减"，就先把式子变形（提公因子、通分、用三角公式），变成乘积再换。</p>
+</div>
+
+<h2>四、连续：一笔画下来不断</h2>
+<p>连续就是"图像<b>没有断、没有洞</b>"。比如 <span class="m">y = x²</span> 的图，你拿笔从左画到右，中间不用抬笔，这就是连续。</p>
+<p>反之，<span class="m">y = 1/x</span> 在 <span class="m">x = 0</span> 处就断了，那里不连续。</p>
+
+<div class="box key">
+  <h4>数学上的连续（只要理解这三个字：极限 = 函数值）</h4>
+  <p>函数 <span class="m">f</span> 在点 <span class="m">x₀</span> 处连续，意思是：</p>
+  <div class="eq"><span class="mu">lim</span><sub>x→x₀</sub> f(x) = f(x₀)</div>
+  <p>大白话：<b>你"靠近"的时候它去的地方，正好就是它"本身"在的那个点。</b>没有跳空。</p>
+</div>
+
+<div class="box tip">
+  <h4>直观图片</h4>
+  <p>想象一条公路：</p>
+  <ul>
+    <li><b>连续</b>：路是连着的，开车能过去；</li>
+    <li><b>可去间断点</b>：路上有个小坑（一个点不见了），但两边高度一样；补一块板就通了；</li>
+    <li><b>跳跃间断点</b>：路突然断成两截，还一高一低，中间断崖；</li>
+    <li><b>无穷间断点</b>：路直接冲上天（像 1/x 在 0 附近），永远过不去。</li>
+  </ul>
+</div>
+
+<h2>五、考试怎么考连续：分段函数求参数</h2>
+<p>这是最常见的题型：给一个分段函数（x 从左边来用一种规则，从右边来用另一种规则），问"a 取什么值时函数连续"。</p>
+<p><b>做法固定三步：</b></p>
+<div class="template">
+  <div class="step"><div class="n">1</div><div class="what"><b>算左极限</b><span>让 x 从<b>左边</b>靠近那个点（用下面一段的式子），算出结果。</span></div></div>
+  <div class="step"><div class="n">2</div><div class="what"><b>算右极限</b><span>让 x 从<b>右边</b>靠近那个点（用上面一段的式子）。</span></div></div>
+  <div class="step"><div class="n">3</div><div class="what"><b>让左极限 = 右极限 = 函数值</b><span>三个相等，就连续。解方程求出 a。</span></div></div>
+</div>
+
+<h3>例题 4</h3>
+<p>设</p>
+<div class="eq">
+f(x) = <span class="mu">{</span> &nbsp;<span class="m">ax + 1</span>&nbsp; (x &lt; 1)； &nbsp;&nbsp; <span class="m">2x</span>&nbsp; (x ≥ 1)
+</div>
+<p>问：a 取什么值时，f(x) 在 <span class="m">x = 1</span> 处连续？</p>
+
+<div class="box example">
+  <p><b>第 1 步 · 左极限（x 从 1 的左边来，用 x &lt; 1 那一行的式子 ax + 1）。</b></p>
+  <div class="eq"><span class="mu">lim</span><sub>x→1⁻</sub> (ax + 1) = a·1 + 1 = a + 1</div>
+  <p><b>第 2 步 · 右极限（x 从 1 的右边来，用 x ≥ 1 那一行的式子 2x）。</b></p>
+  <div class="eq"><span class="mu">lim</span><sub>x→1⁺</sub> 2x = 2</div>
+  <p><b>第 3 步 · 要连续，必须左 = 右。</b></p>
+  <div class="eq"><span class="m">a + 1 = 2 &nbsp;⟹&nbsp; a = 1</span></div>
+  <p><b>答案：</b><span class="m">a = 1</span>。</p>
+</div>
+
+<h2>六、找间断点：看分母什么时候为 0</h2>
+<p>初等函数（由基本函数拼出来的）在它"有定义"的地方都连续。所以<b>间断点只可能出现在没有定义的地方</b>，最典型的就是<b>分母为 0</b>。</p>
+
+<h3>例题 5</h3>
+<p>求 <span class="m">f(x) = 1/(x − 2)</span> 的间断点。</p>
+<div class="box example">
+  <p>分母 <span class="m">x − 2 = 0</span> 时函数没定义，所以间断点是 <span class="m">x = 2</span>。</p>
+  <p>而且 x 从右边靠近 2 时，1/(x−2) 冲到 +∞；从左边靠近 2 时，冲到 −∞。这是<b>无穷间断点</b>。</p>
+</div>
+
+<div class="box warn">
+  <p><b>做题时注意：</b>"间断点"和"定义域"是一对好兄弟。求定义域时挖掉的那些点，往往就是间断点。反过来，求间断点时，先算定义域。</p>
+</div>
+
+<h2>七、练习（5 题）</h2>
+<ol class="practice">
+  <li>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">sin(5x)/tan(3x)</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(1 − cos x)/x²</span>。</li>
+  <li>求 <span class="mu">lim</span><sub>x→0</sub> <span class="m">(e<sup>2x</sup> − 1)/x</span>。<span class="small muted">（提示：把 2x 看成一个整体）</span></li>
+  <li>已知 <span class="m">f(x) = (x² − 1)/(x − 1)</span>（x ≠ 1），问：如果在 x = 1 处补充定义 f(1) = ?，函数就连续了？</li>
+  <li>设 <span class="m">f(x) = ax + 1</span>（x &lt; 0），<span class="m">f(x) = cos x</span>（x ≥ 0）。求 a，使 f(x) 在 x = 0 处连续。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>乘除结构，直接换：<span class="m">sin 5x ~ 5x</span>，<span class="m">tan 3x ~ 3x</span>，所以 <span class="m">5x/3x = 5/3</span>。<b>答案：5/3。</b></p>
+
+<p><b>第 2 题：</b><span class="m">1 − cos x ~ x²/2</span>，所以 <span class="m">(x²/2)/x² = 1/2</span>。<b>答案：1/2。</b></p>
+
+<p><b>第 3 题：</b>把 2x 看成整体 u，<span class="m">e<sup>u</sup> − 1 ~ u</span>，所以 <span class="m">e<sup>2x</sup> − 1 ~ 2x</span>。于是<br>
+<span class="m">(2x)/x = 2</span>。<b>答案：2。</b></p>
+
+<p><b>第 4 题：</b>先算 x→1 时的极限。代 x = 1 得 0/0，分解：<span class="m">x² − 1 = (x+1)(x−1)</span>，约掉后是 <span class="m">x + 1</span>，极限为 <span class="m">1 + 1 = 2</span>。<br>
+所以要连续，就补充定义 <b>f(1) = 2</b>。<b>答案：2。</b><br>
+<span class="small">这就是"可去间断点"——补一个点就补上了。</span></p>
+
+<p><b>第 5 题：</b>左极限：x→0⁻ 时用 <span class="m">ax + 1</span>，得 <span class="m">a·0 + 1 = 1</span>。<br>
+右极限：x→0⁺ 时用 <span class="m">cos x</span>，得 <span class="m">cos 0 = 1</span>。<br>
+函数值：<span class="m">f(0) = cos 0 = 1</span>。<br>
+左 = 右 = 函数值 = 1，<b>不管 a 取什么值都连续</b>（因为 a 乘的是 0，a 消失了）。<b>答案：a 可以取任意实数。</b></p>
+</details>
+
+<h2>八、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>乘除里，无穷小可以换成表里那个简单的；加减里要先变形再换。连续 = 左极限 = 右极限 = 函数值；分段函数求 a，就是算两个极限让它们相等。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson1.html">← 上一讲：极限</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：导数（马上就来）</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

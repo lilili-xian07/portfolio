@@ -1,0 +1,124 @@
+/* 高等数学 · 保命课 共用样式 */
+:root{
+  --ink:#1f2328; --muted:#5b636b; --line:#d8d3c8; --paper:#fffdf8;
+  --warm:#b4541f; --warm-soft:#fbeee4; --green:#1f6b4a; --green-soft:#e8f5ee;
+  --blue:#1f4e79; --blue-soft:#e8f0f8; --yellow:#8a6d00; --yellow-soft:#fff8d9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:#efece4; color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+  font-size:19px; line-height:1.95; letter-spacing:.2px;
+}
+.page{max-width:900px; margin:0 auto; padding:44px 30px 90px; background:var(--paper);
+  box-shadow:0 0 0 1px var(--line);}
+h1{font-size:34px; line-height:1.35; margin:.2em 0 .3em; letter-spacing:1px}
+h2{font-size:26px; margin:2.2em 0 .7em; padding-bottom:.3em; border-bottom:2px solid var(--line)}
+h3{font-size:21px; margin:1.8em 0 .5em; color:var(--blue)}
+h4{font-size:19px; margin:1.4em 0 .4em; color:var(--warm)}
+p{margin:.75em 0}
+ul,ol{padding-left:1.5em; margin:.7em 0}
+li{margin:.35em 0}
+hr{border:none; border-top:1px dashed var(--line); margin:2em 0}
+a{color:var(--blue)}
+code{font-family:Consolas,"Courier New",monospace; background:#f3f1ea; padding:1px 5px; border-radius:4px; font-size:.92em}
+.muted{color:var(--muted)}
+.small{font-size:15px; line-height:1.7}
+.center{text-align:center}
+
+/* 数学式 */
+.m{font-family:Cambria,"Times New Roman",serif; font-style:italic; font-size:1.06em; white-space:nowrap}
+.mu{font-family:Cambria,"Times New Roman",serif; font-style:normal; white-space:nowrap}
+.eq{
+  font-family:Cambria,"Times New Roman",serif; font-size:1.18em; text-align:center;
+  margin:1em 0; padding:.55em .8em; background:#f7f5ee; border-radius:8px; overflow-x:auto;
+}
+.eq i{font-style:italic}
+.sum{font-size:1.5em; vertical-align:-.18em}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 .12em; line-height:1.3;
+  position:relative; top:-.08em}
+.frac .top{display:block; border-bottom:1.4px solid currentColor; padding:0 .25em}
+.frac .bot{display:block; padding:0 .25em}
+.sqrt{border-top:1.4px solid currentColor; padding:0 .15em}
+
+/* 盒子 */
+.box{border:2px solid var(--line); border-radius:12px; padding:16px 20px; margin:1.2em 0; background:#fff}
+.box h4{margin-top:0}
+.tip{background:var(--blue-soft); border-left:6px solid var(--blue)}
+.warn{background:var(--yellow-soft); border-left:6px solid var(--yellow)}
+.key{background:var(--green-soft); border-left:6px solid var(--green)}
+.example{background:#fbf7f0; border-left:6px solid var(--warm)}
+.template{background:#fff; border:2px dashed var(--warm)}
+.template .step{display:flex; gap:14px; align-items:flex-start; margin:.9em 0}
+.template .n{
+  flex:0 0 34px; height:34px; border-radius:50%; background:var(--warm); color:#fff;
+  font-weight:700; display:flex; align-items:center; justify-content:center; font-size:16px;
+}
+.template .what{flex:1}
+.template .what b{display:block; font-size:17px}
+.template .what span{font-size:15px; color:var(--muted)}
+
+/* 大字目标 */
+.goal{display:flex; gap:14px; align-items:center; background:var(--warm-soft); border-radius:12px; padding:14px 20px; margin:1.2em 0}
+.goal .big{font-size:26px; font-weight:800; color:var(--warm)}
+
+/* 练习 */
+.practice{counter-reset:q; margin:1em 0}
+.practice li{margin:.9em 0}
+.answer{background:#f2f7f3; border:1px solid #cfe3d6; border-radius:10px; padding:14px 20px; margin:1.5em 0}
+.answer summary{cursor:pointer; font-weight:700; color:var(--green)}
+
+/* 表格 */
+table{border-collapse:collapse; width:100%; margin:1.2em 0; font-size:17px}
+th,td{border:1px solid var(--line); padding:10px 12px; text-align:center}
+th{background:#f3efe6}
+td.l,th.l{text-align:left}
+
+/* 导航 */
+.topnav{display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+  margin-bottom:26px; font-size:15px}
+.topnav a{text-decoration:none; background:#f3efe6; border:1px solid var(--line); border-radius:999px;
+  padding:6px 14px; color:var(--ink)}
+.topnav a:hover{background:var(--warm-soft)}
+.footer{margin-top:60px; padding-top:18px; border-top:2px solid var(--line); font-size:15px; color:var(--muted)}
+
+/* 首页卡片 */
+.cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; margin:1.5em 0}
+.card{display:block; text-decoration:none; color:var(--ink); border:2px solid var(--line); border-radius:14px;
+  padding:16px 18px; background:#fff; transition:.15s}
+.card:hover{border-color:var(--warm); transform:translateY(-2px)}
+.card .n{font-size:14px; color:var(--warm); font-weight:700; letter-spacing:1px}
+.card .t{font-size:21px; font-weight:700; margin:.2em 0}
+.card .d{font-size:15px; color:var(--muted); line-height:1.6}
+
+/* 勾选清单 */
+.check li{list-style:none; position:relative; padding-left:34px}
+.check li::before{content:""; position:absolute; left:0; top:.35em; width:20px; height:20px;
+  border:2px solid var(--muted); border-radius:5px}
+.two-col{columns:2; column-gap:34px}
+@media (max-width:700px){.two-col{columns:1}}
+@media (max-width:640px){
+  body{font-size:18px}
+  .page{padding:26px 16px 70px}
+  h1{font-size:28px} h2{font-size:23px}
+}
+
+/* 打印 */
+.printbtn{
+  position:fixed; right:22px; bottom:22px; z-index:9; background:var(--warm); color:#fff; border:none;
+  border-radius:999px; padding:13px 22px; font-size:16px; font-family:inherit; cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.printbtn:hover{filter:brightness(1.08)}
+@media print{
+  body{background:#fff; font-size:11.5pt; line-height:1.75}
+  .page{max-width:none; padding:0; box-shadow:none}
+  .printbtn,.topnav{display:none !important}
+  h2{page-break-after:avoid}
+  h3,h4{page-break-after:avoid}
+  .box,.eq,.answer,table,.template{page-break-inside:avoid}
+  .answer{display:block} /* 打印时展开答案 */
+  a{color:inherit; text-decoration:none}
+  @page{margin:16mm 14mm}
+}

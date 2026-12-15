@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 10 讲 · 定积分与牛顿–莱布尼茨公式</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson9.html">← 上一讲：不定积分</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 10 讲 · 定积分</h1>
+<p class="muted">上一讲的积分是个"函数"（带 +C）；这一讲的积分是一个"数"（面积）。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>知道定积分就是"曲线下面的面积"；会用牛顿–莱布尼茨公式（上限代入 − 下限代入）；知道对称区间上奇偶函数的快捷算法。</div>
+</div>
+
+<h2>一、定积分是什么：曲线下面的面积</h2>
+<p>看 <span class="m">y = x²</span> 的图像。它在 x 轴上方，从 x = 0 到 x = 1 之间，曲线和 x 轴围出一块"弯边的三角形"。</p>
+<p>这块面积怎么算？古人用的办法是：把它切成很多很多细长条，每条近似看成矩形，全加起来。<b>切得越细，越接近真实面积</b>。切到无穷细，这个"面积"的极限，就是<b>定积分</b>。</p>
+
+<div class="box key">
+  <p>记作：</p>
+  <div class="eq">∫<sub>a</sub><sup>b</sup> f(x) dx</div>
+  <ul>
+    <li><span class="m">a</span> 写在下面，叫<b>下限</b>；<span class="m">b</span> 写在上面，叫<b>上限</b>；</li>
+    <li>读作"从 a 到 b，f(x) 的定积分"；</li>
+    <li>它的结果<b>是一个数</b>，不是函数，<b>所以没有 +C</b>。</li>
+  </ul>
+</div>
+
+<div class="box tip">
+  <p><b>一句话对比：</b></p>
+  <ul>
+    <li><b>不定积分</b> <span class="m">∫ f(x) dx</span>：问"谁求导等于 f"，答案是<b>一堆函数</b>（带 +C）。</li>
+    <li><b>定积分</b> <span class="m">∫<sub>a</sub><sup>b</sup> f(x) dx</span>：问"这块面积是多少"，答案是<b>一个数</b>。</li>
+  </ul>
+</div>
+
+<h2>二、牛顿–莱布尼茨公式：一步到位</h2>
+<p>这个公式是整本书最重要的公式之一。它告诉我们：<b>不用真的去切细条求和，只要找到原函数，代两个数相减就行。</b></p>
+
+<div class="box key">
+  <div class="eq">∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</div>
+  <p>其中 <span class="m">F(x)</span> 是 <span class="m">f(x)</span> 的<b>任意一个</b>原函数（就是不定积分算出来的那个，<b>不用带 C</b>）。</p>
+  <p><b>大白话：上限代入，减去下限代入。</b></p>
+</div>
+
+<div class="box warn">
+  <p><b>为什么不用带 C？</b>假设带 C：<span class="m">(F(b)+C) − (F(a)+C) = F(b) − F(a)</span>，C 自己减掉了。所以定积分里写 C 反而是多余的，<b>写 C 不扣分但也没用</b>。</p>
+</div>
+
+<h2>三、例题，一步一步代</h2>
+
+<h3>例题 1</h3>
+<p>求 <span class="m">∫<sub>0</sub><sup>1</sup> x² dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 找原函数。</b><span class="m">x²</span> 的原函数是 <span class="m">x³/3</span>（上一讲）。所以 <span class="m">F(x) = x³/3</span>。</p>
+  <p><b>第 2 步 · 上限代入。</b><span class="m">F(1) = 1³/3 = 1/3</span>。</p>
+  <p><b>第 3 步 · 下限代入。</b><span class="m">F(0) = 0³/3 = 0</span>。</p>
+  <p><b>第 4 步 · 相减。</b></p>
+  <div class="eq"><span class="m">= <span class="frac"><span class="top">1</span><span class="bot">3</span></span> − 0 = <span class="frac"><span class="top">1</span><span class="bot">3</span></span></span></div>
+  <p class="small">考试里可以写成 <span class="m">[x³/3]<sub>0</sub><sup>1</sup> = 1/3 − 0 = 1/3</span>，这种写法更简洁。</p>
+</div>
+
+<h3>例题 2</h3>
+<p>求 <span class="m">∫<sub>0</sub><sup>1</sup> e<sup>x</sup> dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 原函数。</b><span class="m">e<sup>x</sup></span> 的原函数还是 <span class="m">e<sup>x</sup></span>。</p>
+  <p><b>第 2 步 · 代。</b></p>
+  <div class="eq"><span class="m">= e¹ − e⁰ = e − 1</span></div>
+  <p><b>答案：</b><span class="m">e − 1</span>。<span class="small">（这是个数，约等于 1.718，但答案写 e − 1 就行。）</span></p>
+</div>
+
+<h3>例题 3</h3>
+<p>求 <span class="m">∫<sub>0</sub><sup>π</sup> sin x dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 原函数。</b><span class="m">sin x</span> 的原函数是 <span class="m">−cos x</span>（注意负号！）。</p>
+  <p><b>第 2 步 · 代。</b></p>
+  <div class="eq"><span class="m">= (−cos π) − (−cos 0)</span></div>
+  <p><b>第 3 步 · 算三角函数值。</b><span class="m">cos π = −1</span>，<span class="m">cos 0 = 1</span>：</p>
+  <div class="eq"><span class="m">= (−(−1)) − (−1) = 1 + 1 = 2</span></div>
+  <p><b>答案：</b>2。</p>
+  <p class="small">如果忘了负号，会算成 −2，整个题就错了。<b>sin 的积分有负号，一定要小心。</b></p>
+</div>
+
+<h3>例题 4（上限不是 1 的情况）</h3>
+<p>求 <span class="m">∫<sub>1</sub><sup>e</sup> (1/x) dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 原函数。</b><span class="m">1/x</span> 的原函数是 <span class="m">ln|x|</span>。这里 x &gt; 0，直接写 <span class="m">ln x</span>。</p>
+  <p><b>第 2 步 · 代。</b></p>
+  <div class="eq"><span class="m">= ln e − ln 1 = 1 − 0 = 1</span></div>
+  <p><b>答案：</b>1。<span class="small">（ln e = 1，ln 1 = 0，这两个要熟。）</span></p>
+</div>
+
+<h2>四、换元法的定积分：记得换上下限</h2>
+<p>如果定积分里需要换元，<b>上下限也要跟着换</b>，否则会算错。</p>
+
+<div class="box key">
+  <h4>两种安全的做法</h4>
+  <div class="template">
+    <div class="step"><div class="n">A</div><div class="what"><b>换元就换限</b><span>令 u = g(x)，把下限 a 代进 u 得新的下限，上限 b 代进 u 得新的上限，直接算完换回原变量（或直接在 u 下算）。</span></div></div>
+    <div class="step"><div class="n">B</div><div class="what"><b>先不定积分，换回来了再代原限</b><span>适合不太熟的时候，多写两步但不容易错。</span></div></div>
+  </div>
+</div>
+
+<h3>例题 5</h3>
+<p>求 <span class="m">∫<sub>0</sub><sup>1</sup> 2x·e<sup>x²</sup> dx</span>。</p>
+<div class="box example">
+  <p><b>第 1 步 · 令 u = x²，du = 2x dx。</b>这是例题 2（第 9 讲）里的凑微分。</p>
+  <p><b>第 2 步 · 换限。</b>下限 x = 0 时 <span class="m">u = 0² = 0</span>；上限 x = 1 时 <span class="m">u = 1² = 1</span>。很巧，还是 0 和 1。</p>
+  <div class="eq">= ∫<sub>0</sub><sup>1</sup> e<sup>u</sup> du</div>
+  <p><b>第 3 步 · 算。</b><span class="m">= e¹ − e⁰ = e − 1</span>。</p>
+  <p><b>答案：</b><span class="m">e − 1</span>。</p>
+</div>
+
+<h2>五、奇偶函数：对称区间的"白送分"</h2>
+<div class="box key">
+  <p>如果积分区间是 <span class="m">[−a, a]</span>（关于原点对称）：</p>
+  <ul>
+    <li><span class="m">f(x)</span> 是<b>奇函数</b>：<span class="m">∫<sub>−a</sub><sup>a</sup> f(x) dx = 0</span>（正负面积抵消）；</li>
+    <li><span class="m">f(x)</span> 是<b>偶函数</b>：<span class="m">∫<sub>−a</sub><sup>a</sup> f(x) dx = 2∫<sub>0</sub><sup>a</sup> f(x) dx</span>（左右一样，算一半乘 2）。</li>
+  </ul>
+</div>
+
+<h3>例题 6</h3>
+<p>求 <span class="m">∫<sub>−1</sub><sup>1</sup> x³ dx</span>。</p>
+<div class="box example">
+  <p><b>聪明做法：</b><span class="m">x³</span> 是奇函数，区间 <span class="m">[−1,1]</span> 对称，<b>答案直接是 0</b>。</p>
+  <p><b>验证：</b>原函数 <span class="m">x⁴/4</span>，代：<span class="m">(1/4) − (1/4) = 0</span>。对。</p>
+</div>
+
+<h2>六、练习（5 题）</h2>
+<ol class="practice">
+  <li>求 <span class="m">∫<sub>1</sub><sup>2</sup> x² dx</span>。</li>
+  <li>求 <span class="m">∫<sub>0</sub><sup>1</sup> e<sup>2x</sup> dx</span>。</li>
+  <li>求 <span class="m">∫<sub>0</sub><sup>1</sup> (x + 1) dx</span>。</li>
+  <li>求 <span class="m">∫<sub>−1</sub><sup>1</sup> x·cos x dx</span>。<span class="small muted">（提示：先判奇偶）</span></li>
+  <li>求 <span class="m">∫<sub>0</sub><sup>1</sup> x·e<sup>x²</sup> dx</span>。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>原函数 <span class="m">x³/3</span>。代：<span class="m">8/3 − 1/3 = 7/3</span>。<b>答案：7/3。</b></p>
+
+<p><b>第 2 题：</b><span class="m">e<sup>2x</sup></span> 的原函数是 <span class="m">e<sup>2x</sup>/2</span>（因为 (e<sup>2x</sup>/2)′ = e<sup>2x</sup>）。<br>
+代：<span class="m">(e²/2) − (e⁰/2) = e²/2 − 1/2 = (e² − 1)/2</span>。<b>答案：<span class="m">(e² − 1)/2</span>。</b></p>
+
+<p><b>第 3 题：</b>原函数 <span class="m">x²/2 + x</span>。代：<span class="m">(1/2 + 1) − 0 = 3/2</span>。<b>答案：3/2。</b></p>
+
+<p><b>第 4 题：</b><span class="m">x</span> 是奇函数，<span class="m">cos x</span> 是偶函数，奇 × 偶 = <b>奇函数</b>。区间 <span class="m">[−1,1]</span> 对称，所以积分为 <b>0</b>。<b>答案：0。</b></p>
+
+<p><b>第 5 题：</b>这是例题 5 去掉那个 2 的版本。令 <span class="m">u = x²</span>，<span class="m">du = 2x dx</span>，所以 <span class="m">x dx = du/2</span>。<br>
+<span class="m">∫<sub>0</sub><sup>1</sup> x e<sup>x²</sup> dx = (1/2)∫<sub>0</sub><sup>1</sup> e<sup>u</sup> du = (1/2)(e − 1)</span>。<br>
+<b>答案：</b><span class="m">(e − 1)/2</span>。</p>
+</details>
+
+<h2>七、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>定积分 = 面积 = 一个数；用"上限代入减下限代入"；原函数里 sin 积成 −cos 别丢负号；换元要换限；对称区间奇函数积分为 0。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson9.html">← 上一讲：不定积分</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：定积分求面积（大题）</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

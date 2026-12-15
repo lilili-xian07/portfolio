@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 4 讲 · 销售与收款业务的分录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson3.html">← 上一讲：生产与费用</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 4 讲 · 销售与收款</h1>
+<p class="muted">这一讲有一个"双黄蛋"：卖东西要写两笔分录，一笔记收入，一笔记成本。很多人只写一笔。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>会写"确认收入"和"结转成本"两笔分录；会处理现销、赊销、预收、退货、销售材料。</div>
+</div>
+
+<h2>一、卖东西，为什么要写两笔？</h2>
+<p>你卖出一件成本 60 元、售价 100 元的商品。会计要同时记两件事：</p>
+<div class="dc">
+  <div class="d"><b>第一笔：收入</b><br>你赚了 100 元（收入增加）。<br>同时要收钱或者别人欠你钱。</div>
+  <div class="c"><b>第二笔：成本</b><br>你交出去的商品成本是 60 元。<br>库存商品少了，成本增加了。</div>
+</div>
+<p>这就叫"<b>收入与成本配比</b>"：赚了这笔收入，就要同时承认为它付出的成本。这也是判断题爱考的点。</p>
+
+<div class="box key">
+  <h4>销售的固定三步</h4>
+  <div class="template">
+    <div class="step"><div class="n">1</div><div class="what"><b>确认收入</b><span>借：银行存款 / 应收账款　贷：主营业务收入（售价）、应交税费—应交增值税（销项税额）</span></div></div>
+    <div class="step"><div class="n">2</div><div class="what"><b>结转成本</b><span>借：主营业务成本　贷：库存商品（成本价）</span></div></div>
+    <div class="step"><div class="n">3</div><div class="what"><b>检查</b><span>收入是售价，成本是成本价，两者不一样，别抄错数。</span></div></div>
+  </div>
+</div>
+
+<h2>二、确认收入：三种收款方式</h2>
+
+<h3>情况 A：钱当场收了（现销）</h3>
+<div class="entry">
+  <div class="head">销售商品，款项已收存银行</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：银行存款</td><td class="debit">价 + 税</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：主营业务收入</td><td class="dash">—</td><td class="credit">价款</td></tr>
+    <tr><td class="sub">　　应交税费—应交增值税（销项税额）</td><td class="dash">—</td><td class="credit">税额</td></tr>
+  </table>
+</div>
+
+<h3>情况 B：货给了，钱没到（赊销）</h3>
+<div class="entry">
+  <div class="head">销售商品，款项未收</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：应收账款</td><td class="debit">价 + 税</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：主营业务收入</td><td class="dash">—</td><td class="credit">价款</td></tr>
+    <tr><td class="sub">　　应交税费—应交增值税（销项税额）</td><td class="dash">—</td><td class="credit">税额</td></tr>
+  </table>
+</div>
+
+<h3>情况 C：先收钱，后发货（预收）</h3>
+<p>先收到客户的钱时，你还欠人家货，所以是负债"<b>预收账款</b>"。发货了才转成收入。</p>
+<div class="entry">
+  <div class="head">先收定金</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：银行存款</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：预收账款</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+
+<div class="box tip">
+  <p><b>预收和预付，方向别搞反：</b></p>
+  <ul>
+    <li><b>预付账款</b>（资产）：我先付钱，别人欠我货。</li>
+    <li><b>预收账款</b>（负债）：我先收钱，我欠别人货。</li>
+  </ul>
+</div>
+
+<h2>三、完整例子，两笔一起写</h2>
+
+<h3>例题 1（现销 + 结转成本）</h3>
+<div class="box example">
+  <p><b>业务：</b>销售商品一批，售价 100,000 元，增值税 13,000 元，款项已存入银行。该批商品成本 60,000 元。</p>
+  <p><b>第 1 笔 · 确认收入。</b>收到 113,000，其中 100,000 是收入，13,000 是销项税。</p>
+  <div class="entry">
+    <div class="head">第 1 笔 · 确认销售收入</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：银行存款</td><td class="debit">113,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：主营业务收入</td><td class="dash">—</td><td class="credit">100,000</td></tr>
+      <tr><td class="sub">　　应交税费—应交增值税（销项税额）</td><td class="dash">—</td><td class="credit">13,000</td></tr>
+    </table>
+  </div>
+  <p><b>第 2 笔 · 结转成本。</b></p>
+  <div class="entry">
+    <div class="head">第 2 笔 · 结转销售成本</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：主营业务成本</td><td class="debit">60,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：库存商品</td><td class="dash">—</td><td class="credit">60,000</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>例题 2（赊销 + 结转成本）</h3>
+<div class="box example">
+  <p><b>业务：</b>销售商品一批，售价 50,000 元，增值税 6,500 元，款项尚未收到。该批商品成本 30,000 元。</p>
+  <div class="entry">
+    <div class="head">第 1 笔 · 确认收入（赊销）</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：应收账款</td><td class="debit">56,500</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：主营业务收入</td><td class="dash">—</td><td class="credit">50,000</td></tr>
+      <tr><td class="sub">　　应交税费—应交增值税（销项税额）</td><td class="dash">—</td><td class="credit">6,500</td></tr>
+    </table>
+  </div>
+  <div class="entry">
+    <div class="head">第 2 笔 · 结转成本</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：主营业务成本</td><td class="debit">30,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：库存商品</td><td class="dash">—</td><td class="credit">30,000</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>例题 3（预收 + 发货）</h3>
+<div class="box example">
+  <p><b>业务：</b>12 月 5 日预收客户货款 20,000 元存入银行；12 月 20 日发出商品，售价 30,000 元，增值税 3,900 元，余款已收。</p>
+  <p><b>12/5 · 收定金。</b></p>
+  <div class="entry">
+    <div class="head">12/5 · 预收货款</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：银行存款</td><td class="debit">20,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：预收账款</td><td class="dash">—</td><td class="credit">20,000</td></tr>
+    </table>
+  </div>
+  <p><b>12/20 · 发货，确认收入。</b>总应收 33,900，已经收了 20,000，还差 13,900。</p>
+  <div class="entry">
+    <div class="head">12/20 · 发出商品，确认收入</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：预收账款</td><td class="debit">20,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　银行存款</td><td class="debit">13,900</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：主营业务收入</td><td class="dash">—</td><td class="credit">30,000</td></tr>
+      <tr><td class="sub">　　应交税费—应交增值税（销项税额）</td><td class="dash">—</td><td class="credit">3,900</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>四、销售退回：怎么记就怎么冲</h2>
+<p>客户退货了，收入要减，成本要转回来。方法是：<b>哪一笔写错了，就把哪一笔反过来写</b>（金额用红字，或者反向做一笔）。</p>
+
+<h3>例题 4</h3>
+<div class="box example">
+  <p><b>业务：</b>上月销售的商品因质量问题被退回，售价 10,000 元，增值税 1,300 元，成本 6,000 元，已用银行存款退款。</p>
+  <div class="entry">
+    <div class="head">退回 · 冲减收入</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：主营业务收入</td><td class="debit">10,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　应交税费—应交增值税（销项税额）</td><td class="debit">1,300</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：银行存款</td><td class="dash">—</td><td class="credit">11,300</td></tr>
+    </table>
+  </div>
+  <div class="entry">
+    <div class="head">退回 · 转回成本</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：库存商品</td><td class="debit">6,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：主营业务成本</td><td class="dash">—</td><td class="credit">6,000</td></tr>
+    </table>
+  </div>
+  <p class="small">你看，就是把当初的两笔分录"倒着写"一遍。</p>
+</div>
+
+<h2>五、卖材料：其他业务收入</h2>
+<p>如果企业卖的不是主营的产品，而是多余的原材料，那就不算"主营业务收入"，而算"<b>其他业务收入</b>"，成本对应"<b>其他业务成本</b>"。</p>
+<div class="entry">
+  <div class="head">销售原材料</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：银行存款</td><td class="debit">价 + 税</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：其他业务收入</td><td class="dash">—</td><td class="credit">价款</td></tr>
+    <tr><td class="sub">　　应交税费—应交增值税（销项税额）</td><td class="dash">—</td><td class="credit">税额</td></tr>
+  </table>
+</div>
+<div class="entry">
+  <div class="head">同时结转材料成本</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：其他业务成本</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：原材料</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+
+<div class="box warn">
+  <h4>销售业务的三个"别搞错"</h4>
+  <ul>
+    <li><b>只写收入、忘写成本。</b>题目给了成本，就必须写结转成本那一笔。</li>
+    <li><b>把售价当成本。</b>收入用售价，成本用成本价，两个数不一样。</li>
+    <li><b>销项税记到借方。</b>销项税是"你替税务局收的"，记<b>贷方</b>。</li>
+  </ul>
+</div>
+
+<h2>六、练习（6 题）</h2>
+<ol class="practice">
+  <li>销售商品售价 80,000 元，增值税 10,400 元，款项存入银行。成本 50,000 元。写两笔分录。</li>
+  <li>销售商品售价 40,000 元，增值税 5,200 元，款项未收。成本 25,000 元。写两笔分录。</li>
+  <li>预收货款 15,000 元存入银行。</li>
+  <li>销售原材料一批，售价 5,000 元，增值税 650 元，款项已收。材料成本 3,000 元。</li>
+  <li>收到客户偿还的应收账款 20,000 元，存入银行。</li>
+  <li>销售商品售价 60,000 元，增值税 7,800 元，款项未收；成本 35,000 元。<b>后来客户退货，全部退回，已退款。</b>写退货的两笔分录。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：银行存款</td><td class="debit">90,400</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：主营业务收入</td><td class="dash">—</td><td class="credit">80,000</td></tr>
+  <tr><td class="sub">　　应交税费—应交增值税（销项税额）</td><td class="dash">—</td><td class="credit">10,400</td></tr>
+</table></div>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：主营业务成本</td><td class="debit">50,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：库存商品</td><td class="dash">—</td><td class="credit">50,000</td></tr>
+</table></div>
+
+<p><b>第 2 题：</b>款项未收 → 应收账款 45,200。</p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：应收账款</td><td class="debit">45,200</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：主营业务收入</td><td class="dash">—</td><td class="credit">40,000</td></tr>
+  <tr><td class="sub">　　应交税费—应交增值税（销项税额）</td><td class="dash">—</td><td class="credit">5,200</td></tr>
+</table></div>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：主营业务成本</td><td class="debit">25,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：库存商品</td><td class="dash">—</td><td class="credit">25,000</td></tr>
+</table></div>
+
+<p><b>第 3 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：银行存款</td><td class="debit">15,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：预收账款</td><td class="dash">—</td><td class="credit">15,000</td></tr>
+</table></div>
+
+<p><b>第 4 题：</b>卖材料 → 其他业务收入 / 其他业务成本。</p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：银行存款</td><td class="debit">5,650</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：其他业务收入</td><td class="dash">—</td><td class="credit">5,000</td></tr>
+  <tr><td class="sub">　　应交税费—应交增值税（销项税额）</td><td class="dash">—</td><td class="credit">650</td></tr>
+</table></div>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：其他业务成本</td><td class="debit">3,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：原材料</td><td class="dash">—</td><td class="credit">3,000</td></tr>
+</table></div>
+
+<p><b>第 5 题：</b>收回应收账款。</p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：银行存款</td><td class="debit">20,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：应收账款</td><td class="dash">—</td><td class="credit">20,000</td></tr>
+</table></div>
+
+<p><b>第 6 题：</b>退货，把当初两笔反过来写。</p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：主营业务收入</td><td class="debit">60,000</td><td class="dash">—</td></tr>
+  <tr><td class="acct">　　应交税费—应交增值税（销项税额）</td><td class="debit">7,800</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：银行存款</td><td class="dash">—</td><td class="credit">67,800</td></tr>
+</table></div>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：库存商品</td><td class="debit">35,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：主营业务成本</td><td class="dash">—</td><td class="credit">35,000</td></tr>
+</table></div>
+</details>
+
+<h2>七、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>销售 = 两笔：一笔"收入 + 销项税"，一笔"成本 ← 库存商品"。钱收了进银行，没收进应收账款，先收记预收账款。退货就反向冲回。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson3.html">← 上一讲：生产与费用</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <a href="lesson5.html">下一讲：利润与所得税 →</a>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

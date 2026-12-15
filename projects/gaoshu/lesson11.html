@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 11 讲 · 用定积分求面积（大题）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson10.html">← 上一讲：定积分</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 11 讲 · 用定积分求面积</h1>
+<p class="muted">这是考试里最稳定的一道大题。方法固定，四步走完，分数到手。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>会求"曲线下方"的面积；会求"两条曲线之间"的面积；知道什么时候要分段。</div>
+</div>
+
+<h2>一、最基础的情况：曲线 + x 轴</h2>
+<p>如果曲线在 x 轴<b>上方</b>（也就是 <span class="m">f(x) ≥ 0</span>），那么从 a 到 b 的面积就是：</p>
+<div class="eq"><span class="m">S = ∫<sub>a</sub><sup>b</sup> f(x) dx</span></div>
+<p>这就是上一讲的内容，不用多讲。</p>
+
+<div class="box warn">
+  <p><b>但如果曲线在 x 轴下方呢？</b>这时积分算出来是<b>负数</b>。面积不能是负数，所以要取绝对值，或者把它翻上来算：</p>
+  <div class="eq"><span class="m">S = ∫<sub>a</sub><sup>b</sup> |f(x)| dx</span></div>
+  <p>实际做题时，如果曲线<b>穿过</b> x 轴，就要在穿过的那个点<b>分段</b>，每段取正。</p>
+</div>
+
+<h2>二、两条曲线之间：上减下</h2>
+<p>如果一块区域被<b>两条曲线</b>夹着，上面一条是 <span class="m">y = f(x)</span>，下面一条是 <span class="m">y = g(x)</span>，那么面积是：</p>
+<div class="eq"><span class="m">S = ∫<sub>a</sub><sup>b</sup> [f(x) − g(x)] dx &nbsp;&nbsp;<span class="small muted">（上减下）</span></span></div>
+<p>这里 a、b 是两条曲线的<b>交点</b>横坐标。</p>
+
+<div class="box key">
+  <h4>四步固定套路</h4>
+  <div class="template">
+    <div class="step"><div class="n">1</div><div class="what"><b>联立两条曲线，求交点</b><span>让 f(x) = g(x)，解出 x，得到积分的上下限。</span></div></div>
+    <div class="step"><div class="n">2</div><div class="what"><b>判断谁在上面</b><span>在交点之间取一个测试数，代入两条式子，大的那条是"上"。</span></div></div>
+    <div class="step"><div class="n">3</div><div class="what"><b>写积分：上减下</b><span>S = ∫ (上 − 下) dx。</span></div></div>
+    <div class="step"><div class="n">4</div><div class="what"><b>算出来（用牛顿–莱布尼茨）</b><span>上限代入减下限代入。</span></div></div>
+  </div>
+</div>
+
+<h2>三、例题，一步一步来</h2>
+
+<h3>例题 1（抛物线和直线）</h3>
+<p>求曲线 <span class="m">y = x²</span> 与直线 <span class="m">y = x</span> 围成的图形的面积。</p>
+<div class="box example">
+  <p><b>第 1 步 · 求交点。</b>令两个式子相等：</p>
+  <div class="eq"><span class="m">x² = x &nbsp;⟹&nbsp; x² − x = 0 &nbsp;⟹&nbsp; x(x − 1) = 0 &nbsp;⟹&nbsp; x = 0 或 x = 1</span></div>
+  <p>所以积分从 0 到 1。</p>
+  <p><b>第 2 步 · 判断谁在上。</b>取中间的 <span class="m">x = 0.5</span>：</p>
+  <ul>
+    <li>直线：<span class="m">y = 0.5</span>；</li>
+    <li>抛物线：<span class="m">y = 0.5² = 0.25</span>。</li>
+  </ul>
+  <p>直线更高，所以<b>上 = x，下 = x²</b>。</p>
+  <p><b>第 3 步 · 写积分。</b></p>
+  <div class="eq"><span class="m">S = ∫<sub>0</sub><sup>1</sup> (x − x²) dx</span></div>
+  <p><b>第 4 步 · 算。</b>原函数：<span class="m">x²/2 − x³/3</span>。代：</p>
+  <div class="eq"><span class="m">(1/2 − 1/3) − 0 = <span class="frac"><span class="top">3 − 2</span><span class="bot">6</span></span> = <span class="frac"><span class="top">1</span><span class="bot">6</span></span></span></div>
+  <p><b>答案：</b><span class="m">1/6</span>。</p>
+</div>
+
+<h3>例题 2（抛物线和直线，交点不在 0）</h3>
+<p>求 <span class="m">y = x²</span> 与 <span class="m">y = 2x</span> 围成的面积。</p>
+<div class="box example">
+  <p><b>第 1 步 · 求交点。</b></p>
+  <div class="eq"><span class="m">x² = 2x &nbsp;⟹&nbsp; x² − 2x = 0 &nbsp;⟹&nbsp; x(x − 2) = 0 &nbsp;⟹&nbsp; x = 0 或 x = 2</span></div>
+  <p><b>第 2 步 · 谁在上？</b>取 <span class="m">x = 1</span>：直线 <span class="m">2</span>，抛物线 <span class="m">1</span>。直线在上。</p>
+  <p><b>第 3 步 · 积分。</b></p>
+  <div class="eq"><span class="m">S = ∫<sub>0</sub><sup>2</sup> (2x − x²) dx</span></div>
+  <p><b>第 4 步 · 算。</b>原函数 <span class="m">x² − x³/3</span>：</p>
+  <div class="eq"><span class="m">= (4 − 8/3) − 0 = <span class="frac"><span class="top">12 − 8</span><span class="bot">3</span></span> = <span class="frac"><span class="top">4</span><span class="bot">3</span></span></span></div>
+  <p><b>答案：</b><span class="m">4/3</span>。</p>
+</div>
+
+<h3>例题 3（曲线穿过 x 轴，要分段）</h3>
+<p>求 <span class="m">y = x² − 1</span> 在 <span class="m">[0, 2]</span> 上与 x 轴围成的面积。</p>
+<div class="box example">
+  <p><b>第 1 步 · 找曲线和 x 轴的交点。</b>令 <span class="m">y = 0</span>：</p>
+  <div class="eq"><span class="m">x² − 1 = 0 &nbsp;⟹&nbsp; x = ±1</span></div>
+  <p>在 <span class="m">[0,2]</span> 里只有 <span class="m">x = 1</span>。所以要在 x = 1 处<b>分段</b>。</p>
+  <p><b>第 2 步 · 判断每段在 x 轴上面还是下面。</b></p>
+  <ul>
+    <li>在 <span class="m">(0,1)</span> 里，比如 x = 0.5：<span class="m">0.25 − 1 = −0.75 &lt; 0</span>，在 x 轴<b>下方</b>；</li>
+    <li>在 <span class="m">(1,2)</span> 里，比如 x = 1.5：<span class="m">2.25 − 1 = 1.25 &gt; 0</span>，在 x 轴<b>上方</b>。</li>
+  </ul>
+  <p><b>第 3 步 · 分段写面积。</b>下方那段要"翻上来"（取相反数）：</p>
+  <div class="eq"><span class="m">S = ∫<sub>0</sub><sup>1</sup> (1 − x²) dx + ∫<sub>1</sub><sup>2</sup> (x² − 1) dx</span></div>
+  <p><b>第 4 步 · 分别算。</b></p>
+  <p>第一段：原函数 <span class="m">x − x³/3</span>，代：<span class="m">(1 − 1/3) − 0 = 2/3</span>。</p>
+  <p>第二段：原函数 <span class="m">x³/3 − x</span>，代：<span class="m">(8/3 − 2) − (1/3 − 1) = 2/3 − (−2/3) = 4/3</span>。</p>
+  <p>总：<span class="m">2/3 + 4/3 = 2</span>。</p>
+  <p><b>答案：</b>2。</p>
+  <p class="small">如果偷懒直接算 <span class="m">∫₀² (x²−1) dx = 8/3 − 2 = 2/3</span>，就错了——因为下面那块被算成负数抵消了。</p>
+</div>
+
+<h2>四、有时候"横着算"更方便</h2>
+<p>如果曲线是 <span class="m">x = g(y)</span> 这种形式（x 用 y 表示），可以改成对 y 积分：</p>
+<div class="eq"><span class="m">S = ∫<sub>c</sub><sup>d</sup> [右 − 左] dy</span></div>
+<p>考试里遇到"右侧一条、左侧一条"的图形，这样可以少算很多。知道有这么个工具就行。</p>
+
+<h2>五、练习（4 题）</h2>
+<ol class="practice">
+  <li>求 <span class="m">y = x²</span> 与 <span class="m">y = x³</span> 在 <span class="m">[0,1]</span> 上围成的面积。</li>
+  <li>求 <span class="m">y = e<sup>x</sup></span> 与 x 轴、<span class="m">x = 0</span>、<span class="m">x = 1</span> 围成的面积。</li>
+  <li>求 <span class="m">y = ln x</span> 与 x 轴、<span class="m">x = e</span> 围成的面积。<span class="small muted">（提示：用第 9 讲的 ∫ln x dx，积分区间是 [1, e]）</span></li>
+  <li>求曲线 <span class="m">y = x²</span> 和直线 <span class="m">y = x</span> 围成的面积，<b>但只取 x 在 [0, 2] 里的那一部分</b>。<span class="small muted">（这题交点在中间，要分段；先画个草图再动笔）</span></li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b>交点：<span class="m">x² = x³</span>，得 <span class="m">x²(1 − x) = 0</span>，x = 0 或 1。<br>
+谁在上？取 x = 0.5：<span class="m">x² = 0.25</span>，<span class="m">x³ = 0.125</span>，所以 x² 在上。<br>
+<span class="m">S = ∫₀¹ (x² − x³) dx = [x³/3 − x⁴/4]₀¹ = 1/3 − 1/4 = 1/12</span>。<br>
+<b>答案：1/12。</b></p>
+
+<p><b>第 2 题：</b>e<sup>x</sup> 始终在 x 轴上方，直接积：<br>
+<span class="m">S = ∫₀¹ e<sup>x</sup> dx = e − 1</span>。<br>
+<b>答案：</b><span class="m">e − 1</span>。</p>
+
+<p><b>第 3 题：</b>ln x 与 x 轴的交点是 <span class="m">x = 1</span>（因为 ln 1 = 0）。所以围成的区域是 <span class="m">x ∈ [1, e]</span> 里、曲线下方那块。<br>
+<span class="m">S = ∫₁<sup>e</sup> ln x dx = [x ln x − x]₁<sup>e</sup></span>。<br>
+代上限：<span class="m">e·ln e − e = e·1 − e = 0</span>；<br>
+代下限：<span class="m">1·ln 1 − 1 = 0 − 1 = −1</span>。<br>
+<span class="m">S = 0 − (−1) = 1</span>。<br>
+<b>答案：1。</b></p>
+
+<p><b>第 4 题：</b>这题的关键是看清区域长什么样：<b>两条曲线在 x = 0 和 x = 1 相交</b>，而题目只让我们看 <span class="m">[0,2]</span> 里的那部分。<br>
+在 <span class="m">x ∈ (0,1)</span> 里，<span class="m">x &gt; x²</span>（比如 0.5 &gt; 0.25），直线在上；<br>
+在 <span class="m">x ∈ (1,2)</span> 里，<span class="m">x² &gt; x</span>（比如 4 &gt; 2），抛物线在上。<br>
+所以"被两条曲线夹住"的区域，从 0 到 2 其实分成两块，<b>要分段</b>：</p>
+<div class="eq"><span class="m">S = ∫<sub>0</sub><sup>1</sup>(x − x²)dx + ∫<sub>1</sub><sup>2</sup>(x² − x)dx</span></div>
+<p>第一段：<span class="m">[x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6</span>。</p>
+<p>第二段：<span class="m">[x³/3 − x²/2]₁² = (8/3 − 2) − (1/3 − 1/2) = 2/3 − (−1/6) = 2/3 + 1/6 = 5/6</span>。</p>
+<p>合计：<span class="m">1/6 + 5/6 = 1</span>。<br>
+<b>答案：1。</b></p>
+<p class="small">教训：<b>先画草图、看清哪条在上</b>，比闷头算重要得多。如果一开始不分段、直接算 <span class="m">∫₀²(x − x²)dx</span>，会得到 <span class="m">−2/3</span>，一看是负数就该警觉"我漏了分段"。</p>
+</details>
+
+<h2>六、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>求面积四步：找交点定上下限 → 判断谁在上 → 写"上减下"的积分 → 用牛顿–莱布尼茨算。曲线穿过 x 轴就分段，下面那段取相反数。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson10.html">← 上一讲：定积分</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <span class="muted">下一讲：模拟卷</span>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

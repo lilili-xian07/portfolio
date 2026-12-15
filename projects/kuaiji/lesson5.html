@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 5 讲 · 利润、所得税与利润分配</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson4.html">← 上一讲：销售与收款</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 5 讲 · 利润与利润分配</h1>
+<p class="muted">前面四讲讲的全是"一件事一件事地记"。这一讲把它们汇总起来，算出一个数：这个月到底赚了多少。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>会算营业利润、利润总额、净利润；会写结转收入、结转费用、计提所得税、提取盈余公积的分录。</div>
+</div>
+
+<h2>一、利润分三层，一层一层往下减</h2>
+<div class="box key">
+  <table>
+    <tr><th class="l">层次</th><th class="l">怎么算</th><th class="l">大白话</th></tr>
+    <tr><td class="l"><b>营业利润</b></td><td class="l">营业收入 − 营业成本 − 期间费用（管理/销售/财务）− 税金及附加 ± 其他</td><td class="l">"做生意"本身赚的</td></tr>
+    <tr><td class="l"><b>利润总额</b></td><td class="l">营业利润 + 营业外收入 − 营业外支出</td><td class="l">加上"意外之财"，减掉"意外之损"</td></tr>
+    <tr><td class="l"><b>净利润</b></td><td class="l">利润总额 − 所得税费用</td><td class="l">最后真正落到口袋里的</td></tr>
+  </table>
+</div>
+
+<div class="box tip">
+  <p><b>三个词的位置：</b></p>
+  <ul>
+    <li><b>期间费用</b> = 管理费用 + 销售费用 + 财务费用（不进产品成本，直接减利润）。</li>
+    <li><b>营业外收入</b>：比如收到捐赠、罚款收入。和正常经营没关系。</li>
+    <li><b>营业外支出</b>：比如罚款支出、捐赠支出、非常损失。</li>
+  </ul>
+</div>
+
+<div class="box example">
+  <h4>先算一个数（不写分录，先练算式）</h4>
+  <p>某企业本月：主营业务收入 200,000，主营业务成本 120,000，管理费用 20,000，销售费用 10,000，财务费用 5,000，营业外收入 3,000，营业外支出 2,000。所得税税率 25%。</p>
+  <p><b>营业利润</b> = 200,000 − 120,000 − 20,000 − 10,000 − 5,000 = <b>45,000</b></p>
+  <p><b>利润总额</b> = 45,000 + 3,000 − 2,000 = <b>46,000</b></p>
+  <p><b>所得税</b> = 46,000 × 25% = <b>11,500</b></p>
+  <p><b>净利润</b> = 46,000 − 11,500 = <b>34,500</b></p>
+</div>
+
+<h2>二、期末结转：把收入和费用"倒进"本年利润</h2>
+<p>收入类和费用类账户，平时是"一月一月累积"的。到了月底，要把它们<b>清零</b>，全部倒进"<b>本年利润</b>"这个"大锅"里，滚出来的就是利润。</p>
+
+<div class="box key">
+  <h4>记住"本年利润"的方向</h4>
+  <ul>
+    <li><b>收入转进来</b> → 记本年利润的<b>贷方</b>（收入让利润变大，和收入同方向）。</li>
+    <li><b>费用转进来</b> → 记本年利润的<b>借方</b>（费用让利润变小）。</li>
+    <li>最后看余额：<b>贷方余额 = 赚了；借方余额 = 亏了。</b></li>
+  </ul>
+</div>
+
+<h3>模板 1：结转收入</h3>
+<div class="entry">
+  <div class="head">把收入类科目转入本年利润</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：主营业务收入</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="acct">　　其他业务收入</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="acct">　　营业外收入</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：本年利润</td><td class="dash">—</td><td class="credit">合计</td></tr>
+  </table>
+</div>
+<p class="small">看懂了没：收入账户本来余额在贷方，现在从借方把它"转走"，它就清零了；转到本年利润的贷方。</p>
+
+<h3>模板 2：结转费用</h3>
+<div class="entry">
+  <div class="head">把费用类科目转入本年利润</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：本年利润</td><td class="debit">合计</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：主营业务成本</td><td class="dash">—</td><td class="credit">×××</td></tr>
+    <tr><td class="sub">　　管理费用 / 销售费用 / 财务费用</td><td class="dash">—</td><td class="credit">×××</td></tr>
+    <tr><td class="sub">　　营业外支出</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+
+<h2>三、计提所得税</h2>
+<p>算出利润总额后，要按税率交所得税。这笔钱先"欠着"，所以贷方是"应交税费"。</p>
+<div class="entry">
+  <div class="head">计提所得税</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：所得税费用</td><td class="debit">税额</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：应交税费—应交所得税</td><td class="dash">—</td><td class="credit">税额</td></tr>
+  </table>
+</div>
+
+<div class="box warn">
+  <p><b>关键：所得税算的是"利润总额"，不是"净利润"。</b>顺序是：先算利润总额 → 乘税率 → 得到所得税 → 利润总额减所得税才是净利润。<b>别拿净利润去乘税率。</b></p>
+</div>
+
+<h3>所得税也要转进本年利润</h3>
+<div class="entry">
+  <div class="head">结转所得税费用</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：本年利润</td><td class="debit">税额</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：所得税费用</td><td class="dash">—</td><td class="credit">税额</td></tr>
+  </table>
+</div>
+<p class="small">转完之后，"本年利润"的贷方余额就是<b>净利润</b>。</p>
+
+<h2>四、完整走一遍（接前面的例子）</h2>
+<div class="box example">
+  <p><b>已知：</b>主营业务收入 200,000，主营业务成本 120,000，管理费用 20,000，销售费用 10,000，财务费用 5,000，营业外收入 3,000，营业外支出 2,000，所得税 11,500。</p>
+
+  <p><b>第 1 步 · 结转收入。</b>收入合计 = 200,000 + 3,000 = 203,000。</p>
+  <div class="entry">
+    <div class="head">结转各项收入</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：主营业务收入</td><td class="debit">200,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　营业外收入</td><td class="debit">3,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：本年利润</td><td class="dash">—</td><td class="credit">203,000</td></tr>
+    </table>
+  </div>
+
+  <p><b>第 2 步 · 结转费用。</b>费用合计 = 120,000 + 20,000 + 10,000 + 5,000 + 2,000 = 157,000。</p>
+  <div class="entry">
+    <div class="head">结转各项成本费用</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：本年利润</td><td class="debit">157,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：主营业务成本</td><td class="dash">—</td><td class="credit">120,000</td></tr>
+      <tr><td class="sub">　　管理费用</td><td class="dash">—</td><td class="credit">20,000</td></tr>
+      <tr><td class="sub">　　销售费用</td><td class="dash">—</td><td class="credit">10,000</td></tr>
+      <tr><td class="sub">　　财务费用</td><td class="dash">—</td><td class="credit">5,000</td></tr>
+      <tr><td class="sub">　　营业外支出</td><td class="dash">—</td><td class="credit">2,000</td></tr>
+    </table>
+  </div>
+
+  <p><b>第 3 步 · 看此时的本年利润余额。</b>贷方 203,000，借方 157,000，余额在贷方：</p>
+  <div class="eq">203,000 − 157,000 = 46,000（就是利润总额）</div>
+
+  <p><b>第 4 步 · 计提所得税。</b>46,000 × 25% = 11,500。</p>
+  <div class="entry">
+    <div class="head">计提所得税</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：所得税费用</td><td class="debit">11,500</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：应交税费—应交所得税</td><td class="dash">—</td><td class="credit">11,500</td></tr>
+    </table>
+  </div>
+
+  <p><b>第 5 步 · 结转所得税。</b></p>
+  <div class="entry">
+    <div class="head">结转所得税费用</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：本年利润</td><td class="debit">11,500</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：所得税费用</td><td class="dash">—</td><td class="credit">11,500</td></tr>
+    </table>
+  </div>
+
+  <p><b>第 6 步 · 本年利润最终余额。</b></p>
+  <div class="eq">46,000 − 11,500 = 34,500（净利润）</div>
+</div>
+
+<h2>五、利润分配：赚的钱怎么分</h2>
+<p>赚了钱，要先留一部分在公司（<b>盈余公积</b>），剩下的才能分给老板（<b>应付股利</b>）。</p>
+
+<div class="box key">
+  <div class="eq">法定盈余公积 = 净利润 × 10%</div>
+  <p class="small">考试里常写"按净利润的 10% 提取法定盈余公积"，照这个式子算就行。</p>
+</div>
+
+<h3>模板 3：提取盈余公积</h3>
+<div class="entry">
+  <div class="head">提取法定盈余公积</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：利润分配—提取法定盈余公积</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：盈余公积—法定盈余公积</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+
+<h3>模板 4：宣告分配现金股利</h3>
+<div class="entry">
+  <div class="head">宣告发放现金股利</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：利润分配—应付现金股利</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：应付股利</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+
+<h3>例题（接着 34,500 的净利润）</h3>
+<div class="box example">
+  <p>净利润 34,500，按 10% 提取盈余公积：34,500 × 10% = 3,450。</p>
+  <div class="entry">
+    <div class="head">提取法定盈余公积</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：利润分配—提取法定盈余公积</td><td class="debit">3,450</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：盈余公积—法定盈余公积</td><td class="dash">—</td><td class="credit">3,450</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="box warn">
+  <h4>这一讲最容易错的四处</h4>
+  <ul>
+    <li><b>拿净利润去乘所得税税率。</b>要用利润总额乘。</li>
+    <li><b>结转收入的方向写反。</b>收入转到本年利润的<b>贷方</b>。</li>
+    <li><b>忘了结转所得税费用。</b>计提只是第一步，还要把它也转进本年利润。</li>
+    <li><b>盈余公积按利润总额提。</b>要按<b>净利润</b>提。</li>
+  </ul>
+</div>
+
+<h2>六、练习（5 题）</h2>
+<ol class="practice">
+  <li>主营业务收入 150,000，主营业务成本 90,000，管理费用 15,000，销售费用 8,000，财务费用 2,000，营业外收入 5,000，营业外支出 1,000。求营业利润、利润总额、所得税（25%）、净利润。</li>
+  <li>写出第 1 题"结转各项收入"的分录。</li>
+  <li>写出第 1 题"结转各项成本费用"的分录。</li>
+  <li>写出计提所得税和结转所得税费用的分录。</li>
+  <li>按第 1 题净利润提取 10% 法定盈余公积，写分录。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b><br>
+营业利润 = 150,000 − 90,000 − 15,000 − 8,000 − 2,000 = <b>35,000</b>；<br>
+利润总额 = 35,000 + 5,000 − 1,000 = <b>39,000</b>；<br>
+所得税 = 39,000 × 25% = <b>9,750</b>；<br>
+净利润 = 39,000 − 9,750 = <b>29,250</b>。</p>
+
+<p><b>第 2 题：</b>收入合计 = 150,000 + 5,000 = 155,000。</p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：主营业务收入</td><td class="debit">150,000</td><td class="dash">—</td></tr>
+  <tr><td class="acct">　　营业外收入</td><td class="debit">5,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：本年利润</td><td class="dash">—</td><td class="credit">155,000</td></tr>
+</table></div>
+
+<p><b>第 3 题：</b>费用合计 = 90,000 + 15,000 + 8,000 + 2,000 + 1,000 = 116,000。</p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：本年利润</td><td class="debit">116,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：主营业务成本</td><td class="dash">—</td><td class="credit">90,000</td></tr>
+  <tr><td class="sub">　　管理费用</td><td class="dash">—</td><td class="credit">15,000</td></tr>
+  <tr><td class="sub">　　销售费用</td><td class="dash">—</td><td class="credit">8,000</td></tr>
+  <tr><td class="sub">　　财务费用</td><td class="dash">—</td><td class="credit">2,000</td></tr>
+  <tr><td class="sub">　　营业外支出</td><td class="dash">—</td><td class="credit">1,000</td></tr>
+</table></div>
+
+<p><b>第 4 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：所得税费用</td><td class="debit">9,750</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：应交税费—应交所得税</td><td class="dash">—</td><td class="credit">9,750</td></tr>
+</table></div>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：本年利润</td><td class="debit">9,750</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：所得税费用</td><td class="dash">—</td><td class="credit">9,750</td></tr>
+</table></div>
+
+<p><b>第 5 题：</b>净利润 29,250 × 10% = 2,925。</p>
+<div class="entry"><table>
+  <tr><th class="l">借 / 贷</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：利润分配—提取法定盈余公积</td><td class="debit">2,925</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：盈余公积—法定盈余公积</td><td class="dash">—</td><td class="credit">2,925</td></tr>
+</table></div>
+</details>
+
+<h2>七、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>收入转本年利润的贷方，费用转借方；结转后余额是利润总额；利润总额 × 税率 = 所得税，再转进本年利润；剩下的就是净利润。盈余公积按净利润的 10% 提。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson4.html">← 上一讲：销售与收款</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <a href="lesson6.html">下一讲：凭证与试算平衡 →</a>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>

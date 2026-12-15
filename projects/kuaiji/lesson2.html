@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 2 讲 · 筹资与采购业务的分录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topnav">
+  <a href="index.html">← 总目录</a>
+  <a href="lesson1.html">← 上一讲：T 字账</a>
+  <a href="plan.html">学习计划</a>
+</div>
+
+<h1>第 2 讲 · 筹资与采购</h1>
+<p class="muted">从这一讲开始，正式写业务题。这一讲的业务很固定，把模板记住就能套。</p>
+
+<div class="goal">
+  <div class="big">今天的目标</div>
+  <div>会写"老板投钱、向银行借钱、买材料、买设备"这四类分录；搞懂增值税的进项税怎么处理。</div>
+</div>
+
+<h2>一、企业开张第一件事：筹钱</h2>
+<p>公司要运转，先得有钱。钱的来源只有两种：<b>老板投的</b>，和<b>借来的</b>。</p>
+
+<div class="box key">
+  <table>
+    <tr><th class="l">来源</th><th class="l">科目</th><th class="l">类别</th><th class="l">增加记</th></tr>
+    <tr><td class="l">老板投入的资本</td><td class="l">实收资本</td><td class="l">所有者权益</td><td class="l">贷方</td></tr>
+    <tr><td class="l">借来要还的（1 年内）</td><td class="l">短期借款</td><td class="l">负债</td><td class="l">贷方</td></tr>
+    <tr><td class="l">借来要还的（1 年以上）</td><td class="l">长期借款</td><td class="l">负债</td><td class="l">贷方</td></tr>
+  </table>
+</div>
+
+<h3>模板 1：收到老板投资</h3>
+<div class="entry">
+  <div class="head">通用模板 · 收到投资款存入银行</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：银行存款</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：实收资本</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+<p class="small">如果老板投的是<b>设备、材料</b>而不是钱，借方就写"固定资产"或"原材料"，贷方还是"实收资本"。</p>
+
+<h3>例题 1（投资 + 实物投资）</h3>
+<div class="box example">
+  <p><b>业务 A：</b>收到甲公司投入现金 200,000 元，存入银行。</p>
+  <div class="entry">
+    <div class="head">业务 A</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：银行存款</td><td class="debit">200,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：实收资本</td><td class="dash">—</td><td class="credit">200,000</td></tr>
+    </table>
+  </div>
+  <p><b>业务 B：</b>收到乙公司投入一台设备，双方确认价值 80,000 元。</p>
+  <div class="entry">
+    <div class="head">业务 B</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：固定资产</td><td class="debit">80,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：实收资本</td><td class="dash">—</td><td class="credit">80,000</td></tr>
+    </table>
+  </div>
+  <p class="small">固定资产（资产）增加 → 借方；实收资本（权益）增加 → 贷方。</p>
+</div>
+
+<h3>模板 2：向银行借款</h3>
+<div class="entry">
+  <div class="head">通用模板 · 借入短期借款</div>
+  <table>
+    <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+    <tr><td class="acct">借：银行存款</td><td class="debit">×××</td><td class="dash">—</td></tr>
+    <tr><td class="sub">贷：短期借款</td><td class="dash">—</td><td class="credit">×××</td></tr>
+  </table>
+</div>
+
+<h2>二、花钱买东西：采购业务</h2>
+<p>采购会遇到两个新科目，先认识一下：</p>
+<div class="dc">
+  <div class="d"><b>原材料</b>（资产）<br>买来做产品用的材料。买进来 → 增加 → 借方。</div>
+  <div class="c"><b>固定资产</b>（资产）<br>买来长期用的设备、房子。买进来 → 增加 → 借方。</div>
+</div>
+
+<h3>最重要的一点：增值税怎么处理</h3>
+<p>买材料时，付出去的钱里有一部分是<b>增值税</b>。这部分钱<b>不算材料的成本</b>，要单独记到"应交税费"里。</p>
+
+<div class="box key">
+  <h4>两个词，记住就行</h4>
+  <ul>
+    <li><b>进项税额</b>：买东西时付的税。<b>记在"应交税费"的借方</b>（相当于税务局欠你的，以后能抵）。</li>
+    <li><b>销项税额</b>：卖东西时收的税。<b>记在"应交税费"的贷方</b>（相当于你欠税务局的，以后要交）。</li>
+  </ul>
+  <p><b>直觉理解：</b>买东西的税是"我先垫的"，记借方；卖东西的税是"我替税务局收的"，记贷方。</p>
+</div>
+
+<div class="box warn">
+  <p><b>考题里如果写了"不考虑增值税"，就当没有税，别自己加。</b>如果题目给了"增值税税率 13%"，那就要把税算出来单独记。这个细节丢分的人特别多。</p>
+</div>
+
+<h3>例题 2（买材料，带增值税）</h3>
+<div class="box example">
+  <p><b>业务：</b>购入原材料一批，价款 100,000 元，增值税税额 13,000 元，材料已验收入库，货款已用银行存款支付。</p>
+  <p><b>第 1 步 · 拆钱。</b>一共付出去 <span class="eq">100,000 + 13,000 = 113,000</span></p>
+  <p><b>第 2 步 · 定科目。</b></p>
+  <ul>
+    <li>原材料（资产）增加 100,000 → 借方；</li>
+    <li>应交税费—应交增值税（进项税额）增加 13,000 → 借方；</li>
+    <li>银行存款（资产）减少 113,000 → 贷方。</li>
+  </ul>
+  <div class="entry">
+    <div class="head">购入原材料，货款已付</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：原材料</td><td class="debit">100,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　应交税费—应交增值税（进项税额）</td><td class="debit">13,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：银行存款</td><td class="dash">—</td><td class="credit">113,000</td></tr>
+    </table>
+  </div>
+  <p class="small">这里出现了"一借多贷"：借方两个科目，贷方一个科目。<b>只要借方合计 = 贷方合计，就是对的。</b></p>
+</div>
+
+<h3>例题 3（买设备 + 暂欠款）</h3>
+<div class="box example">
+  <p><b>业务：</b>购入不需要安装的设备一台，价款 50,000 元，增值税 6,500 元，款项尚未支付。</p>
+  <p><b>第 1 步 · 定科目。</b></p>
+  <ul>
+    <li>固定资产（资产）增加 50,000 → 借方；</li>
+    <li>进项税额 6,500 → 借方；</li>
+    <li>应付账款（负债）增加 56,500 → 贷方。</li>
+  </ul>
+  <div class="entry">
+    <div class="head">购入设备，款项未付</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：固定资产</td><td class="debit">50,000</td><td class="dash">—</td></tr>
+      <tr><td class="acct">　　应交税费—应交增值税（进项税额）</td><td class="debit">6,500</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：应付账款</td><td class="dash">—</td><td class="credit">56,500</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>例题 4（付定金 / 预付账款）</h3>
+<div class="box example">
+  <p><b>业务：</b>按合同预付材料款 30,000 元，材料尚未收到。</p>
+  <p><b>关键：</b>钱付了，货没到。这时候钱变成了"<b>对方欠我一批货</b>"，所以记"预付账款"（资产）。</p>
+  <div class="entry">
+    <div class="head">预付材料款，材料未到</div>
+    <table>
+      <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+      <tr><td class="acct">借：预付账款</td><td class="debit">30,000</td><td class="dash">—</td></tr>
+      <tr><td class="sub">贷：银行存款</td><td class="dash">—</td><td class="credit">30,000</td></tr>
+    </table>
+  </div>
+  <p class="small">等货到了，再把"预付账款"转成"原材料"，进项税单独记。这一步第 3 讲还会遇到。</p>
+</div>
+
+<div class="box tip">
+  <h4>采购业务的一句话心法</h4>
+  <p>买东西时，问自己三个问题：</p>
+  <ol>
+    <li><b>买的是什么？</b>材料 → 原材料；设备 → 固定资产。</li>
+    <li><b>有没有增值税？</b>有，就单独加一行"应交税费—应交增值税（进项税额）"。</li>
+    <li><b>钱付了吗？</b>付了 → 银行存款；没付 → 应付账款；先付定金 → 预付账款。</li>
+  </ol>
+</div>
+
+<h2>三、练习（6 题）</h2>
+<ol class="practice">
+  <li>收到投资者投入现金 150,000 元存入银行。</li>
+  <li>从银行借入短期借款 80,000 元存入银行。</li>
+  <li>购入原材料价款 60,000 元，增值税 7,800 元，货款已用银行存款支付。</li>
+  <li>购入不需要安装的设备一台 40,000 元，增值税 5,200 元，款项尚未支付。</li>
+  <li>预付材料款 20,000 元，材料尚未收到。</li>
+  <li>收到投资者投入原材料一批，价值 30,000 元（不考虑增值税）。</li>
+</ol>
+
+<details class="answer">
+<summary>点击查看答案（先做完再看！）</summary>
+
+<p><b>第 1 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：银行存款</td><td class="debit">150,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：实收资本</td><td class="dash">—</td><td class="credit">150,000</td></tr>
+</table></div>
+
+<p><b>第 2 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：银行存款</td><td class="debit">80,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：短期借款</td><td class="dash">—</td><td class="credit">80,000</td></tr>
+</table></div>
+
+<p><b>第 3 题：</b>原材料 60,000、进项税 7,800，共付 67,800。</p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：原材料</td><td class="debit">60,000</td><td class="dash">—</td></tr>
+  <tr><td class="acct">　　应交税费—应交增值税（进项税额）</td><td class="debit">7,800</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：银行存款</td><td class="dash">—</td><td class="credit">67,800</td></tr>
+</table></div>
+
+<p><b>第 4 题：</b>固定资产 40,000、进项税 5,200，共欠 45,200。</p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：固定资产</td><td class="debit">40,000</td><td class="dash">—</td></tr>
+  <tr><td class="acct">　　应交税费—应交增值税（进项税额）</td><td class="debit">5,200</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：应付账款</td><td class="dash">—</td><td class="credit">45,200</td></tr>
+</table></div>
+
+<p><b>第 5 题：</b></p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：预付账款</td><td class="debit">20,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：银行存款</td><td class="dash">—</td><td class="credit">20,000</td></tr>
+</table></div>
+
+<p><b>第 6 题：</b>原材料（资产）增加 → 借；实收资本（权益）增加 → 贷。</p>
+<div class="entry"><table>
+  <tr><th class="l">会计科目</th><th>借方</th><th>贷方</th></tr>
+  <tr><td class="acct">借：原材料</td><td class="debit">30,000</td><td class="dash">—</td></tr>
+  <tr><td class="sub">贷：实收资本</td><td class="dash">—</td><td class="credit">30,000</td></tr>
+</table></div>
+</details>
+
+<h2>四、今天的一句话总结</h2>
+<div class="box key">
+  <p><b>筹钱：钱进来记银行存款借方，来源写实收资本/短期借款贷方。买东西：材料写原材料、设备写固定资产；有税的单独写进项税额（借方）；钱付了写银行存款，没付写应付账款，先付写预付账款。</b></p>
+</div>
+
+<div class="footer">
+  <a href="lesson1.html">← 上一讲：T 字账</a> &nbsp;|&nbsp; <a href="index.html">总目录</a> &nbsp;|&nbsp; <a href="lesson3.html">下一讲：生产与费用 →</a>
+</div>
+
+</div>
+<button class="printbtn" onclick="window.print()">打印 / 存 PDF</button>
+</body>
+</html>
