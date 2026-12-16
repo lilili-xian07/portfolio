@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1324">
+  <meta name="description" content="《别打招呼！》——45 秒，按住下楼、松手就停，从 28 楼冲到 1 楼打卡。每局的邻居顺序和节奏都不一样。">
+  <link rel="canonical" href="https://lilili-xian07.github.io/portfolio/projects/bie-dazhaohu/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="L1X1an 的作品集">
+  <meta property="og:title" content="别打招呼！｜幸福里 7 号楼楼梯大逃亡">
+  <meta property="og:description" content="电梯坏了，8:59 的你还困在 28 楼。45 秒按住下楼、松手就停，在邻居回头前冲下去。一个按钮的小游戏，手机也能玩。">
+  <meta property="og:url" content="https://lilili-xian07.github.io/portfolio/projects/bie-dazhaohu/index.html">
+  <meta property="og:image" content="https://lilili-xian07.github.io/portfolio/assets/bie-dazhaohu-cover.webp">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="400">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="别打招呼！｜幸福里 7 号楼楼梯大逃亡">
+  <meta name="twitter:description" content="电梯坏了，8:59 的你还困在 28 楼。45 秒按住下楼、松手就停，在邻居回头前冲下去。一个按钮的小游戏，手机也能玩。">
+  <meta name="twitter:image" content="https://lilili-xian07.github.io/portfolio/assets/bie-dazhaohu-cover.webp">
+  <title>别打招呼！｜幸福里 7 号楼楼梯大逃亡</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage" data-screen="start" data-gaze="safe" data-paused="0" aria-label="《别打招呼！》一个关于早高峰楼梯的游戏">
+  <canvas id="game" width="720" height="1280" aria-hidden="true"></canvas>
+  <div id="scrim" class="scrim"></div>
+
+  <header class="hud" aria-label="本局信息">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>7</span></div>
+      <div class="brand-copy"><strong>幸福里 7 号楼</strong><small>早高峰 · 08:59</small></div>
+    </div>
+    <div class="clock" id="clockBox">
+      <span class="clock-label">距 9:00 打卡</span>
+      <div class="clock-main"><strong id="clock">45</strong><span>秒</span></div>
+    </div>
+    <div class="where">
+      <div class="floor-line"><strong id="floor">28</strong><span>F</span></div>
+      <small id="floorSub">还剩 27 层</small>
+      <div class="score-line"><span>连下 <b id="combo">0</b> 层</span><span>得分 <b id="score">0</b></span></div>
+    </div>
+  </header>
+
+  <div class="sys-buttons">
+    <button id="pauseBtn" class="sys-btn" type="button" aria-label="暂停游戏" title="暂停（P）">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="11" y="12" width="12" height="32" rx="3" fill="currentColor"/><rect x="33" y="12" width="12" height="32" rx="3" fill="currentColor"/></svg>
+    </button>
+    <button id="muteBtn" class="sys-btn" type="button" aria-label="关闭声音" title="声音（M）" data-on="true">
+      <svg class="ico-sound" viewBox="0 0 56 56" aria-hidden="true"><path d="M7 22h10l12-10v32L17 34H7z" fill="currentColor"/><path d="M36 20c4 4 4 12 0 16M42 14c8 8 8 20 0 28" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+      <svg class="ico-muted" viewBox="0 0 56 56" aria-hidden="true"><path d="M7 22h10l12-10v32L17 34H7z" fill="currentColor"/><path d="M36 22l12 12M48 22L36 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div id="gazeBanner" class="gaze-banner safe" role="status" aria-live="polite">
+    <div class="gaze-icon" aria-hidden="true">
+      <svg class="ico-eye" viewBox="0 0 64 48"><path d="M3 24C13 8 24 4 32 4s19 4 29 20c-10 16-21 20-29 20S13 40 3 24Z" fill="#fff2d5" stroke="#11192b" stroke-width="5"/><circle cx="32" cy="24" r="12" fill="#11192b"/><circle cx="27" cy="19" r="4" fill="#fff2d5"/></svg>
+      <svg class="ico-note" viewBox="0 0 48 56"><path d="M18 40V9l25-5v31" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="12" cy="43" rx="10" ry="8" fill="currentColor"/><ellipse cx="37" cy="36" rx="10" ry="8" fill="currentColor"/></svg>
+    </div>
+    <div class="gaze-copy"><strong id="gazeTitle">快走！没在看你</strong><span id="gazeSub">趁现在没看你，按住下楼</span></div>
+  </div>
+
+  <div id="comboPop" class="combo-pop" hidden>连下 2 层！</div>
+
+  <div id="chatBox" class="chat-box" hidden aria-live="assertive">
+    <div class="chat-mark" aria-hidden="true">!</div>
+    <div class="chat-copy"><strong id="chatHead">被拉住了！</strong><p id="chatLine"></p></div>
+    <span id="chatPenalty" class="chat-penalty">−5 秒</span>
+  </div>
+
+  <div class="action-dock" aria-label="操作区">
+    <div class="dock-hint" id="dockHint">看清邻居，再按住下楼</div>
+    <button id="actionBtn" class="go-btn" type="button">
+      <span id="actionMain">按住下楼！</span>
+      <small id="actionSub">按住别松 · 走完这层自动停</small>
+    </button>
+  </div>
+
+  <section id="card" class="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" data-mode="start">
+    <div class="card-dots" aria-hidden="true"></div>
+    <p class="card-eyebrow" id="cardEyebrow">幸福里 7 号楼 · 早高峰楼梯大逃亡</p>
+    <h1 id="cardTitle">别<span class="title-accent">打</span>招呼！</h1>
+    <p class="card-lede" id="cardLede">电梯坏了。8:59，你还在 28 楼。<br>45 秒冲到 1 楼打卡：<b>按住</b>才走，松手就停。</p>
+    <ul id="miniRules" class="mini-rules">
+      <li><span class="rule-ico rule-go" aria-hidden="true">♪</span><div><b>哼着歌、背对你</b><small>趁现在，按住下楼</small></div></li>
+      <li><span class="rule-ico rule-stop" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M3 24C13 8 24 4 32 4s19 4 29 20c-10 16-21 20-29 20S13 40 3 24Z" fill="#fff2d5" stroke="#11192b" stroke-width="5"/><circle cx="32" cy="24" r="11" fill="#11192b"/></svg></span><div><b>正看着你</b><small>快松手，被抓扣 5 秒</small></div></li>
+    </ul>
+    <div id="resultGrid" class="result-grid" hidden>
+      <div><span>剩余时间</span><strong><em id="resTime">0.0</em> 秒</strong></div>
+      <div><span>最高连续</span><strong><em id="resCombo">0</em> 层</strong></div>
+      <div><span>好险通过</span><strong><em id="resNear">0</em> 次</strong></div>
+      <div><span>本局得分</span><strong><em id="resScore">0</em></strong></div>
+    </div>
+    <button id="start" class="start-btn" type="button">
+      <span id="startLabel">开始下楼</span>
+      <small id="startHint">按 Enter / 空格也可以</small>
+    </button>
+    <p id="cardFoot" class="card-foot">本次最佳 0 分 · 看看你几点能打卡</p>
+  </section>
+
+  <div id="pauseCard" class="pause-card" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <p class="card-eyebrow">时间暂停</p>
+    <h2 id="pauseTitle">先喘口气。</h2>
+    <p>回来时，街坊还在原地等你。</p>
+    <button id="resumeBtn" class="start-btn" type="button">继续下楼<small>按 P / Esc 也可以</small></button>
+  </div>
+
+  <div id="loadError" class="load-error" hidden role="alert">画面没加载出来，刷新页面再试一次。</div>
+  <p id="sr" class="sr-only" aria-live="polite"></p>
+</main>
+<a class="portfolio-back" href="../../index.html" style="position:fixed; top:12px; left:16px; z-index:50; display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:999px; border:1px solid rgba(140,235,196,.55); background:#0a1526; color:#ffe6aa; font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif; font-size:13px; font-weight:700; line-height:1; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.28)">← 作品集</a>
+<script type="module" src="./client.js"></script>
+</body>
+</html>
